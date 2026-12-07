@@ -1,0 +1,108 @@
+manifest_version: 1
+guidance:
+  instructions: |
+    In concept frontmatter, use extensionless concept IDs for ontology references. Use
+    `/path/to/concept` within a bundle and `okf://<registered-bundle-id>/path/to/concept` across
+    bundles where the ontology permits it. For concept provenance in `sources[].resource`, use
+    `okf://<registered-bundle-id>/path/to/concept.md` so OKF can discover the source relationship.
+    Use the actual catalog identity. Preserve file locators for file-based
+    evidence and artifacts, and use the declared slot or path for host resource mappings.
+
+    When authoring YAML, including Markdown frontmatter, use block style for nonempty collections and
+    readable multiline strings; retain quotes needed for string types. Empty `[]` and `{}` are valid.
+    When authoring TOML with multiline text, use native multiline strings where suitable and preserve
+    the exact parsed value.
+
+    Use ordinary Git for direct corrections. For recorded work, give every WorkItem one owning
+    Increment and give a nested Increment its current parent. Assign each root Increment an
+    uppercase mnemonic as its planning_id. Prefix a child Increment's mnemonic with its
+    parent ID and a hyphen. For a new WorkItem, append a hyphen and a positive unpadded counter
+    above the retained bound for the owning Increment's creation prefix. Use centimane plan add
+    to preview the creation, then apply the selected ID with the original preview base.
+    Before first issuance with Add, establish /identity-reservations from current records and
+    the issuance history for unreleased prefixes. Use type PlanningIdentityReservations with both
+    increment_ids and work_item_counters arrays. Each counter row records owner and last_issued
+    for the original Increment prefix. A genuinely new empty plan starts with both arrays empty.
+    Keep both arrays after releases, using [] when empty. Resolve missing issuance and release
+    history, imports and outstanding native changes before issuing IDs.
+    If issuing through native OKF, change the reservation and the new record in one guarded
+    changeset. Keep reservations through moves and individual record removal. Use Close to release
+    obsolete entries at full milestone retirement and reconcile current reservations on restoration.
+    Name the file <work-item-id>-<short-slug>.md in the Increment's tasks/ directory. Keep root
+    Increments under increments/ and place owned material in the directory with the same stem
+    as its Increment record. Reconcile affected references on moves.
+
+    Set state to Planned on a new Increment or WorkItem and Open on a new Defect. Record
+    the outcome, evidence or cancellation reason in the body when changing state. Leave
+    state off Lessons. Assess blockers and eligibility separately from the recorded state.
+
+    Record execution prerequisites in depends_on. Every member under an Increment, including
+    one added later, inherits the Increment's depends_on, so record shared ordering there once.
+    Set an optional positive integer wave on each WorkItem in a planned parallel group within
+    the same owning Increment. Check eligibility and compatible write scopes before dispatch.
+    Use the Increment checkpoint for the intended outcome and integration check. Find its
+    contributions through the child records' parent references.
+
+    When useful, rate WorkItem complexity as Low, Medium or High based on reasoning,
+    coordination and verification difficulty. Omit the rating when unassessed. Assess
+    duration and risk separately. Consider complexity when selecting a model and reasoning effort.
+
+    Record expected writes in WorkItem write_resources when assessed. Use an extensionless,
+    bundle-qualified OKF locator for an exact concept write, a repository-relative path for a file
+    or directory, or an agreed name for another shared resource. Qualified concept locators and
+    agreed names compare by exact value. Omit the field when unassessed, and use [] for read-only
+    work. Check overlapping resources when coordinating concurrent
+    work across Increments. When integration needs a handoff, name the responsible person or
+    existing WorkItem and intended destination in the plan body. Use the checkpoint to check
+    the combined result.
+
+    When applicable, use specifications on an Increment to select Product delivery scope
+    and on a WorkItem to identify the Product Specifications it contributes to. Describe the
+    assigned portion in the WorkItem body. Use qualified references such as
+    okf://product.main/specifications/example. Adapt the target in each specifications
+    declaration in the Planning ontology to the Product bundle IDs and concept types used by
+    that Planning bundle. For multiple Product bundles, use a list of exact bundle:type targets
+    in each declaration. Pass the relevant Product bundles individually with --scope-bundle
+    when examining or validating the links.
+
+    Use the optional ordered WorkItem reading list for passages the assignee needs. Each entry
+    gives an extensionless bundle-qualified concept, a purpose tied to the assignment, and an
+    optional heading list from the document title through the selected section. Omit heading
+    to select the concept body. Omit reading when it is undeclared and use [] to explicitly
+    declare no required passages. Read only from bundles within the authorized scope.
+
+    Select the Planning bundle for the current work by its registered ID. A catalog can
+    register multiple Planning bundles. Planning IDs are scoped to the selected bundle.
+    Replace `planning.main` with that registered ID in the examples. The `planning-review`
+    view shows the stable Planning ID alongside the current OKF concept ID, title, type,
+    state and parent.
+
+    ```sh
+    okf --bundle-id planning.main search --preset work-items --view planning-review --full-scan
+    okf --bundle-id planning.main search --facet-filter 'type in ["Increment", "WorkItem"]' \
+      --view planning-review --full-scan
+    okf --bundle-id planning.main search --field planning_id=EXPORT-API-3 \
+      --view planning-review --full-scan
+    ```
+
+    The last query finds the current concept path after a move. Defects and Lessons have no
+    Planning ID. Use an unfiltered full scan to check removal or impact across all concept
+    types. Share each Planning bundle's canonical root across worktrees that use it.
+
+settings:
+  query_presets:
+    work-items:
+      operations:
+      - search
+      - list
+      query:
+        type: WorkItem
+  views:
+    planning-review:
+      columns:
+      - planning_id
+      - $id
+      - title
+      - type
+      - state
+      - parent

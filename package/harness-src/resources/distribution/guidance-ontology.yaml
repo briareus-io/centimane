@@ -1,0 +1,186 @@
+okf_ontology: '0.1'
+description: >-
+  Rules for project decisions and the decisions that project skills consult guidance on. The target
+  repository enrolls each bundle through a guidance-prefixed catalog ID. OKF checks field shapes.
+  Centimane checks which skills can find the rules. The consulting skill reads applicable rules and
+  their governing passages before acting.
+field_types:
+  GuidanceText:
+    description: Nonblank text whose meaning is defined by the field using it.
+    base: string
+    pattern: '\S'
+  DecisionKey:
+    description: >-
+      A stable key for a decision where a skill consults guidance. Use a built-in key or one
+      declared by an installed project skill. Centimane checks that a skill supports the key.
+    base: string
+    pattern: '^[a-z][a-z0-9]*(-[a-z0-9]+)*$'
+  GoverningPassage:
+    description: >-
+      An OKF concept or section that governs how to apply the rule. The authoring check resolves
+      the concept and any named section. The consulting skill reads it in the target context.
+    base: object
+    fields:
+      locator:
+        description: >-
+          Required extensionless OKF concept locator qualified by its registered bundle ID.
+          Native OKF resolves it in the target catalog. Use the separate field for any heading path.
+        type: string
+        pattern: '^okf://[^/\s?#]+/[^/\s?#]+(/[^/\s?#]+)*$'
+        required: true
+      heading:
+        description: >-
+          Optional nonempty full Markdown heading path. Include headings from the top-level title
+          through the named section. Omit the field when the entire concept governs the decision.
+        type: list
+        item: GuidanceText
+        min: 1
+  AlternativePermission:
+    description: >-
+      The passage that explicitly permits the alternative. The consulting skill reads it and
+      confirms that permission covers the actor and task.
+    base: object
+    fields:
+      kind:
+        description: Required kind of source that permits the alternative.
+        type: enum
+        values:
+        - concept
+        - repository-entry
+        - host-skill
+        required: true
+      locator:
+        description: >-
+          Required source identity for the declared kind. Use a qualified extensionless OKF concept
+          locator, a normalized target-relative entry file path, or the actual installed host
+          skill identity.
+        type: GuidanceText
+        required: true
+      heading:
+        description: >-
+          Optional nonempty full Markdown heading path to the passage that allows the choice.
+          Omit it when the whole source supplies one unambiguous default.
+        type: list
+        item: GuidanceText
+        min: 1
+  SupportingSkill:
+    description: >-
+      An additional skill used when the rule applies and the current task permits it. The consuming
+      workflow checks actual host discovery before relying on the skill.
+    base: object
+    fields:
+      name:
+        description: Required actual host identifier of the supporting skill.
+        type: GuidanceText
+        required: true
+      use:
+        description: >-
+          Whether the rule depends on the skill. If a required skill is unavailable, the dependent
+          result stays open unless the rule permits a fallback. Optional help can be skipped.
+        type: enum
+        values:
+        - required
+        - optional
+        required: true
+      fallback:
+        description: >-
+          Optional allowed substitute when the skill is unavailable. State the conditions and
+          outcome the substitute can support.
+        type: GuidanceText
+concepts:
+  GuidanceRule:
+    description: >-
+      One project rule for the stated scope. The fields help a skill find the rule at the right
+      decision. The Markdown body states the rule and how its references govern the action.
+    fields:
+      title:
+        description: Required name for the rule.
+        type: GuidanceText
+        required: true
+      decisions:
+        description: >-
+          Required list of distinct decision keys. Include each decision the rule can change.
+        type: list
+        item: DecisionKey
+        required: true
+        min: 1
+        unique_items: true
+      skills:
+        description: >-
+          Optional list of canonical IDs for the skills this rule addresses. Each listed skill must
+          support at least one of the rule's decisions. Omit this field to let every skill that
+          supports one of those decisions find the rule.
+        type: list
+        item: GuidanceText
+        min: 1
+        unique_items: true
+      owner:
+        description: >-
+          Required maintainer or team that can interpret the rule. Existing task and repository
+          permissions govern who may act.
+        type: GuidanceText
+        required: true
+      applies_when:
+        description: >-
+          Required condition for applying the rule. State it in project terms and explain any
+          qualifications in the rule body.
+        type: GuidanceText
+        required: true
+      paths:
+        description: >-
+          Optional nonempty list of normalized target-relative files or directories. A directory
+          covers its descendants. Omit the field for a shared rule whose condition spans
+          different checkout layouts. An unknown relevant path leaves scope unresolved.
+        type: list
+        item: GuidanceText
+        min: 1
+        unique_items: true
+      effect:
+        description: >-
+          Required effect. An obligation adds a check or constraint. A preference weighs an
+          available choice. An alternative selects an option the governing default permits.
+        type: enum
+        values:
+        - obligation
+        - preference
+        - alternative
+        required: true
+      alternative_for:
+        description: >-
+          Required for an alternative. Identify the passage that permits choosing it in place of
+          the default. Omit this field for an obligation or preference.
+        type: AlternativePermission
+      rule_refs:
+        description: >-
+          Optional list of governing passages. The consulting skill reads each applicable concept
+          or named section before making the decision.
+        type: list
+        item: GoverningPassage
+        unique_items: true
+      supporting_skill:
+        description: >-
+          Optional supporting skill, dependency level, and permitted fallback for the result this
+          rule affects. Use the installed host identifier.
+        type: SupportingSkill
+  SkillConsultations:
+    description: >-
+      The decision keys that one project skill consults guidance on. Document when the skill
+      consults guidance and use its exact identity when invoking the checker.
+    fields:
+      title:
+        description: Required name for the skill's consultations.
+        type: GuidanceText
+        required: true
+      skill:
+        description: Required exact host identity of the project skill.
+        type: GuidanceText
+        required: true
+      decisions:
+        description: >-
+          Required list of distinct project decision keys. Document the action each key can change.
+          The checker rejects conflicting declarations and built-in key redefinitions.
+        type: list
+        item: DecisionKey
+        required: true
+        min: 1
+        unique_items: true

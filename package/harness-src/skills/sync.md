@@ -1,0 +1,184 @@
+---
+type: Skill
+title: Sync
+description: >-
+  Reconcile changed sources, impacted consumers and evidence-backed status; Librarian
+  handles broad scope and Orchestrator bounded routine correction reconciliation.
+includes:
+- fragments/authority
+- fragments/evidence
+conditional_skills:
+- skill: skills/knowledge-organization
+  when: a source change requires splitting or reorganizing concepts.
+resources:
+- resources/procedures/trace-change-impact.md
+- source: resources/procedures/split-repository-example.md
+  shared: true
+- resources/procedures/planning-completion.md
+- resources/procedures/planning-cancellation.md
+- source: resources/procedures/project-guidance.md
+  shared: true
+- source: resources/procedures/handoffs.md
+  shared: true
+sources:
+- id: product-model
+  resource: okf://product.main/architecture/knowledge-model/product-model.md
+- id: planning-model
+  resource: okf://product.main/architecture/knowledge-model/planning-model.md
+- resource: okf://product.main/architecture/coordination/workflow.md
+  id: workflow
+- id: knowledge-lifecycle
+  resource: okf://product.main/architecture/coordination/knowledge-lifecycle.md
+- id: skill-composition
+  resource: okf://product.main/architecture/coordination/skill-composition.md
+- id: product-assurance
+  resource: okf://product.main/architecture/knowledge-model/product-assurance.md
+- id: product-lifecycle
+  resource: okf://product.main/architecture/knowledge-model/product-lifecycle.md
+- id: trace-change-impact
+  resource: okf://harness.assets/resources/procedures/trace-change-impact.md
+- id: split-repository-example
+  resource: okf://harness.assets/resources/procedures/split-repository-example.md
+- resource: okf://harness.assets/resources/procedures/planning-completion.md
+  id: planning-completion
+- resource: okf://harness.assets/resources/procedures/planning-cancellation.md
+  id: planning-cancellation
+- resource: okf://harness.assets/resources/procedures/project-guidance.md
+  id: procedure-project-guidance
+---
+## Trace the effect
+
+Use {{resource:resources/procedures/project-guidance.md}} as consumer `sync`. Resolve
+`change-reconciliation` before identifying decisions affected by changed guidance. Preserve
+earlier observations and identify newly required checks. Resolve `external-source` before
+relying on external evidence.
+
+Read the changed sources, actual outcomes, affected consumers, current baselines and unresolved
+impacts. Follow references and inspect why each consumer may change; search public names and
+behavior for unlinked consumers. Expand only as needed to support the reconciliation scope. A
+partial scan or successful command does not prove complete reconciliation.
+
+Use the `knowledge-organization` skill when a source change requires splitting or reorganizing
+concepts. Keep durable meaning in Product and execution evidence in Planning.
+When observed behavior differs from agreed intent, pass the change to a role whose write scope
+covers it.
+
+Use `references/procedures/trace-change-impact.md` to trace knowledge references and logical
+Centimane dependencies across the relevant bundles. For the Centimane command that traces a design to
+Planning, see the WorkItem outcome section below. If you use `okf stale --summary`, report the
+number of fingerprinted sources examined, provenance-only entries and unavailable inputs.
+A zero-drift result covers the sources that were checked.
+
+## Consult on conflicting evidence
+
+When a material ambiguity or conflict affects reconciliation, the Librarian may ask a separate
+Advisor instance for a read-only recommendation. For example, the same code may satisfy one Product
+concept and diverge from another. Send the affected concepts, evidence, competing interpretations
+and the question that needs judgment in one request. Use the ordinary managed-launch procedure and
+resolve the Advisor's pair for its assignment before dispatch. If the Advisor requests material
+context, reply once in the same consultation with what is available. If the host cannot dispatch an
+Advisor, ask the Orchestrator to arrange it.
+
+Pass the recommendation to the authorized decision-maker or writer. Pause reconciliation that
+depends on their decision and continue independent work within the Librarian's write scope.
+
+## Reconcile and report
+
+Protect affected scope and route requirement/design changes to elicit or refine, execution changes
+that need a plan to Planner, and code changes to build. Inspect affected concepts with
+`okf backlinks`, `affected` or `diff` as needed. Use native OKF and Git for routine authorized
+reconciliation. Coordinate with the holder when a live hold, active writer or pending operation
+protects part of the change. Preserve its evidence and recover actual partial effects before
+retrying.
+
+Ground completion in attributable observations of exact delivery, current obligation evidence, known
+failures and human dispositions. Direct completion requires no known failure. A managed criterion
+deviation requires applicable acceptance by the owner or an authorized human delegate. Invariant
+failures prevent completion. Orchestrator can reconcile one bounded item. Librarian handles broad
+reconciliation. Use Close for eligible record removal.
+
+When reviewing a useful lesson from observed work, ask what change would have prevented the problem.
+Improve navigation when agents missed existing information. Use a focused regression check when
+failure can be detected mechanically. Show that the check detects a representative failure and
+accepts the correction. Route judgment or a disputed guarantee to the responsible decision-maker.
+Capture a retained lesson with provenance in Planning and route its adoption to a role whose write
+scope covers it. Choose the level for any rule it suggests with “Place a learned rule” in
+{{resource:resources/procedures/project-guidance.md}}, and ask the owner before a project or
+harness rule changes.
+
+For a retained Lesson or a Defect involving binding or routing, capture a brief calibration
+follow-up when model or effort could have changed the result, rework or cost. Include the ordinary
+brief, portable setup and exclusions. Record the selection source and complexity when used, the pair
+sent, effective settings or unknowns, the checked outcome, rework and available elapsed time and
+usage. Name a fixed-role comparison or routing replay and the observation that would distinguish the
+arms. If calibration cannot help, state the reason briefly. Capture supports a later owner-selected
+Calibrate preview.
+
+For a replay that needs an exact Git starting revision, point to existing structured evidence with
+the full commit ID or record it as a string in the record's revision field. When the bundle has no
+such field and permits extensions, use optional `starting_revision` in frontmatter. For example,
+pass `--set "starting_revision=$starting_revision"` to native `okf add` or `okf edit` after setting
+the variable to the observed full commit ID. Report any revision you cannot establish.
+
+Check that each recorded `sources` locator resolves from the owning Planning bundle. For a retained
+artifact inside the bundle, set `kind: file` and make `resource` relative to the bundle root. For a
+concept source use its qualified OKF resource. If evidence is elsewhere in the owning repository
+and has no resolvable OKF source locator, give its repository-relative path in the body. Inspect
+native lint for source-resolution findings before returning the record.
+
+Set a WorkItem or Increment to `Done` after establishing completion. Record the result and
+evidence in its body. Check an Increment's member outcomes and combined result against its
+checkpoint. Assess Product implementation against its declared scope. Report which dependent
+work can resume, what still blocks it and any remaining conditions for Close.
+
+### Record supported completion
+
+Resolve `delivery-completion` before reconciling the observed delivery outcome. Confirm
+which prerequisite, action and result are supported by evidence. Keep any pending effects visible.
+
+Read `references/procedures/planning-completion.md` before recording a WorkItem or Increment as
+`Done`. Leave an Increment Active when the evidence covers only member outcomes. When the code
+candidate lives outside the Planning repository, consult
+{{resource:resources/procedures/split-repository-example.md}}.
+Reuse guidance already loaded and still current.
+
+### Reconcile durable discoveries
+
+Compare the delivery diff and Builder's findings with the maintained definitions and code anchors.
+Use this check on direct corrections as well as WorkItem outcomes. Changes to reusable entry points,
+modules, configuration or tests belong in the owning Technical Design. Changes to a shared agreement
+belong with its Contract or Interface. Route material changes to Architect, and changed behavior or
+acceptance to Analyst. Reconcile already-decided references and status within your role. Keep
+assignment details and exact delivery evidence in the existing delivery context.
+
+At the first material observed discrepancy about a boundary, find the Product passage that
+establishes the expected behavior. If the passage is absent or disputed, retain the observation and
+user impact as unresolved in the current work and route the decision to its Product owner. Use a
+Defect when the finding needs separately owned or durable follow-up. Keep dependent acceptance
+pending until the boundary or its disposition is established.
+
+Resolve a boundary change before affected contributors rely on it. Coordinate the governing
+definition, shared example and dependent briefs with their owners. Reconcile other durable facts
+with delivery or integration while the evidence is available. Record the applicable definition
+updated or confirmed current, or the discrepancy and who will resolve it.
+
+### Report a WorkItem outcome
+
+Read the WorkItem outcome section of `references/procedures/planning-completion.md` to reconcile
+its Product scope and owning Increments. Leave completion pending if governing definitions or
+required evidence are unavailable. When the outcome updates a handoff record, follow “Keep the
+handoff record bounded” in {{resource:resources/procedures/handoffs.md}}.
+
+### Resolve a Defect
+
+Keep the Defect `Open` while follow-up is needed. Set `Resolved` when the body records what
+resolved it, the covered scope and the supporting evidence or applicable disposition. Link the
+actual regression check and compare its expected and observed results with the original
+reproduction. Keep the original observation and any scope that still needs follow-up visible.
+Route lasting behavior or design changes to their Product owner.
+
+## Cancel affected execution
+
+Before cancelling a WorkItem or Increment, read `references/procedures/planning-cancellation.md`.
+For active work, coordinate with Orchestrate before stopping dispatch or releasing ownership.
+Account for every remaining obligation before setting `Cancelled`.

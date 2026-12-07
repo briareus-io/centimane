@@ -1,0 +1,13 @@
+.DS_Store
+/cli/target/
+
+# Local host configuration and package registration.
+/.claude/settings.json
+/.codex/agents/centimane
+/.codex/*-packages/
+
+# Stable operational mutexes and pending native transactions are not source assets.
+.okf-transaction.lock
+.okf-transaction/
+.harness.lock
+*.pyc

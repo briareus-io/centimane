@@ -1,0 +1,20 @@
+{
+  "name": "centimane",
+  "description": "Shared product knowledge and coordinated software delivery.",
+  "owner": {
+    "name": "Centimane"
+  },
+  "plugins": [
+    {
+      "name": "centimane",
+      "version": "0.1.0",
+      "description": "Shared product knowledge and coordinated software delivery.",
+      "author": {
+        "name": "Centimane"
+      },
+      "homepage": "https://github.com/briareus-io/centimane",
+      "license": "MIT",
+      "source": "./plugins/centimane"
+    }
+  ]
+}

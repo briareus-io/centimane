@@ -1,0 +1,290 @@
+# Structural sidecar, not an installed runtime bundle.
+okf_ontology: '0.1'
+description: Planning records for coordinating delivery, following up on defects and carrying lessons
+  into future work. People and agents use the records to sequence, hand off and resume work.
+field_types:
+  IncrementId:
+    description: A root Increment's uppercase mnemonic, or the creation parent's full ID followed
+      by a hyphen and the child mnemonic. Keep the ID when the record moves or changes owners.
+    base: string
+    pattern: "^[A-Z][A-Z0-9]*(-[A-Z][A-Z0-9]*)*$"
+  WorkItemId:
+    description: The creation owner's full Increment ID followed by a hyphen and a positive
+      unpadded counter. Keep the ID when the record moves or changes owners.
+    base: string
+    pattern: "^[A-Z][A-Z0-9]*(-[A-Z][A-Z0-9]*)*-[1-9][0-9]*$"
+  IssuedWorkItemCounter:
+    description: The greatest WorkItem counter issued with one Increment's original ID prefix.
+    base: object
+    fields:
+      owner:
+        description: The original Increment ID used as the WorkItem creation prefix.
+        type: IncrementId
+        required: true
+      last_issued:
+        description: The positive upper bound for every issued counter under this prefix.
+        type: int
+        min: 1
+        required: true
+  WriteResource:
+    description: A repository-relative file or directory, an extensionless bundle-qualified OKF
+      concept locator such as okf://product.main/specifications/example, or an agreed name for a
+      shared resource a WorkItem is expected to modify. Use a meaningful nonblank value. Compare
+      qualified concept locators and shared resource names by exact value. Compare repository
+      paths using their components when path evidence supports it.
+    base: string
+    pattern: '\S'
+  ReadingConcept:
+    description: An extensionless OKF concept locator qualified with a registered bundle ID.
+    base: string
+    pattern: '^okf://[^/\s?#]+/[^/\s?#]+(/[^/\s?#]+)*$'
+  ReadingText:
+    description: Nonblank heading or reading purpose.
+    base: string
+    pattern: '\S'
+  ReadingEntry:
+    description: One required reading for the assigned contribution, selected by the Planner.
+    base: object
+    fields:
+      concept:
+        description: Qualified concept locator. Reading follows the scope allowed for the request.
+        type: ReadingConcept
+        required: true
+      heading:
+        description: Nonempty full heading path from the document title. Omit to select the body.
+        type: list
+        item: ReadingText
+      purpose:
+        description: The decision or check this reading supports in the assignment.
+        type: ReadingText
+        required: true
+  WorkState:
+    description: The recorded phase of an Increment or WorkItem. Use Planned when creating work,
+      Active after delivery starts, Done when its completion is established, or Cancelled when its
+      disposition is recorded. Blocked is assessed separately from recorded state.
+    base: enum
+    values:
+    - Planned
+    - Active
+    - Done
+    - Cancelled
+  DefectState:
+    description: Whether an observation still needs follow-up or has a documented resolution.
+    base: enum
+    values:
+    - Open
+    - Resolved
+  Checkpoint:
+    description: The outcome and integration check used to assess an Increment's combined result.
+      The Increment's specifications select applicable Product scope. Discover contributions
+      from child records' parent references.
+    base: object
+    fields:
+      outcome:
+        description: The concrete result the Increment is expected to deliver across its members.
+        type: string
+        required: true
+      integration_check:
+        description: The observable check that establishes whether the combined result delivers
+          the intended outcome, after the members' own checks.
+        type: string
+        required: true
+concepts:
+  PlanningIdentityReservations:
+    description: Current issuance reservations for one canonical Planning bundle, including
+      entries retained for individually retired records. Keep exactly one concept at
+      /identity-reservations.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      increment_ids:
+        description: Each reserved Increment ID once. Release eligible entries at full
+          milestone retirement when no surviving record uses the ID or its WorkItem prefix.
+        type: list
+        item: IncrementId
+      work_item_counters:
+        description: One upper bound per retained WorkItem creation prefix. Reserve counters
+          through the bound, including gaps. Release a bound with its Increment ID only when
+          no surviving WorkItem uses the prefix, including WorkItems that changed owners.
+        type: list
+        item: IssuedWorkItemCounter
+  WorkItem:
+    description: A bounded contribution someone needs to sequence, hand off or resume. State the
+      contribution, applicable Product scope, how to check the work and what remains in the body.
+    requires:
+    - title
+    fields:
+      planning_id:
+        description: The stable identifier used in handoffs and at the start of the filename.
+          Native OKF references use the current bundle-local path.
+        type: WorkItemId
+        required: true
+      title:
+        type: string
+      description:
+        type: string
+      state:
+        description: Recorded work state. Keep progress, evidence and the reasons for cancellation
+          in the body.
+        type: WorkState
+        required: true
+      wave:
+        description: An optional positive integer scoped to the current owning Increment.
+          Items with the same owner and number are candidates for parallel execution, subject to
+          readiness, prerequisites and compatible write scopes. Numbers alone impose no dispatch
+          barrier. Reassess the value when the item changes owner.
+        type: int
+        min: 1
+      complexity:
+        description: An optional assessment of reasoning, coordination and verification difficulty.
+          Use Low for local work with an established approach and straightforward checks. Use
+          Medium when a clear outcome requires a meaningful design choice or coordination across
+          a known boundary. Use High when interacting constraints, unresolved design questions or
+          difficult verification materially affect the approach. Omission means unassessed.
+        type: enum
+        values:
+        - Low
+        - Medium
+        - High
+      write_resources:
+        description: Expected write scope for assessing concurrent WorkItems, including ones in
+          other Increments. Omission means unassessed. An empty list records read-only work.
+          Overlap signals a possible conflict. Responsibility to change resources comes from the
+          assignment.
+        type: list
+        item: WriteResource
+      reading:
+        description: Ordered required readings for the contribution. Omission leaves reading
+          undeclared. An empty list explicitly declares that no passages are required.
+        type: list
+        item: ReadingEntry
+    references:
+      parent:
+        description: The one Increment currently responsible for delivering this contribution.
+          Read this reference to find the owner and scope any wave number.
+        target: Increment
+        cardinality: 1..1
+      specifications:
+        description: Product Specifications this WorkItem contributes to. State the assigned
+          portion in the body so the executor and checker can identify its scope.
+        target: product.main:Specification
+        cardinality: 0..n
+      depends_on:
+        description: WorkItem or Increment outcomes needed before this item can start, in
+          addition to those its owning Increments declare. A prerequisite can belong to another
+          Increment and keeps its own owner.
+        target:
+        - WorkItem
+        - Increment
+        cardinality: 0..n
+    relationships:
+      membership:
+        description: The owning Increment discovers this WorkItem through the inverse of parent.
+        reference: parent
+        kind: part-of
+        inverse: contains
+      specification_contribution:
+        description: Identifies Product change definitions served by this assigned contribution.
+        reference: specifications
+        kind: contributes-to
+        inverse: has-contribution
+      dependencies:
+        description: Points from the item that must wait to the outcome it needs. The inverse
+          identifies work that may be affected when a prerequisite is blocked.
+        reference: depends_on
+        kind: depends-on
+        inverse: needed-by
+  Increment:
+    description: A named delivery outcome assessed across its directly owned WorkItems and child
+      Increments. A nested Increment delivers a distinct contribution to its current parent.
+    requires:
+    - title
+    fields:
+      planning_id:
+        description: The stable identifier used to recognize the same Increment in handoffs and
+          to allocate IDs for newly owned records.
+        type: IncrementId
+        required: true
+      title:
+        type: string
+      description:
+        type: string
+      state:
+        description: Recorded work state. Keep progress, evidence and the reasons for cancellation
+          in the body.
+        type: WorkState
+        required: true
+      checkpoint:
+        description: The intended outcome and the check that evaluates the combined result of
+          the Increment's contributions.
+        type: Checkpoint
+        required: true
+    references:
+      parent:
+        description: The optional current owning Increment. A child supplies a contribution to
+          that parent's outcome and keeps its own checkpoint.
+        target: Increment
+        cardinality: 0..1
+      specifications:
+        description: Product Specifications selected for this Increment's delivery scope. Use the
+          checkpoint to state the intended outcome and how to assess it.
+        target: product.main:Specification
+        cardinality: 0..n
+      depends_on:
+        description: WorkItem or Increment outcomes needed before any member of this Increment
+          can start. Every WorkItem and child Increment under it inherits these prerequisites,
+          including members added later. A prerequisite keeps its own owner and is never this
+          Increment, one of its owners or one of its members.
+        target:
+        - WorkItem
+        - Increment
+        cardinality: 0..n
+    relationships:
+      membership:
+        description: The owning Increment discovers this child Increment through the inverse of
+          parent.
+        reference: parent
+        kind: part-of
+        inverse: contains
+      delivery_scope:
+        description: Identifies Product change definitions selected for delivery in this Increment.
+        reference: specifications
+        kind: selects
+        inverse: selected-by
+      dependencies:
+        description: Points from the Increment whose members must wait to the outcome they need.
+          The inverse identifies work that may be affected when a prerequisite is blocked.
+        reference: depends_on
+        kind: depends-on
+        inverse: needed-by
+  Defect:
+    description: An observed difference between expected and actual behavior that someone will
+      follow up. State both behaviors, the affected scope and how to reproduce the observation.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      state:
+        description: Open while follow-up is needed. Use Resolved when the body identifies what
+          resolved the issue and the evidence or applicable disposition that supports it.
+        type: DefectState
+        required: true
+  Lesson:
+    description: A finding from practice that someone will use to improve future work. State
+      what happened and what to do differently in a later task. Include a calibration follow-up
+      when a different model, effort or routing choice could materially change the outcome, rework
+      or cost.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string

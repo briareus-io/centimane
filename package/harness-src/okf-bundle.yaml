@@ -1,0 +1,40 @@
+manifest_version: 1
+settings:
+  formatting:
+    yaml:
+      style: readable
+      line_width: 100
+    markdown:
+      wrap_prose: true
+      line_width: 100
+  query:
+    scan_limit: 1000
+  facets:
+    fields:
+    - type
+    - tags[]
+guidance:
+  instructions: |
+    In concept frontmatter, use extensionless concept IDs for ontology references. Use
+    `/path/to/concept` within a bundle and `okf://<registered-bundle-id>/path/to/concept` across
+    bundles where the ontology permits it. For concept provenance in `sources[].resource`, use
+    `okf://<registered-bundle-id>/path/to/concept.md` so OKF can discover the source relationship.
+    Use the actual catalog identity. Preserve file locators for file-based
+    evidence and artifacts, and use the declared slot or path for host resource mappings.
+
+    Use readable block YAML frontmatter, including lists and multiline strings, and the native OKF
+    formatter. Quote scalars when needed to preserve their string types. For multiline TOML text,
+    use native multiline strings where suitable and preserve the exact parsed value. Preserve
+    fixed-role authority, source provenance, explicit dependency mappings and current generated-output
+    ownership.
+    This bundle owns operational roles, skills, focused procedures, examples and CLI usage aids.
+    Centimane development specifications belong to the Product bundle and are not skill resources.
+    Keep each skill focused on its own task, with sufficient local steps and guards. Put supporting
+    procedures in declared resources and state when to load them. Declare another skill as a dependency when its
+    procedure supports the current task. Source provenance is not a runtime preload.
+    For ingestion or reorganization, analyze and classify material claims before choosing concept
+    boundaries or paths. Use the knowledge-organization skill at skills/knowledge-organization.md
+    for placement recommendations. Materialize substantive receiving concepts and preserve
+    qualifications, uncertainty and source coverage.
+    Follow owner-directed removal of migration-only provenance; preserve independently required
+    citations, verification inputs and runtime evidence.

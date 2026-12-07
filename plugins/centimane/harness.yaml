@@ -1,0 +1,10 @@
+format: 2
+source:
+  bundle: harness.assets
+hosts:
+  codex:
+    layout: repository
+    entry: fragments/codex-entry
+  claude:
+    layout: repository
+    entry: fragments/claude-entry

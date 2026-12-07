@@ -1,0 +1,7 @@
+manifest_version: 1
+guidance:
+  instructions: |
+    Keep project model choices in this bundle. Check the owning rule and any referenced
+    definitions for the assignment's host and role.
+    Before adding a rule, run centimane guidance list --target "$PWD" and choose an existing
+    decision where one fits.

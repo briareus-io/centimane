@@ -1,0 +1,20 @@
+{
+  "name": "centimane",
+  "plugins": [
+    {
+      "name": "centimane",
+      "source": {
+        "source": "local",
+        "path": "./plugins/centimane"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools",
+      "interface": {
+        "displayName": "Centimane"
+      }
+    }
+  ]
+}

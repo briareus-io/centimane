@@ -1,0 +1,739 @@
+# Shared Product ontology for the authoring bundle and consumer scaffold.
+okf_ontology: '0.1'
+description: 'Product knowledge schema: semantic path identities, requirements
+  and realization targets, with internal Product relationships.'
+field_types:
+  Layer:
+    description: Product knowledge layer.
+    base: enum
+    values:
+    - Intent
+    - Behavior
+    - Architecture
+    - Implementation
+  Refinement:
+    description: 'Definition maturity and admission: Idea is unadopted; Anticipated
+      is admitted; Sketched is outlined; Specified is clear at its layer, and a project
+      may set a stricter rule in its bundle guidance.'
+    base: enum
+    values:
+    - Idea
+    - Anticipated
+    - Sketched
+    - Specified
+  Implementation:
+    description: 'State of the complete declared realization target: Not started,
+      Planned, In progress or Implemented; aggregate scopes are derived.'
+    base: enum
+    values:
+    - Not started
+    - Planned
+    - In progress
+    - Implemented
+  AcceptedDeviation:
+    description: Actual human acceptance of a scoped, known unmet criterion or contract
+      guarantee. The recorded failure remains visible. See Product assurance for applicability.
+    base: object
+    fields:
+      scope:
+        description: Known accepted failure, affected configuration and assessed scope,
+          or an unambiguous reference to that context in this body.
+        type: string
+        required: true
+      reason:
+        description: Actual rationale for tolerating the bounded known failure without
+          rewriting the requirement.
+        type: string
+        required: true
+      accepted_by:
+        description: Actual owner or authorized human delegate; attribution is not
+          proof of a valid mandate.
+        type: string
+        required: true
+      review_when:
+        description: Explicit reassessment condition or expiry for this accepted deviation.
+        type: string
+        required: true
+concepts:
+  Intent:
+    description: Product or area purpose, consumers and non-goals; substantive requirements
+      remain in the body.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      refinement:
+        description: Definition maturity under the Product lifecycle, separate from native OKF
+          document status.
+        type: Refinement
+        required: true
+      deprecated:
+        description: True marks a definition being retired; absence means unmarked,
+          not implemented or safe to delete.
+        type: bool
+    references:
+      parent:
+        description: Actual current owning parent; native path reference, never inferred
+          from record identity.
+        target: Intent
+        cardinality: 0..1
+    relationships:
+      hierarchy:
+        description: Canonical child-to-parent containment; inverse is a derived view,
+          not an authored child list.
+        reference: parent
+        kind: part-of
+        inverse: contains
+  Consumer:
+    description: Optional independently modeled person, system or agent that uses
+      a capability.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      refinement:
+        description: Definition maturity under the Product lifecycle, separate from native OKF
+          document status.
+        type: Refinement
+      deprecated:
+        description: True marks a definition being retired; absence means unmarked,
+          not implemented or safe to delete.
+        type: bool
+  Principle:
+    description: Optional reusable decision priority at a Product knowledge layer.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      refinement:
+        description: Definition maturity under the Product lifecycle, separate from native OKF
+          document status.
+        type: Refinement
+        required: true
+      layer:
+        description: The layer where this principle guides decisions.
+        type: Layer
+        required: true
+      deprecated:
+        description: True marks a definition being retired; absence means unmarked,
+          not implemented or safe to delete.
+        type: bool
+    references:
+      intent:
+        description: Optional Intent scope for an Intent-layer principle.
+        target: Intent
+        cardinality: 0..1
+      dimension:
+        description: Optional Dimension scope for an Architecture-layer principle;
+          otherwise its architectural scope is stated in prose.
+        target: Dimension
+        cardinality: 0..1
+    relationships:
+      intent_scope:
+        description: Principle-to-scope decision guidance; not execution or exception
+          authority.
+        reference: intent
+        kind: guides
+        inverse: guided-by
+      dimension_scope:
+        description: Principle-to-scope decision guidance; not execution or exception
+          authority.
+        reference: dimension
+        kind: guides
+        inverse: guided-by
+  Capability:
+    description: Consumer-observable behavior. State required nested scope and true Product
+      dependencies explicitly. The body may describe an end-to-end flow from the consumer's
+      trigger to an observable outcome, including alternatives and failures.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      refinement:
+        description: Definition maturity under the Product lifecycle, separate from native OKF
+          document status.
+        type: Refinement
+        required: true
+      implementation:
+        description: Observed realization state for the complete declared target when applicable.
+          Product lifecycle governs how aggregate states are derived.
+        type: Implementation
+      required_in_parent:
+        description: Whether this child belongs to its parent’s required scope; establish
+          explicitly at Specified, never infer false from absence.
+        type: bool
+      deprecated:
+        description: True marks a definition being retired; absence means unmarked,
+          not implemented or safe to delete.
+        type: bool
+    references:
+      parent:
+        description: Actual current owning parent; native path reference, never inferred
+          from record identity.
+        target: Capability
+        cardinality: 0..1
+      intents:
+        description: Product intents served by this capability; refined meaning and
+          scope remain in those definitions.
+        target: Intent
+        cardinality: 0..n
+      consumers:
+        description: Optional independently modeled consumers; use prose instead when
+          no reusable Consumer identity is needed.
+        target: Consumer
+        cardinality: 0..n
+      depends_on:
+        description: True Product dependency, not build order; mutual dependencies
+          need explicit meaning rather than a blanket cycle ban.
+        target: Capability
+        cardinality: 0..n
+    relationships:
+      hierarchy:
+        description: Canonical child-to-parent containment; inverse is a derived view,
+          not an authored child list.
+        reference: parent
+        kind: part-of
+        inverse: contains
+      purpose:
+        description: Capability-to-intent or consumer purpose relationship, not a
+          Planning assignment.
+        reference: intents
+        kind: serves
+        inverse: served-by
+      audience:
+        description: Capability-to-intent or consumer purpose relationship, not a
+          Planning assignment.
+        reference: consumers
+        kind: serves
+        inverse: served-by
+      dependencies:
+        description: Dependent-to-prerequisite relationship; does not transfer ownership.
+        reference: depends_on
+        kind: depends-on
+        inverse: needed-by
+  Variant:
+    description: Consumer-observable alternative owned by exactly one Capability.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      refinement:
+        description: Definition maturity under the Product lifecycle, separate from native OKF
+          document status.
+        type: Refinement
+        required: true
+      implementation:
+        description: Observed realization state for the complete declared target when applicable.
+          Product lifecycle governs how aggregate states are derived.
+        type: Implementation
+      required_in_capability:
+        description: Whether this variant belongs to its capability’s required scope;
+          alternatives and scoped applicability remain explicit.
+        type: bool
+      deprecated:
+        description: True marks a definition being retired; absence means unmarked,
+          not implemented or safe to delete.
+        type: bool
+    references:
+      capability:
+        description: Exactly one semantic owning Capability; this ownership is distinct
+          from applicability or authorship.
+        target: Capability
+        cardinality: 1..1
+      depends_on:
+        description: True Product dependency, not build order; mutual dependencies
+          need explicit meaning rather than a blanket cycle ban.
+        target:
+        - Capability
+        - Variant
+        cardinality: 0..n
+    relationships:
+      ownership:
+        description: Variant-to-capability semantic ownership; reverse discovery does
+          not require a duplicated list.
+        reference: capability
+        kind: variant-of
+        inverse: has-variant
+      dependencies:
+        description: Dependent-to-prerequisite relationship; does not transfer ownership.
+        reference: depends_on
+        kind: depends-on
+        inverse: needed-by
+  Criterion:
+    description: Observable acceptance condition owned by one Capability and explicitly
+      applicable to variants or configurations.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      refinement:
+        description: Definition maturity under the Product lifecycle, separate from native OKF
+          document status.
+        type: Refinement
+        required: true
+      manual:
+        description: Marks a criterion needing manual observation; it does not supply
+          a result or waive the assessment required by the selected verification path.
+        type: bool
+      configurations:
+        description: Names of applicable configurations defined in Product prose;
+          not new concepts or implicit scope waivers.
+        type: list
+        item: string
+      deviations:
+        description: Actual bounded accepted failures with retained reason and human
+          attribution; no Planning backlinks.
+        type: list
+        item: AcceptedDeviation
+      deprecated:
+        description: True marks a definition being retired; absence means unmarked,
+          not implemented or safe to delete.
+        type: bool
+    references:
+      capability:
+        description: Exactly one semantic owning Capability; this ownership is distinct
+          from applicability or authorship.
+        target: Capability
+        cardinality: 1..1
+      variants:
+        description: Variants to which this criterion applies; configuration conditions
+          are recorded alongside the reference.
+        target: Variant
+        cardinality: 0..n
+    relationships:
+      ownership:
+        description: Criterion-to-capability semantic ownership; applicability can
+          include other reviewed scopes.
+        reference: capability
+        kind: criterion-of
+        inverse: has-criterion
+      applicability:
+        description: Criterion applicability to referenced variants, interpreted with
+          its configuration scope.
+        reference: variants
+        kind: applies-to
+        inverse: subject-to
+  Component:
+    description: Structural responsibility and boundaries realizing capabilities. Record
+      technology constraints that shape the structure. Subsystems use this same type.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      refinement:
+        description: Definition maturity under the Product lifecycle, separate from native OKF
+          document status.
+        type: Refinement
+        required: true
+      implementation:
+        description: Observed realization state for the complete declared target when applicable.
+          Product lifecycle governs how aggregate states are derived.
+        type: Implementation
+      required_in_parent:
+        description: Whether this child belongs to its parent’s required scope; establish
+          explicitly at Specified, never infer false from absence.
+        type: bool
+      deprecated:
+        description: True marks a definition being retired; absence means unmarked,
+          not implemented or safe to delete.
+        type: bool
+    references:
+      parent:
+        description: Actual current owning parent; native path reference, never inferred
+          from record identity.
+        target: Component
+        cardinality: 0..1
+      capabilities:
+        description: Capabilities this structural component realizes; realization
+          is distinct from implementation status.
+        target: Capability
+        cardinality: 0..n
+      depends_on:
+        description: True Product dependency, not build order; mutual dependencies
+          need explicit meaning rather than a blanket cycle ban.
+        target: Component
+        cardinality: 0..n
+    relationships:
+      hierarchy:
+        description: Canonical child-to-parent containment; inverse is a derived view,
+          not an authored child list.
+        reference: parent
+        kind: part-of
+        inverse: contains
+      realization:
+        description: Lower-level definition realizes higher-level meaning; the link
+          alone is not completion evidence.
+        reference: capabilities
+        kind: realizes
+        inverse: realized-by
+      dependencies:
+        description: Dependent-to-prerequisite relationship; does not transfer ownership.
+        reference: depends_on
+        kind: depends-on
+        inverse: needed-by
+  Interface:
+    description: Entry point owned by one Component and conforming to referenced Contracts.
+      Include design-shaping interaction or protocol details.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      refinement:
+        description: Definition maturity under the Product lifecycle, separate from native OKF
+          document status.
+        type: Refinement
+        required: true
+      implementation:
+        description: Observed realization state for the complete declared target when applicable.
+          Product lifecycle governs how aggregate states are derived.
+        type: Implementation
+      deprecated:
+        description: True marks a definition being retired; absence means unmarked,
+          not implemented or safe to delete.
+        type: bool
+    references:
+      component:
+        description: Exactly one owning Component for this Interface.
+        target: Component
+        cardinality: 1..1
+      contracts:
+        description: Contracts implemented by this Interface; Contract parties and
+          guarantees remain authoritative in Product.
+        target: Contract
+        cardinality: 0..n
+    relationships:
+      ownership:
+        description: Interface-to-component ownership, distinct from conformance to
+          a shared Contract.
+        reference: component
+        kind: interface-of
+        inverse: has-interface
+      conformance:
+        description: Interface-to-Contract conformance responsibility; actual satisfaction
+          requires scoped evidence.
+        reference: contracts
+        kind: conforms-to
+        inverse: implemented-by
+  Contract:
+    description: Authoritative agreement on behavior and data. Its body states parties,
+      guarantees, binding protocol details and supported scope. The body may describe a process
+      shared by participants, including handoffs, required ordering, decision authority and
+      completion conditions.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      refinement:
+        description: Definition maturity under the Product lifecycle, separate from native OKF
+          document status.
+        type: Refinement
+        required: true
+      implementation:
+        description: Observed realization state for the complete declared target when applicable.
+          Product lifecycle governs how aggregate states are derived.
+        type: Implementation
+      deviations:
+        description: Actual bounded accepted failures with retained reason and human
+          attribution; no Planning backlinks.
+        type: list
+        item: AcceptedDeviation
+      deprecated:
+        description: True marks a definition being retired; absence means unmarked,
+          not implemented or safe to delete.
+        type: bool
+    references:
+      depends_on:
+        description: True Product dependency, not build order; mutual dependencies
+          need explicit meaning rather than a blanket cycle ban.
+        target: Contract
+        cardinality: 0..n
+    relationships:
+      dependencies:
+        description: Dependent-to-prerequisite relationship; does not transfer ownership.
+        reference: depends_on
+        kind: depends-on
+        inverse: needed-by
+  Dimension:
+    description: Family of architectural choices; it has refinement but no independent
+      implementation state.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      refinement:
+        description: Definition maturity under the Product lifecycle, separate from native OKF
+          document status.
+        type: Refinement
+        required: true
+      deprecated:
+        description: True marks a definition being retired; absence means unmarked,
+          not implemented or safe to delete.
+        type: bool
+  Option:
+    description: Alternative within one Dimension, including a named technology when
+      its selection shapes the design. Record its rationale and consequences.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      refinement:
+        description: Definition maturity under the Product lifecycle, separate from native OKF
+          document status.
+        type: Refinement
+        required: true
+      implementation:
+        description: Observed realization state for the complete declared target when applicable.
+          Product lifecycle governs how aggregate states are derived.
+        type: Implementation
+      deprecated:
+        description: True marks a definition being retired; absence means unmarked,
+          not implemented or safe to delete.
+        type: bool
+    references:
+      dimension:
+        description: Exactly one owning Dimension for this architectural option.
+        target: Dimension
+        cardinality: 1..1
+      invariants:
+        description: Invariants that apply to this option.
+        target: Invariant
+        cardinality: 0..n
+      depends_on:
+        description: True Product dependency, not build order; mutual dependencies
+          need explicit meaning rather than a blanket cycle ban.
+        target: Option
+        cardinality: 0..n
+    relationships:
+      choice_family:
+        description: Option-to-Dimension membership in a family of architectural alternatives.
+        reference: dimension
+        kind: option-of
+        inverse: has-option
+      guarantees:
+        description: Option is subject to the referenced invariant.
+        reference: invariants
+        kind: subject-to
+        inverse: constrains
+      dependencies:
+        description: Dependent-to-prerequisite relationship; does not transfer ownership.
+        reference: depends_on
+        kind: depends-on
+        inverse: needed-by
+  Invariant:
+    description: Hard checkable global or dimension-scoped Product rule. Product assurance
+      governs how failures are resolved.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      refinement:
+        description: Definition maturity under the Product lifecycle, separate from native OKF
+          document status.
+        type: Refinement
+        required: true
+      deprecated:
+        description: True marks a definition being retired; absence means unmarked,
+          not implemented or safe to delete.
+        type: bool
+    references:
+      dimension:
+        description: Owning or applicable Dimension; absence on an Invariant means
+          global Product scope.
+        target: Dimension
+        cardinality: 0..1
+    relationships:
+      scope:
+        description: Invariant-to-Dimension scope; principle guidance uses a different
+          relationship.
+        reference: dimension
+        kind: constrains
+        inverse: constrained-by
+  TechnicalDesign:
+    description: Latest concrete realization target with relevant code and configuration
+      mappings.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      refinement:
+        description: Definition maturity under the Product lifecycle, separate from native OKF
+          document status.
+        type: Refinement
+        required: true
+      implementation:
+        description: Observed realization state for the complete declared target when applicable.
+          Product lifecycle governs how aggregate states are derived.
+        type: Implementation
+      deprecated:
+        description: True marks a definition being retired; absence means unmarked,
+          not implemented or safe to delete.
+        type: bool
+    references:
+      realizes:
+        description: Higher-level architecture/Contract targets realized by this TechnicalDesign;
+          not proof that realization exists.
+        target:
+        - Component
+        - Interface
+        - Contract
+        - Option
+        cardinality: 0..n
+      options:
+        description: Architectural choices used by this target, distinct from Options
+          that the design itself realizes.
+        target: Option
+        cardinality: 0..n
+    relationships:
+      realization:
+        description: Lower-level definition realizes higher-level meaning; the link
+          alone is not completion evidence.
+        reference: realizes
+        kind: realizes
+        inverse: realized-by
+      selection:
+        description: Explicit selection of existing Product members, distinct from
+          containment.
+        reference: options
+        kind: selects
+        inverse: selected-by
+  Specification:
+    description: Bounded change toward referenced TechnicalDesign targets and existing
+      Product obligations; no Planning breakdown.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      refinement:
+        description: Definition maturity under the Product lifecycle, separate from native OKF
+          document status.
+        type: Refinement
+        required: true
+      implementation:
+        description: Observed realization state for the complete declared target when applicable.
+          Product lifecycle governs how aggregate states are derived.
+        type: Implementation
+      deprecated:
+        description: True marks a definition being retired; absence means unmarked,
+          not implemented or safe to delete.
+        type: bool
+    references:
+      designs:
+        description: TechnicalDesign targets changed by this Specification; at least
+          one adequate target is required at Specified.
+        target: TechnicalDesign
+        cardinality: 0..n
+      affected:
+        description: Existing Product scope affected by this bounded change; no Planning
+          or code ownership is implied.
+        target:
+        - Capability
+        - Variant
+        - Component
+        - Interface
+        - Contract
+        - Option
+        - Edition
+        cardinality: 0..n
+      obligations:
+        description: Existing Product obligations addressed by this scope; links do
+          not establish verification or completeness.
+        target:
+        - Criterion
+        - Contract
+        - Invariant
+        cardinality: 0..n
+    relationships:
+      design_change:
+        description: Specification-to-design change definition, not a copy of a Planning
+          work item.
+        reference: designs
+        kind: changes
+        inverse: changed-by
+      affected_scope:
+        description: Declared affected Product scope; exact change and constraints
+          remain in the Specification body.
+        reference: affected
+        kind: affects
+        inverse: affected-by
+      required_behavior:
+        description: Assigned or required obligation scope; does not itself prove
+          satisfaction or adequate verification.
+        reference: obligations
+        kind: addresses
+        inverse: addressed-by
+  Edition:
+    description: Selection of required capabilities and variants; implementation is
+      derived from selected scope and integration obligations.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      refinement:
+        description: Definition maturity under the Product lifecycle, separate from native OKF
+          document status.
+        type: Refinement
+        required: true
+      deprecated:
+        description: True marks a definition being retired; absence means unmarked,
+          not implemented or safe to delete.
+        type: bool
+    references:
+      selects:
+        description: Capabilities and variants required by this Edition; aggregate
+          completion includes scope-level obligations.
+        target:
+        - Capability
+        - Variant
+        cardinality: 0..n
+    relationships:
+      selection:
+        description: Explicit selection of existing Product members, distinct from
+          containment.
+        reference: selects
+        kind: selects
+        inverse: selected-by

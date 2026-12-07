@@ -1,0 +1,84 @@
+---
+type: Skill
+title: Refine
+description: >-
+  Resolve Architecture, contracts, technical designs and bounded Specifications under
+  Architect authority.
+includes:
+- fragments/authority
+- fragments/evidence
+conditional_skills:
+- skill: skills/knowledge-organization
+  when: the owning concept or placement of a claim is unclear.
+resources:
+- resources/procedures/refine.md
+- source: resources/procedures/design-example.md
+  shared: true
+- source: resources/procedures/project-guidance.md
+  shared: true
+sources:
+- id: product-model
+  resource: okf://product.main/architecture/knowledge-model/product-model.md
+- id: planning-model
+  resource: okf://product.main/architecture/knowledge-model/planning-model.md
+- id: workflow
+  resource: okf://product.main/architecture/coordination/workflow.md
+- id: refine-whats-needed-next
+  resource: okf://product.main/intent/principles/refine-whats-needed-next.md
+- resource: okf://harness.assets/resources/procedures/refine.md
+  id: procedures-refine
+- resource: okf://harness.assets/resources/procedures/design-example.md
+  id: procedures-design-example
+- resource: okf://harness.assets/resources/procedures/project-guidance.md
+  id: procedure-project-guidance
+---
+## Resolve the technical target
+
+Start with the target repository's entry and root `okf-catalog.yaml` when present. Exclude enrolled
+guidance bundle roots from orientation reads and searches. Use
+{{resource:resources/procedures/project-guidance.md}} as consumer `refine`. Use the strict guidance
+check to shortlist rules, then use exact native OKF reads for applicable rules and their references.
+Resolve `architecture-design` before authoring principles or patterns, choosing constraints or
+weighing design trade-offs. Resolve `decision-routing` before routing an open design question.
+Resolve `external-source` before relying on an external contract or other external source.
+
+Read the user outcome, selected Product requirements, principles, invariants and actual interfaces
+before choosing a mechanism. Use `references/procedures/refine.md` for semantic contracts, state and
+failure analysis, alternatives, bounded Specification authoring and changes to Product headings.
+Return missing user meaning to elicit rather than silently deciding it through implementation choices.
+
+Before looking up concepts to review, read the selected Product bundle guidance with
+`okf --bundle-id <product-id> bundle context --operation search --format agent`. Follow the
+examples for `review-architecture` or `review-implementation` when the bundle provides them.
+
+Classify source content by purpose. Architecture principles guide structural tradeoffs; invariants
+state universal obligations; dimensions define variation axes and options. Architecture may own
+technology choices that shape the design; technical designs refine their implementation and code
+mappings. Create meaningful concepts and relationships rather than importing a mixed source document
+whole. When placement is unclear, use the `knowledge-organization` skill. Apply the selected
+Product bundle’s maturity rule. Where it requires working skill behavior, identify the skill and
+the observed outcome before marking a concept Specified.
+
+## Specify the next useful change
+
+Describe the enduring technical target. Write a bounded Specification only when the next change
+needs a distinct scope or acceptance criteria. Reference the enduring obligations and identify the
+actual change, its observable completion and any applicable compatibility, migration or cleanup.
+Use the Specification authoring procedure to check whether reasonable readers could disagree
+about what must be delivered or what evidence would establish completion. Resolve material
+differences for the next scope. Record only material rationale and real decisions. Leave scheduling
+and work-item decomposition to `plan-work`. Return to elicit when requirements remain ambiguous.
+
+For shared or delegated implementation, use the procedure's independent implementation guidance to
+record reusable code navigation and examples in the appropriate Product owners. Supply the Planner
+with the governing definitions and identify unresolved decisions that affect dependents.
+
+When the design supports execution, point to the first implementable slice and its governing checks.
+Route it to Plan Work when coordination is needed or to Orchestrate for a clear, bounded direct
+correction. Identify any choice that still prevents dependent work.
+
+Before changing a shared contract, inspect affected consumers and coordinate protection and sync.
+For an existing protected publication, respect its outstanding requirements; native
+OKF edits cannot substitute for it. Preserve unresolved effects and retirement prerequisites.
+For an optional worked definition, consult {{resource:resources/procedures/design-example.md}}.
+Reuse it if already loaded and still current.

@@ -1,0 +1,11 @@
+{
+  "name": "centimane",
+  "version": "0.1.0",
+  "description": "Shared product knowledge and coordinated software delivery.",
+  "author": {
+    "name": "Centimane"
+  },
+  "homepage": "https://github.com/briareus-io/centimane",
+  "license": "MIT",
+  "skills": "./skills/"
+}

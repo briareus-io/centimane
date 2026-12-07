@@ -1,0 +1,131 @@
+# Status: normative specification; runtime acceptance pending.
+# Optional Centimane asset sidecar, not an installed bundle or generated host assets.
+okf_ontology: '0.1'
+field_types:
+  FragmentName:
+    description: Logical fragment slot in the effective source map, not a physical file locator.
+    base: string
+    pattern: ^fragments/[a-z][a-z0-9-]*$
+  SkillName:
+    description: Logical skill slot in the effective source map, not proof of availability.
+    base: string
+    pattern: ^skills/[a-z][a-z0-9-]*$
+  ConditionalSkill:
+    description: Skill availability is required during composition; the named runtime trigger determines loading. The composer does not evaluate arbitrary condition prose.
+    base: object
+    fields:
+      skill:
+        type: SkillName
+        required: true
+      when:
+        type: string
+        required: true
+    additional_properties: false
+  ResourceMapping:
+    description: Explicit logical resource with a skill-relative destination or a shared guidance locator. The composer checks existence, safe path containment, kind, collisions and source identity. Reading or copying a resource does not authorize executing it.
+    base: object
+    fields:
+      source:
+        type: string
+        required: true
+        pattern: ^resources/.+$
+      destination:
+        description: Skill-relative output path for a copied resource. Shared guidance omits it.
+        type: string
+      executable:
+        description: Requested output executable bit; omission means false, not inferred permission to run.
+        type: bool
+      shared:
+        description: Resolve one shared guidance locator for all consuming skills. Shared guidance omits destination and executable.
+        type: bool
+    additional_properties: false
+concepts:
+  Role:
+    description: One fixed-role source definition. Instructions live in the nonempty Markdown body; source path or explicit configuration slot establishes logical identity. The host renderer preserves role identity and write scope. Required dependencies, host support and replacements are composition/workflow checks, not ontology proof.
+    requires:
+    - title
+    - description
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      role:
+        description: Canonical responsibility; changing a role label cannot grant new authority.
+        type: enum
+        required: true
+        values:
+        - Analyst
+        - Architect
+        - Planner
+        - Builder
+        - Verifier
+        - Librarian
+        - Orchestrator
+        - Surveyor
+        - Explorer
+        - Advisor
+      read_only:
+        description: >-
+          When true, supporting hosts render a restricted tool list. Fixed role instructions still
+          govern write authority. When omitted, the flag defaults to true for legacy Advisor
+          sources by canonical role and false for every other role.
+        type: bool
+      includes:
+        description: Ordered literal fragment includes, followed by the role body.
+        type: list
+        item: FragmentName
+      skills:
+        description: Required workflow/domain skill dependencies by logical slot.
+        type: list
+        item: SkillName
+      conditional_skills:
+        description: Required available dependencies loaded only for their stated assignment trigger.
+        type: list
+        item: ConditionalSkill
+  Skill:
+    description: One shared skill procedure with invocation cues in its description and nonempty Markdown body. Required and conditional dependencies and resource mappings are resolved against the effective source map. Resources accept logical resource strings or explicit ResourceMapping objects; the composer validates this union because OKF ontology cannot express it.
+    requires:
+    - title
+    - description
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+      includes:
+        description: Ordered literal fragment includes, followed by the skill body.
+        type: list
+        item: FragmentName
+      skills:
+        description: Required skill dependencies; no self-reference or composition cycle.
+        type: list
+        item: SkillName
+      conditional_skills:
+        description: Dependencies available in the package but loaded only when applicable.
+        type: list
+        item: ConditionalSkill
+  Fragment:
+    description: Literal reusable instruction text in a nonempty Markdown body. No recursive includes, skill dependencies, resource mappings or template evaluation. The composer rejects composition fields on fragments even though OKF root metadata remains extensible. A fragment changes no role authority by itself.
+    requires:
+    - title
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+  Guidance:
+    description: Maintained Centimane runtime guidance.
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+  Contract:
+    description: Maintained Centimane operation contract.
+    fields:
+      title:
+        type: string
+      description:
+        type: string
+description: Shared logical role, skill and fragment definitions for file-backed or optional OKF-bundle sources. The composer resolves logical dependencies after explicit additions/replacements; these strings are not automatically native OKF reference edges. Resources remain ordinary supporting files/resources, not a fourth asset concept type.

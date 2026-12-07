@@ -1,0 +1,143 @@
+manifest_version: 1
+guidance:
+  instructions: |
+    In concept frontmatter, use extensionless concept IDs for ontology references. Use
+    `/path/to/concept` within a bundle and `okf://<registered-bundle-id>/path/to/concept` across
+    bundles where the ontology permits it. For concept provenance in `sources[].resource`, use
+    `okf://<registered-bundle-id>/path/to/concept.md` so OKF can discover the source relationship.
+    Use the actual catalog identity. Preserve file locators for file-based
+    evidence and artifacts, and use the declared slot or path for host resource mappings.
+
+    Select the Planning bundle for the current work by its registered ID. A catalog can
+    register multiple Planning bundles. Planning IDs are scoped to the selected bundle.
+    Share each Planning bundle's canonical root across worktrees that use it.
+
+  rules:
+    - id: record-lookup
+      description: Resolve Planning IDs and inspect record metadata.
+      operations:
+        - search
+        - list
+      instructions: |
+        Replace `planning.main` with the registered ID for this Planning bundle. The
+        `planning-review` view shows the stable Planning ID alongside the current OKF concept
+        ID, title, type, state and parent.
+
+        ```sh
+        okf --bundle-id planning.main search --preset work-items --view planning-review --full-scan
+        okf --bundle-id planning.main search --facet-filter 'type in ["Increment", "WorkItem"]' \
+          --view planning-review --full-scan
+        okf --bundle-id planning.main search --field planning_id=EXPORT-API-3 \
+          --view planning-review --full-scan
+        ```
+
+        The last query finds the current concept path after a move. Defects and Lessons have no
+        Planning ID. Use an unfiltered full scan to check removal or impact across all concept
+        types.
+
+    - id: saved-query-reads
+      description: Check scope and completeness for saved Planning queries.
+      operations:
+        - query
+      instructions: |
+        Use `increment-work-items` with `--body` for an Increment's direct WorkItems and
+        read child Increments separately. For `work-item-product-scope`, pass each relevant
+        registered Product bundle with `--scope-bundle`. Read the Specifications for
+        governing scope and use direct relationships or a graph when attribution matters.
+        For results that need all matches, use `--full-scan` and check the examined scope,
+        saved-query summary, and operation trailer.
+
+    - id: record-writes
+      description: Preserve Planning identities, references, and authoring conventions.
+      operations:
+        - add
+        - edit
+        - mv
+        - rm
+        - changeset plan
+        - changeset apply
+      instructions_file: .okf-bundle/record-authoring.txt
+
+workflows:
+  record-authoring:
+    description: Prepare a Planning record change through Centimane, Git, or native OKF.
+    instructions_file: .okf-bundle/record-authoring.txt
+  increment-checkpoint:
+    description: Read an Increment's direct WorkItems for its checkpoint.
+    uses_queries:
+      - increment-work-items
+    instructions: |
+      Replace `planning.main` with the selected Planning bundle ID and set `increment` to the
+      Increment's concept ID. Read its direct WorkItem bodies in one call.
+
+      ```sh
+      okf --bundle-id planning.main query increment-work-items "$increment" \
+        --body --full-scan --json
+      ```
+
+      Read child Increments separately. Check the examined scope, saved-query summary, and operation
+      trailer before reporting complete coverage.
+  work-item-scope:
+    description: Read the Product definitions reached through a WorkItem's Specifications.
+    uses_queries:
+      - work-item-product-scope
+    instructions: |
+      Replace `planning.main` and `product.main` with the registered bundle IDs and set `work_item`
+      to the WorkItem's concept ID. Pass each relevant Product bundle explicitly with `--scope-bundle`.
+
+      ```sh
+      okf --bundle-id planning.main --scope-bundle product.main \
+        query work-item-product-scope "$work_item" \
+        --project '$bundle' --project '$id' --project title --full-scan --json
+      ```
+
+      Read the Specifications themselves for the governing scope. Use direct relationships or
+      a graph when the review needs attribution. Check the examined scope, saved-query summary, and
+      operation trailer before reporting complete coverage.
+
+settings:
+  query_presets:
+    work-items:
+      operations:
+      - search
+      - list
+      query:
+        type: WorkItem
+  views:
+    planning-review:
+      columns:
+      - planning_id
+      - $id
+      - title
+      - type
+      - state
+      - parent
+  saved_queries:
+    increment-work-items:
+      from: concept
+      steps:
+      - backlinks:
+          kind:
+          - part-of
+          related_type:
+          - WorkItem
+    work-item-product-scope:
+      from: concept
+      steps:
+      - links:
+          kind:
+          - contributes-to
+          related_type:
+          - Specification
+      - links:
+          kind:
+          - changes
+          - affects
+          - addresses
+  formatting:
+    yaml:
+      style: readable
+      line_width: 100
+    markdown:
+      wrap_prose: true
+      line_width: 100

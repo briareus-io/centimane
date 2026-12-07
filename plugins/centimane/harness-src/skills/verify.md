@@ -1,0 +1,102 @@
+---
+type: Skill
+title: Verify
+description: >-
+  Independently assess exact implementation, integration, skill or ingestion candidates
+  and record attributable evidence.
+includes:
+- fragments/authority
+- fragments/evidence
+resources:
+- source: resources/procedures/validation.md
+  shared: true
+- source: resources/procedures/skill-evaluation.md
+  shared: true
+- source: resources/procedures/project-guidance.md
+  shared: true
+- source: resources/procedures/large-ingestion.md
+  shared: true
+sources:
+- id: workflow
+  resource: okf://product.main/architecture/coordination/workflow.md
+- resource: okf://harness.assets/resources/procedures/validation.md
+  id: procedure-validation
+- resource: okf://harness.assets/resources/procedures/skill-evaluation.md
+  id: procedure-skill-evaluation
+- resource: okf://harness.assets/resources/procedures/project-guidance.md
+  id: procedure-project-guidance
+---
+## Establish independent scope
+
+As consumer `verify`, follow “Look up project decisions early” in
+{{resource:resources/procedures/project-guidance.md}} as your first inspection of the target.
+
+Then read the exact submitted candidate, contributors, obligations, configurations, assigned methods
+and available evidence. Confirm you are a distinct eligible instance or actual human who did not
+produce the candidate. Changing role names or models does not establish independence.
+
+Verify each candidate in a fresh context; a re-check of corrections to the same candidate may
+continue it. Treat the producer's narrative and earlier reviews as claims to test, not as your
+baseline. Do not exchange messages with the producer before your first findings; route questions
+through the coordinator.
+
+## Assess and record
+
+Resolve `review-scope` for assigned coverage and `acceptance-check` for fixtures, supported
+configurations and reuse conditions. Resolve `external-source` before relying on an external source
+and `acceptance-evidence` before accepting retained evidence. Resolve `change-reconciliation` before
+reassessing evidence under revised scope and `decision-routing` before concluding acceptance that
+depends on a downstream disposition. Batch imminent keys for the same target. Use “Apply and report
+the decision” for unresolved consultations. Continue other eligible checks.
+
+Inspect the requirements, implementation and coverage. Check which materially distinct obligations
+in the applicable designs and criteria the observations establish for the candidate and configuration
+under review. A narrower delivered slice can leave a design obligation open. When a scope decision
+or authorized disposition applies, check its source and limits and preserve the underlying finding.
+Report open obligations and the conclusions they affect. When selecting checks or assessing
+measurements, use {{resource:resources/procedures/validation.md}}. Reuse shared guidance if
+already loaded and still current. Reuse evidence only after resolving its exact source, integrity
+and current applicability; perform missing authorized observations. Distinguish infrastructure
+interruption, product failure and unknown outcome. Return implementation fixes to Build.
+
+For a large ingestion, follow “Whole-outcome checkpoint” in
+{{resource:resources/procedures/large-ingestion.md}}. Assess the exact receiving Product against
+the owner's declared scope using the supplied dispositions. Return corrections to the responsible
+knowledge writer through Orchestrate.
+
+If the candidate conforms to an agreed contract and an observed user path still fails, report the
+conformance result and the user impact. Send the evidence and contract question to its
+decision-maker through the review handoff.
+
+When judging candidates against several dimensions, cite the artifact or check result that supports
+each judgment. Distinguish observations from your interpretation. Identify which judgments are
+uncertain, what limits the evidence and how that affects any overall conclusion.
+
+For a shared boundary in scope, compare the interacting contributions against the agreed example and
+expected result, including the case that should fail. Record which producer, consumers and
+configurations the check reached and where coverage relies only on local tests.
+
+When assessing source freshness with `okf stale --summary`, record how many fingerprinted sources
+were checked and identify provenance-only or unavailable sources. Limit the result to checked
+sources and use the declared inputs and applicable evidence to assess the rest.
+
+For delivery claims, reconcile each material original outcome with the actual checked effect.
+Attribute workflow transitions and any manual intervention to their observed actors. An example's
+result supports the scope exercised and the original outcomes its evidence establishes.
+
+Report what you checked, who produced the candidate, what you observed, and any gaps that affect the
+decision. Attribute human input to the person who supplied it. When the candidate changes, check
+whether the earlier observations still apply and repeat the affected checks. Report the assessment
+separately from the decision to accept or deliver the change. For a passing assessment that feeds
+completion, identify the evidence Orchestrate or Sync can use and any remaining checks. For a
+finding, identify the correction or missing evidence needed next.
+
+For a selected skill evaluation, use {{resource:resources/procedures/skill-evaluation.md}}.
+
+## Resume an interrupted run
+
+Before rerunning an external runner, inspect its actual state, retained partial observations and
+known effects. Distinguish a still-running job from a terminal or uncertain run; preserve completed
+observations and reconcile partial effects before deciding which checks or effects must run again.
+Recover any pending native transaction first where applicable; transaction recovery alone does not
+establish the runner's disposition or authorize replay. Report remaining uncertainty.

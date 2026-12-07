@@ -1,0 +1,127 @@
+manifest_version: 1
+guidance:
+  instructions: |
+    In concept frontmatter, use extensionless concept IDs for ontology references. Use
+    `/path/to/concept` within a bundle and `okf://<registered-bundle-id>/path/to/concept` across
+    bundles where the ontology permits it. For concept provenance in `sources[].resource`, use
+    `okf://<registered-bundle-id>/path/to/concept.md` so OKF can discover the source relationship.
+    Use the actual catalog identity. Preserve file locators for file-based
+    evidence and artifacts, and use the declared slot or path for host resource mappings.
+
+    When authoring YAML, including Markdown frontmatter, use block style for nonempty collections and
+    readable multiline strings; retain quotes needed for string types. Empty `[]` and `{}` are valid.
+    When authoring TOML with multiline text, use native multiline strings where suitable and preserve
+    the exact parsed value.
+
+    Materialize ingested Product knowledge as self-contained concepts with substantive claims in their
+    bodies. Source references preserve provenance; they do not replace the ingested knowledge or defer
+    its ownership to the source. Preserve uncertainty and review status without inventing approval,
+    implementation or verification. Operational skills and reusable templates have their own
+    distribution responsibility; Product development specifications are not consumer runtime
+    dependencies or skill reference copies.
+    Keep required citations, verification inputs and evidence that current knowledge depends on.
+    Never record full or abbreviated Git commit hashes in Product, including in prose, frontmatter,
+    or source references. Record exact Git revisions needed for execution or verification in Planning.
+    Remove migration-only provenance entries when the assignment asks for it, without retaining
+    obsolete resource paths or creating a replacement ledger of retired source paths. A working
+    ingestion ledger kept in Planning while ingestion is under way is legitimate.
+
+    Classify claims before choosing files. Intent explains purpose and consumers. Behavior defines
+    observable outcomes. Architecture defines structure, interactions, guarantees and
+    design-shaping choices. Implementation covers concrete targets and code mappings. Split claims
+    when ownership, abstraction, applicability, lifecycle or retrieval needs differ. Use shared
+    owning definitions and explicit relations. Preserve qualifications and provenance.
+
+    Organize new and migrated concepts by semantic subject under intent/, capabilities/, architecture/,
+    technical-design/, specifications/ and editions/ as applicable. Keep related variants and criteria
+    with their capability scope. Refinement is metadata and a process, not a separate layer directory;
+    classify direction by its meaning. These are organization conventions, not new ontology types or
+    restrictions on valid existing paths. Create only useful concepts and directories. Indexes link to
+    the concepts that own the knowledge; avoid pointer-only imports and indiscriminate fragmentation.
+
+    For a top-to-bottom Product review, choose the preset for the current pass:
+
+    - `review-intent` for purpose, consumers and Intent principles. Start with the root Intent.
+    - `review-behavior` for capabilities, variants, criteria and edition selections.
+    - `review-architecture` for structure, contracts, guarantees and architectural choices.
+    - `review-implementation` for technical designs and bounded specifications.
+
+    List concepts and their states in one call. Use the selected bundle's registered identity in
+    place of `product.main` when it differs.
+
+    ```sh
+    okf --bundle-id product.main search --preset review-intent --view product-review --full-scan
+    ```
+
+    The review view shows effective document status, including the default `stable`. When review
+    provenance matters, select the review columns and trust tier explicitly:
+
+    ```sh
+    okf --bundle-id product.main search --preset review-intent --full-scan \
+      --columns '$id' --columns title --columns type --columns refinement \
+      --columns '$effective_status' --columns implementation --columns '$trust_tier'
+    ```
+
+    Refinement, document status and implementation state describe different facts. Use them to orient the
+    review, and check the concepts and their evidence to decide what needs refinement. These
+    presets include concepts at every maturity. This bundle sets a stricter rule for Specified than
+    the Product lifecycle requires: reserve it for a clearly defined scope supported by evidence
+    that the relevant skills work as intended. Leave unproven concepts at their actual review
+    maturity.
+
+    Add facets only when counts help. One search returns matching concepts and counts across all
+    matches. Use the query summary and facet completeness fields to interpret the result.
+
+    ```sh
+    okf --bundle-id product.main search --preset review-architecture --full-scan --facets --facet type --facet refinement --json
+    ```
+settings:
+  formatting:
+    yaml:
+      style: readable
+      line_width: 100
+    markdown:
+      wrap_prose: true
+      line_width: 100
+  query_presets:
+    review-intent:
+      description: List purposes, consumers and Intent principles for review.
+      operations:
+      - search
+      query:
+        facet_filter:
+        - 'type in ["Intent", "Consumer"] OR layer = "Intent"'
+    review-behavior:
+      description: List consumer-observable behavior, criteria and edition selections for review.
+      operations:
+      - search
+      query:
+        facet_filter:
+        - >-
+          type in ["Capability", "Variant", "Criterion", "Edition"]
+          OR layer = "Behavior"
+    review-architecture:
+      description: List structure, contracts, guarantees and architectural choices for review.
+      operations:
+      - search
+      query:
+        facet_filter:
+        - >-
+          type in ["Component", "Interface", "Contract", "Invariant", "Dimension", "Option"]
+          OR layer = "Architecture"
+    review-implementation:
+      description: List technical designs and bounded specifications for review.
+      operations:
+      - search
+      query:
+        facet_filter:
+        - 'type in ["TechnicalDesign", "Specification"] OR layer = "Implementation"'
+  views:
+    product-review:
+      columns:
+      - $id
+      - title
+      - type
+      - refinement
+      - $effective_status
+      - implementation

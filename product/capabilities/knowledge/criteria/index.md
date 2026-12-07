@@ -1,0 +1,15 @@
+# Concepts
+
+* [Knowledge meaning and unresolved effects remain explicit](meaning-and-status.md)
+* [Decision context shows source coverage and unresolved inputs](decision-context-coverage.md)
+* [Recipients can use concise governing material](decision-context-scope-and-reuse.md)
+* [Semantic audit reports actual scope and findings](scoped-audit.md)
+* [The agent applies both project contributions on a relevant assignment](project-contributions-in-use.md)
+* [Agents identify and apply the project guidance in scope](applicable-project-guidance.md)
+* [Project guidance makes acceptance evidence usable](project-acceptance-evidence.md)
+* [External knowledge is applied with traceable scope](project-external-knowledge.md)
+* [Ingestion is planned before it goes deep](ingestion-plan-before-depth.md)
+* [Each ingestion area has a readable disposition that governs skipping](ingestion-dispositions-and-skipping.md)
+* [The declared ingestion outcome can be read from Product alone](ingestion-declared-outcome-readable.md)
+* [Ingested claims keep the standing and strength the sources support](ingestion-standing-and-strength.md)
+* [Dependent work pulls only the ingestion it needs](ingestion-pull-by-need.md)

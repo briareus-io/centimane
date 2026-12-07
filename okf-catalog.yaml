@@ -1,0 +1,19 @@
+catalog_version: 2
+default_bundle: product.main
+bundles:
+  product.main:
+    location:
+      type: directory
+      path: product
+  planning.main:
+    location:
+      type: directory
+      path: planning
+  harness.assets:
+    location:
+      type: directory
+      path: package/harness-src
+  guidance.project:
+    location:
+      type: directory
+      path: guidance

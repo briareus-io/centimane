@@ -1,0 +1,160 @@
+# Historical format 1 configuration schema retained for migration.
+# See ../../../technical-design/runtime/local-marketplace-build.md for the current package build.
+# JSON Schema expressed as YAML. Instances are legacy harness.yaml configuration files.
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Centimane composition configuration
+description: One source selector and explicit host bindings/additions/replacements.
+  Structural validation does not prove model availability, asset graph consistency,
+  safe paths, authority, output ownership or host adoption.
+type: object
+additionalProperties: false
+required: [format, source, hosts]
+properties:
+  format:
+    const: 1
+  source:
+    oneOf:
+      - type: object
+        additionalProperties: false
+        required: [directory]
+        properties:
+          directory: {$ref: '#/$defs/RelativePath'}
+      - type: object
+        additionalProperties: false
+        required: [bundle]
+        properties:
+          bundle: {$ref: '#/$defs/Nonblank'}
+  hosts:
+    type: object
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      codex: {$ref: '#/$defs/Host'}
+      claude: {$ref: '#/$defs/Host'}
+  package:
+    description: Explicit package identity for plugin rendering; no inferred release version.
+    type: object
+    additionalProperties: false
+    required: [name, version, description]
+    properties:
+      name: {$ref: '#/$defs/Slug'}
+      version: {$ref: '#/$defs/Nonblank'}
+      description: {$ref: '#/$defs/Nonblank'}
+  replacements: {$ref: '#/$defs/AssetMap'}
+  additions: {$ref: '#/$defs/AssetMap'}
+allOf:
+  - if:
+      properties:
+        hosts:
+          anyOf:
+            - required: [codex]
+              properties:
+                codex:
+                  properties:
+                    layout: {const: plugin}
+                  required: [layout]
+            - required: [claude]
+              properties:
+                claude:
+                  properties:
+                    layout: {const: plugin}
+                  required: [layout]
+      required: [hosts]
+    then:
+      required: [package]
+$defs:
+  Nonblank:
+    type: string
+    minLength: 1
+    pattern: '\S'
+  Slug:
+    type: string
+    pattern: '^[a-z][a-z0-9-]*$'
+  RelativePath:
+    description: Relative to the configuration file. The resolver additionally rejects
+      traversal, empty/unsafe components, NUL and escaping symlinks and checks expected
+      file/directory kind. This lexical check is not a filesystem containment proof.
+    type: string
+    minLength: 1
+    pattern: '^(?!\s*$)(?!/)(?![A-Za-z]:)(?!.*\\).+$'
+  Tier:
+    type: string
+    enum: [fast, balanced, deep]
+  Binding:
+    type: object
+    additionalProperties: false
+    required: [model, effort]
+    properties:
+      model: {$ref: '#/$defs/Nonblank'}
+      effort: {$ref: '#/$defs/Nonblank'}
+  Host:
+    type: object
+    additionalProperties: false
+    required: [layout, bindings]
+    allOf:
+      - if:
+          properties:
+            layout: {const: plugin}
+          required: [layout]
+        then:
+          not:
+            required: [entry]
+    properties:
+      layout:
+        type: string
+        enum: [repository, plugin]
+      entry:
+        description: Explicit repository entry fragment; emitted only when selected as a root.
+        type: string
+        pattern: '^fragments/[a-z][a-z0-9-]*$'
+      bindings:
+        description: Every tier referenced by selected role definitions/profiles must exist.
+          Supported model/effort pairs are checked by the host adapter and actual acceptance.
+        type: object
+        additionalProperties: false
+        minProperties: 1
+        properties:
+          fast: {$ref: '#/$defs/Binding'}
+          balanced: {$ref: '#/$defs/Binding'}
+          deep: {$ref: '#/$defs/Binding'}
+      profiles:
+        description: Role slot slug to enabled profile slug to configured tier. Profiles
+          retain canonical instructions/dependencies/write scope; no automatic role-tier matrix.
+        type: object
+        propertyNames: {$ref: '#/$defs/Slug'}
+        additionalProperties:
+          type: object
+          minProperties: 1
+          propertyNames: {$ref: '#/$defs/Slug'}
+          additionalProperties: {$ref: '#/$defs/Tier'}
+  AssetSlot:
+    type: string
+    anyOf:
+      - pattern: '^(roles|skills|fragments)/[a-z][a-z0-9-]*$'
+      - pattern: '^resources/.+$'
+    description: Logical effective asset slot. Resource suffixes undergo safe relative-path
+      checks; this name does not authorize a destination or override.
+  SourceReference:
+    oneOf:
+      - type: object
+        additionalProperties: false
+        required: [file]
+        properties:
+          file: {$ref: '#/$defs/RelativePath'}
+      - type: object
+        additionalProperties: false
+        required: [concept]
+        properties:
+          concept:
+            type: string
+            pattern: '^okf://[^/]+/.+$'
+    description: Exactly one source locator. A concept locator must resolve through the
+      selected catalog using supported OKF reads; it is not fetched automatically.
+      Resource slots may use a supporting concept as their explicit source, while base-bundle
+      artifacts are read through the resource loader; a concept locator cannot silently
+      resolve to a non-concept. Resources need no dedicated concept type. Asset kind and
+      canonical-role compatibility remain compiler checks.
+  AssetMap:
+    type: object
+    propertyNames: {$ref: '#/$defs/AssetSlot'}
+    additionalProperties: {$ref: '#/$defs/SourceReference'}
