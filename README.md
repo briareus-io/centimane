@@ -1,129 +1,128 @@
 # Centimane
 
-Centimane (SEN-ti-mayn) helps people and agents develop software using shared product knowledge
-and coordinated delivery. It delivers shared skills and roles through a Git marketplace for
-Codex and Claude Code.
+Centimane (SEN-ti-mayn) helps people and coding agents develop software using shared product
+knowledge and coordinated delivery. It works with Codex and Claude Code.
 
-For example, you can ask an agent to extract an agreed requirement from a design note, then ask a
-fresh session to find that requirement and its source before changing the software.
+The name comes from the hundred-handed, fifty-headed giants of Greek mythology. A hundred hands
+can carry out many tasks at once. The fifty heads suggest what it takes to make that work useful:
+remembering why a feature matters, how the parts fit together, and which decisions each task
+depends on. Centimane keeps that knowledge in the project so each agent can find what it needs
+and leave what it learns for the next contributor.
 
-The name comes from the hundred-handed giants of Greek mythology, including Briareus.
+[Follow a feature through the development loop](docs/tour.md) ·
+[Start your product knowledge base](docs/getting-started.md) · [Install Centimane](docs/install.md)
 
-## Install Centimane
+## How product knowledge guides the work
 
-### Centimane CLI
+**Product** holds the project's knowledge in one or more bundles managed with OKF. Four layers
+connect the reason for a feature to the details someone needs to build it.
 
-Install the [native OKF CLI](https://github.com/briareus-io/okf/releases) 0.7.0 or later
-for your Unix platform and put it on `PATH`. The optional host OKF plugin also needs version
-0.7.0 or later.
+| Layer | Question it answers |
+| --- | --- |
+| Intent | Whose problem are we solving, and why does it matter? |
+| Behavior | What should someone using the software be able to do or observe? |
+| Architecture | Which parts of the system are responsible, and how do they fit together? |
+| Technical design | Which interfaces, data formats, or algorithms will deliver that behavior? |
 
-From the [Centimane release downloads](https://github.com/briareus-io/centimane/releases), select
-a release that lists your platform and host. Enter its numeric version when prompted, such as the
-digits following the `v` in its release tag.
+**Planning** lives in a separate OKF bundle. A work item records an assignment and points to the
+relevant Product knowledge. Someone picking up the work in a fresh session can find the decisions
+behind it. When a decision changes, those references help the team find affected assignments and
+revise their scope or checks.
 
-```sh
-printf 'Centimane release version: '
-read -r centimane_version
-curl --fail --location --proto '=https' --proto-redir '=https' \
-  "https://github.com/briareus-io/centimane/releases/download/v${centimane_version}/install.sh" \
-  -o install.sh
-```
+**Guidance** describes how a team works. A repository can use its own guidance bundle, share one
+across projects, or combine several. For example, guidance can tell an agent how to assess task
+complexity, which model and effort to use, or when to consult a particular skill.
 
-Review the downloaded file, then install that same version:
+## How Sync keeps the next assignment current
 
-```sh
-sh install.sh "$centimane_version"
-```
+**Elicit → Refine → Plan → Execute → Sync docs → Close.** The loop carries knowledge in both
+directions. Product decisions shape the work. Building and testing reveal details the original
+design may have missed. If those details stay in a conversation, the next agent can read every
+document in its handoff and still build the wrong behavior.
 
-The installer detects your platform (macOS or Linux, x86_64 or ARM64), verifies the archive
-checksum, checks that the binary reports the selected version and installs it to `~/.local/bin`.
-It needs curl, tar, and sha256sum or shasum. Supply a second argument to choose another
-installation directory. To update or roll back, select that release's version. It does not edit
-shell configuration or use administrator privileges. macOS binaries are signed and notarized;
-Linux binaries are statically linked.
+Use Sync whenever a decision or finding affects other work. If testing exposes a conflict,
+establish whether the implementation needs a fix or the intended behavior needs clarification.
+When the owner changes a decision, update it in Product, trace which designs and Planning
+items depend on it, and revise their instructions and checks. Record what has been verified and
+what remains open. Work that depends on the answer can then resume from the updated handoff,
+even in a fresh session. The [browser tour](docs/tour.md#sync-the-docs) shows this in practice.
 
-To install manually instead, download `centimane-<version>-<target-triple>.tar.gz` and
-`SHA256SUMS` from the release. In the download directory, set `archive` to the exact filename.
+## Who answers questions and checks decisions?
 
-```sh
-archive='centimane-<version>-<target-triple>.tar.gz'
-if checksum=$(awk -v archive="$archive" '$2 == archive' SHA256SUMS) && [ -n "$checksum" ]; then
-  if [ "$(uname -s)" = Darwin ]; then
-    printf '%s\n' "$checksum" | shasum -a 256 -c -
-  else
-    printf '%s\n' "$checksum" | sha256sum -c -
-  fi
-else
-  printf 'Missing checksum for %s\n' "$archive" >&2
-  false
-fi
-```
+**Look up an existing decision.** If you ask “What should happen when cancellation arrives late?”,
+the Surveyor uses Survey to look in Product and Planning first. When Sync has kept the answer
+current, a new session can retrieve the decision and its source in one lookup. That saves the
+time and model context it would take to reconstruct the answer from code. A question about what
+the software *actually does* may still need implementation evidence.
 
-After verification succeeds, extract `centimane` from the archive and put it on your `PATH`. Run `centimane --version` to confirm the selected version. If there is no binary archive for
-your platform, see the [source build instructions](#local-centimane-setup).
+**Get help with a hard choice.** When plausible options have materially different consequences,
+the Advisor weighs the tradeoffs and recommends a course of action. A project can reserve its
+most expensive model for those consultations and use lower-cost models for routine work. The
+owner keeps authority over consequential product decisions. See this project's
+[model-selection guidance](guidance/model-selection.md).
 
-In the shell that will start your host, check both executables.
+**Review the decision and the delivered behavior.** The Analyst uses Elicit to clarify what
+users need and how they will recognize success. The Architect uses Refine to turn that outcome
+into a design. An independent reviewer can challenge whether the design meets the agreed need
+before implementation. After the Builder makes the change, a separate Verifier checks the
+delivered behavior against the decision. In the cancellation example, that means exercising a
+late cancellation and checking what the caller reports. See the
+[independent review procedure](package/harness-src/resources/procedures/independent-review.md).
 
-```sh
-okf --version && centimane --version
-```
+**Coordinate several contributors.** Ask the Orchestrator which parts of a change can start
+together. The Planner uses Plan Work to break the outcome into assignments with dependencies
+and completion checks. If a dependency is unclear, the Explorer uses Explore to trace the
+relevant code, tests, or configuration. The Orchestrator can then dispatch independent work
+and arrange a revised handoff for anything blocked. See the
+[parallel delivery example](docs/tour.md#choose-what-can-start-together).
 
-### Marketplace
+**Keep a growing knowledge base coherent.** Ask Survey to compare two entries that seem to
+disagree. The Knowledge Organization skill helps determine whether they describe distinct cases
+or duplicate the same concept. If the meanings conflict, the owner can resolve the question.
+Once a decision is settled, the Librarian uses Sync to reconcile affected references and status
+across Product and Planning. See [Knowledge Organization](package/harness-src/skills/knowledge-organization.md).
 
-From the project where you want to use Centimane, select the marketplace. Use the distribution
-repository below, or set the variable to your approved marketplace checkout.
+## Adapt the harness to your project
 
-```sh
-marketplace_source=https://github.com/briareus-io/centimane.git
-```
+Ask for a working preference in the terms you use with your team. For example, “Treat changes
+to cancellation during a write as high complexity. For those changes, name the affected code
+and the checks in each handoff.” An agent can record the rule in Guidance and use the CLI to
+check that the relevant workflow can find it. You can keep technical designs at the level of
+interfaces or ask for exact code locations when a change warrants that detail.
+See [how to add project guidance](package/harness-src/resources/distribution/README.md#add-project-guidance).
 
-**Claude Code.** Register the marketplace and install the plugin in project scope.
+## Tune complexity and model selection with evidence
 
-```sh
-claude plugin marketplace add "$marketplace_source" --scope project &&
-  claude plugin install centimane@centimane --scope project
-```
+Choose what matters for your project. You might want the lowest cost for work that passes your
+quality checks, the shortest time to an acceptable result, or fewer rounds of rework. Ask
+Centimane to calibrate how you classify tasks and which model and effort you assign to them.
+For example:
 
-Open a fresh Claude Code session in the project and invoke `/centimane:adopt`. Have Adopt confirm
-the package and a qualified role such as `centimane:advisor`.
+> Our changes to shared interfaces are classed as high complexity. Compare the current model
+> and effort with a cheaper pair on representative changes. Both must pass the compatibility
+> checks. Which costs less once corrections are included?
 
-**Codex.** Use your selected host configuration. Role registration needs Python 3.11 or later.
+Calibrate compares the selected options on the same work and reports quality, elapsed time,
+rework, and cost where usage data supports it. You can see which option met your priority under
+the tested conditions and decide whether to change the project's rules.
+See [Calibrate](package/harness-src/skills/calibrate.md).
 
-```sh
-codex plugin marketplace add "$marketplace_source" &&
-  codex plugin add centimane@centimane
-```
+**Start from sessions your team has run.** Ask Orchestrate to review specific session logs, for
+example, “Look at these three changes we classified as routine. Where did we spend time redoing
+work, and what did we miss when we sized them?” Follow a finding back to the session with the
+team and decide whether it was a one-off or a pattern worth testing. If the handoff omitted an
+important constraint, evaluate a revised skill or prompt against the current version on that
+scenario. If the question is which model should handle that class of work, use the case for
+calibration. Review the comparison before adopting a new default.
+See [session review and evaluation](package/harness-src/resources/procedures/skill-evaluation.md#review-selected-sessions).
 
-Open a fresh project session and invoke `$centimane:adopt`. Choose project or personal scope for
-its role registration helper. After registration, reopen the project and ask Adopt to confirm the
-packaged roles. For upgrades or migration, see the
-[adoption guide](package/harness-src/resources/distribution/README.md#adopt-from-a-marketplace).
+## Carry work across sessions
 
-### Capture one requirement
-
-In the target project, select one short document that states an agreed requirement. Ask Adopt
-to prepare the Product bundle and check model selection for your host. If the project has no
-applicable model and effort, give Adopt your choice. Then give Orchestrate a task like this,
-substituting your document and requirement.
-
-> Use Ingest to capture the agreed requirement about paid invoices from our billing design note
-> in Product. Link its source and flag anything the note leaves open. Give me the bundle ID
-> and concept ID so I can find the requirement again.
-
-Open a fresh session in that project. Paste the returned IDs into
-`okf --bundle-id BUNDLE_ID show CONCEPT_ID` and check the requirement and its source together.
-The [Product setup guide](package/harness-src/resources/distribution/README.md#define-the-product)
-also covers starting from an owner's intent. Add Planning when a task needs a handoff or dependency.
-
-### Project customization
-
-Register participating bundles as `guidance.<name>` in the target repository's root
-`okf-catalog.yaml`. Browse the available consultations and enrolled rules with
-`centimane guidance list --target "$PWD"`, author typed rules for specific workflow decisions and
-check their enrollment with `centimane guidance check --target "$PWD"`. A target can combine
-separately owned local and shared guidance.
-The [adoption guide](package/harness-src/resources/distribution/README.md#add-project-guidance)
-includes a complete catalog, ontology and rule example.
+An Increment groups work toward an outcome. Size each WorkItem so a contributor can complete
+and check it in one session. The CLI assembles its brief and declared readings from the bundles.
+A fresh session can read the short report, follow references as needed, or request all resolved
+passages. As decisions change, agents update Product and the affected assignments so the next
+handoff reflects what the team has learned. See [how to resume from Planning](docs/tour.md#resume-from-planning).
 
 ## Develop Centimane
 
@@ -248,6 +247,19 @@ Run the CLI tests from the repository root with `cargo test --locked --manifest-
 `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests` for the
 package, release and Planning checks. The [release process](product/technical-design/runtime/harness-distribution.md#release-inputs-and-publication) describes the CI
 workflow, landing changes on `main` and publishing a version.
+
+### Roles, skills, and feedback
+
+The Advisor uses Advise to weigh a consequential choice, the Builder uses Build to implement an
+assignment, and the Verifier uses Verify to assess the candidate independently. The
+[role catalog](package/harness-src/roles/index.md) and [skill catalog](package/harness-src/skills/index.md)
+describe the available responsibilities and procedures.
+
+In Planning, a **Defect** can track a demonstrated failure, such as cancellation leaving a
+temporary file behind. A **Lesson** can preserve an observation worth applying to future work,
+such as a test technique that reliably exercises late cancellation. For feedback about OKF
+itself, ask for a private draft using a fictional example. You can review it and decide whether
+to export it. See [OKF Feedback](package/harness-src/skills/okf-feedback.md).
 
 ### Check a local CLI candidate
 
