@@ -64,8 +64,7 @@ current.
 Planner and Orchestrator use this read-only assessment when asked what can start in an existing
 plan. From the consumer checkout, run `centimane plan available --bundle-id <bundle>` with the
 registered Planning bundle. Add `--increment <planning-id>` when the request selects an Increment.
-Check the reported scope, prerequisite chains and requested follow-up reads. Use the readiness
-procedure to confirm current assignments, applicable holds, resource conflicts and outstanding
+Check the reported scope, prerequisite chains and requested follow-up reads. Use “Gather evidence for readiness and checkpoints” in `references/procedures/plan-work.md` to confirm current assignments, applicable holds, resource conflicts and outstanding
 checkpoint actions. Reuse the assessment before dispatch. For an availability question, return
 the supported findings without changing records or assigning work.
 
@@ -78,14 +77,14 @@ For a structure-only review, report the declared matches and the assumptions on 
 Assess applicable prerequisite outcomes and current assignments, holds and actual writers
 separately before making a start or compatibility decision. Use the plan work procedure for
 selected write comparisons and for resolving reported gaps. Use `centimane plan depend` to see who
-waits on a record and to change its `depends_on` with the same cycle check, as in the procedure's
-“Replan or convert work”.
+waits on a record and to change its `depends_on` with the same cycle check, as in
+“Replan or convert work” in `references/procedures/plan-work.md`.
 
 ## Select compatible batches
 
 Run `centimane plan parallel` from the consumer checkout when choosing work that can run together.
 Use the requested Increment and the observed free builder slots and execution evidence from the
-parallel batch procedure in `references/procedures/plan-work.md`. Report the selected scope and
+“Select compatible batches” in `references/procedures/plan-work.md`. Report the selected scope and
 present the primary and alternative batches as separate choices for the same slots. Wave numbers
 and batch order give planning context only. Explain individual blockers, declared write conflicts
 and unresolved facts. The Orchestrator rechecks current conditions before any authorized handoff.
@@ -109,7 +108,7 @@ unclear and would change the plan, ask the invoking agent or user before setting
 or sequence.
 
 Before decomposing implementation work, check that the selected Product scope is ready for planning.
-Use the readiness check in the procedure. Route unresolved requirements to Elicit and insufficient
+Use “Check readiness for planning” in `references/procedures/plan-work.md`. Route unresolved requirements to Elicit and insufficient
 Specifications or designs to Refine. Continue separable work whose scope and checks are clear.
 Before handoff, compare the brief, exclusions and checks with the material obligations in the
 governing designs and criteria. For split delivery, assign each remaining obligation to a follow-up

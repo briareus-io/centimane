@@ -14,6 +14,7 @@
 * [Orchestrate](orchestrate.md) - Coordinate fixed-role dispatch, ownership, direct corrections, managed handoffs and skill evaluations without implementing or independently verifying.
 * [Plan work](plan-work.md) - Prepare scoped work, methods, dependencies and readiness; use Planner for decomposition and Orchestrator only for bounded single-item preparation.
 * [Refine](refine.md) - Resolve Architecture, contracts, technical designs and bounded Specifications under Architect authority.
+* [Review sessions](review-sessions.md) - Inspect explicitly selected sessions and return source-backed findings.
 * [Survey](survey.md) - Answer Product/Planning questions and scoped semantic audits, including the skills agents use, from knowledge and evidence; read-only.
 * [Sync](sync.md) - Reconcile changed sources, impacted consumers and evidence-backed status; Librarian handles broad scope and Orchestrator bounded routine correction reconciliation.
 * [Verify](verify.md) - Independently assess exact implementation, integration, skill or ingestion

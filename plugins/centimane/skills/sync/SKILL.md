@@ -166,11 +166,6 @@ concept source use its qualified OKF resource. If evidence is elsewhere in the o
 and has no resolvable OKF source locator, give its repository-relative path in the body. Inspect
 native lint for source-resolution findings before returning the record.
 
-Set a WorkItem or Increment to `Done` after establishing completion. Record the result and
-evidence in its body. Check an Increment's member outcomes and combined result against its
-checkpoint. Assess Product implementation against its declared scope. Report which dependent
-work can resume, what still blocks it and any remaining conditions for Close.
-
 ### Record supported completion
 
 Resolve `delivery-completion` before reconciling the observed delivery outcome. Confirm
@@ -181,6 +176,9 @@ Read `references/procedures/planning-completion.md` before recording a WorkItem 
 candidate lives outside the Planning repository, consult
 [the shared guidance](../../harness-src/resources/procedures/split-repository-example.md).
 Reuse guidance already loaded and still current.
+
+After the completion procedure establishes eligibility, record the result and evidence. Assess
+Product implementation against its declared scope and report which dependent work can resume.
 
 ### Reconcile durable discoveries
 

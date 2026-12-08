@@ -151,12 +151,9 @@ separately from the decision to accept or deliver the change. For a passing asse
 completion, identify the evidence Orchestrate or Sync can use and any remaining checks. For a
 finding, identify the correction or missing evidence needed next.
 
-For a selected skill evaluation, use [the shared guidance](../../harness-src/resources/procedures/skill-evaluation.md).
+For a selected skill evaluation, follow “Observe and report” in [the shared guidance](../../harness-src/resources/procedures/skill-evaluation.md).
 
 ## Resume an interrupted run
 
-Before rerunning an external runner, inspect its actual state, retained partial observations and
-known effects. Distinguish a still-running job from a terminal or uncertain run; preserve completed
-observations and reconcile partial effects before deciding which checks or effects must run again.
-Recover any pending native transaction first where applicable; transaction recovery alone does not
-establish the runner's disposition or authorize replay. Report remaining uncertainty.
+Before retrying a runner, follow “Recover an interrupted runner” in
+[the shared guidance](../../harness-src/resources/procedures/validation.md).

@@ -92,9 +92,8 @@ Use [the shared guidance](../../harness-src/resources/procedures/project-guidanc
 `external-source` before relying on an external source and `knowledge-curation` before
 deciding what becomes maintained knowledge, which source to use, or how to identify a prior
 import. Preserve provenance and route ambiguity within the assigned writer's authority. When the
-selected material includes agent instructions, skills or prompts, classify each statement as Adopt
-describes under "Inventory the actual repository", with entry statements and removals confirmed by
-the owner.
+selected material includes agent instructions, skills or prompts, classify the selected statements with
+[the shared guidance](../../harness-src/resources/procedures/instruction-classification.md).
 
 When a selected source is a directory, use `okf source-scan "$source_root" --json` to inventory
 regular files alongside any concept lookup. Include out-of-bundle schemas and configuration

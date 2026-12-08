@@ -10,6 +10,8 @@ includes:
 skills:
 - skills/knowledge-organization
 resources:
+- source: resources/procedures/instruction-classification.md
+  shared: true
 - source: resources/procedures/project-guidance.md
   shared: true
 - source: resources/procedures/large-ingestion.md
@@ -17,6 +19,8 @@ resources:
 - source: resources/procedures/split-repository-example.md
   shared: true
 sources:
+- resource: okf://harness.assets/resources/procedures/instruction-classification.md
+  id: procedure-instruction-classification
 - id: workflow
   resource: okf://product.main/architecture/coordination/workflow.md
 - id: product-model
@@ -36,9 +40,8 @@ Use {{resource:resources/procedures/project-guidance.md}} as consumer `ingest`. 
 `external-source` before relying on an external source and `knowledge-curation` before
 deciding what becomes maintained knowledge, which source to use, or how to identify a prior
 import. Preserve provenance and route ambiguity within the assigned writer's authority. When the
-selected material includes agent instructions, skills or prompts, classify each statement as Adopt
-describes under "Inventory the actual repository", with entry statements and removals confirmed by
-the owner.
+selected material includes agent instructions, skills or prompts, classify the selected statements with
+{{resource:resources/procedures/instruction-classification.md}}.
 
 When a selected source is a directory, use `okf source-scan "$source_root" --json` to inventory
 regular files alongside any concept lookup. Include out-of-bundle schemas and configuration

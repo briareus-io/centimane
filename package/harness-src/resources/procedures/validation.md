@@ -130,3 +130,11 @@ Inspect the complete result and report unavailable baseline data rather than ass
 findings are new or inherited. If the native cache is inaccessible, use a fresh writable canonical
 absolute cache path via `OKF_CACHE_DIR`. On macOS, `mktemp -d /private/tmp/okf-cache.XXXXXXXX`
 provides one; `/tmp` is a symlink and an alias can distort baseline comparisons.
+
+## Recover an interrupted runner
+
+Before rerunning an external runner, inspect its actual state, retained partial observations and
+known effects. Distinguish a still-running job from a terminal or uncertain run; preserve completed
+observations and reconcile partial effects before deciding which checks or effects must run again.
+Recover any pending native transaction first where applicable; transaction recovery alone does not
+establish the runner's disposition or authorize replay. Report remaining uncertainty.

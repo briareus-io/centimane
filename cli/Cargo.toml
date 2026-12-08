@@ -1,6 +1,6 @@
 [package]
 name = "centimane"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 # rust-toolchain.toml pins the release compiler; lower this only after testing an older one.
 rust-version = "1.98"

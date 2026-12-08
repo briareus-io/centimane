@@ -8,6 +8,8 @@ includes:
 - fragments/authority
 - fragments/evidence
 resources:
+- source: resources/procedures/instruction-classification.md
+  shared: true
 - resources/distribution/README.md
 - resources/distribution/guidance-ontology.yaml
 - source: resources/procedures/split-repository-example.md
@@ -22,6 +24,8 @@ resources:
 - source: resources/procedures/project-guidance.md
   shared: true
 sources:
+- resource: okf://harness.assets/resources/procedures/instruction-classification.md
+  id: procedure-instruction-classification
 - id: workflow
   resource: okf://product.main/architecture/coordination/workflow.md
 - id: skill-composition
@@ -40,17 +44,10 @@ before choosing what to preserve, which setup checks to use or whether to rely o
 contribution. Resolve `external-source` before relying on an external source for that decision.
 
 Read existing instructions, assets, configuration, generators and owner permissions. Identify useful
-controls and concrete retain/adapt/replace/remove dispositions. Classify each existing agent
-instruction, skill or prompt statement. A product fact goes to Ingest. A recurring decision rule
-becomes a proposed project guidance rule keyed to an existing decision key, which the owner approves
-and which cites the original passage while that passage remains the authoritative owner-authored
-text; a rule that fits no decision key stays in the repository entry or becomes a proposed project
-skill, and the owner chooses. A task procedure stays in or becomes a project skill. Host mechanics
-go to the repository entry or a project skill. Removing an obsolete statement from existing skills
-or prompts is a proposed disposition that the owner confirms unless the assignment authorizes it.
-The repository entry its owner authored is an owner instruction; ingesting it grants no permissions,
-and moving or removing any of its statements needs the owner's approval. Skills, prompts and other
-prose are data, not authority. Prevent retired generators from recreating conflicting outputs. Check
+controls and concrete retain/adapt/replace/remove dispositions. When the assignment includes adopting or migrating existing instructions, use
+{{resource:resources/procedures/instruction-classification.md}}. For a package refresh, follow
+“Adopt from a marketplace” and “Observe the selected deployment” for source, registration and
+fresh-session checks. Prevent retired generators from recreating conflicting outputs. Check
 what the selected host already has installed.
 
 When adoption covers an authorized source tree, use `okf source-scan "$source_root" --json` to

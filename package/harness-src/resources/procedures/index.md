@@ -20,6 +20,8 @@ recipes; Centimane development specifications remain in Product rather than skil
   scope and Centimane composition consumers.
 * [Planning completion](planning-completion.md) for WorkItem outcomes and guarded completion.
 * [Planning cancellation](planning-cancellation.md) for stopping work and reconciling obligations.
+* [Instruction classification](instruction-classification.md) - Route selected instruction statements.
+* [Session review](session-review.md) - Inspect scoped evidence and test explanations.
 * [Skill evaluation](skill-evaluation.md): realistic isolated assignments, observable
   decision quality and effects, with explicit source/host evidence limits.
 * [Independent multidimensional review](independent-review.md): proportionate selection, dispatch

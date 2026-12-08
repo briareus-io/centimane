@@ -141,20 +141,7 @@ symbol, path, test or boundary difference and its evidence. Point to the maintai
 its likely owner and identify any dependent assignment. Include the same information for direct
 corrections so Sync can act without a WorkItem.
 
-## Change Centimane assets
-
-In the Centimane source checkout, edit the canonical assets for an authorized change. Run
-`python3 scripts/package-harness.py --output "$output"` with a new output directory outside
-the checkout. Use the candidate after a successful build. The Centimane checkout's own Git-tracked
-repository entries are edited directly when the assignment includes them.
-
-For each authorized marketplace destination, compare its bytes and executable mode with the
-candidate and the trusted prior generated state. Preserve divergent or unknown destinations
-for reconciliation. Use `python3 scripts/package-harness.py` to apply a reviewed complete
-marketplace candidate when its changes are in scope. Apply only authorized paths and check that
-the intended files match the candidate. Inspect the Git diff and run
-`python3 scripts/package-harness.py --check` for the full generated package. A fresh host session
-can observe discovery after the selected package is installed.
+## Apply an assigned guidance change
 
 Before writing a rule that a review, lesson or session finding motivated into project guidance or
 Centimane assets, confirm that the assignment names the rule and its level, as chosen under “Place
@@ -164,13 +151,10 @@ its level is not named.
 
 Generated files and configuration are in Builder scope when the assignment names them. Commit
 the scoped change only when authorized. Active assignments, holds and interrupted writes still
-protect their resources. For selected skill evaluations, use
+protect their resources. For selected skill evaluations, follow “Prepare an observable evaluation” in
 [the shared guidance](../../harness-src/resources/procedures/skill-evaluation.md).
 
 ## Resume an interrupted run
 
-Before rerunning an external runner, inspect its actual state, retained partial observations and
-known effects. Distinguish a still-running job from a terminal or uncertain run; preserve completed
-observations and reconcile partial effects before deciding which checks or effects must run again.
-Recover any pending native transaction first where applicable; transaction recovery alone does not
-establish the runner's disposition or authorize replay. Report remaining uncertainty.
+Before retrying a runner, follow “Recover an interrupted runner” in
+[the shared guidance](../../harness-src/resources/procedures/validation.md).

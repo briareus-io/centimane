@@ -11,6 +11,8 @@ includes:
 skills:
 - skills/orchestrate
 conditional_skills:
+- skill: skills/review-sessions
+  when: The user explicitly requests review of named or bounded recorded sessions.
 - skill: skills/calibrate
   when: >-
     the owner explicitly requests project model calibration, a judged comparison of solutions to

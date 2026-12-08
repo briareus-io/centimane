@@ -22,7 +22,7 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parents[2]
 SKILLS = {
     "adopt", "advise", "build", "calibrate", "close", "elicit", "explore", "ingest",
-    "knowledge-organization", "okf-feedback", "orchestrate", "plan-work", "refine", "survey",
+    "knowledge-organization", "okf-feedback", "orchestrate", "plan-work", "refine", "review-sessions", "survey",
     "sync", "verify",
 }
 ROLES = {
@@ -238,9 +238,12 @@ class MaintainerPackageTest(unittest.TestCase):
         procedure_path = "../../harness-src/resources/procedures/skill-evaluation.md"
         self.assertIn(procedure_path, skill)
         procedure = (orchestrate / procedure_path).read_text(encoding="utf-8")
-        self.assertIn("## Review selected sessions", procedure)
+        review = plugin / "skills/review-sessions"
+        self.assertIn("review-sessions", skill)
+        self.assertIn("resources/procedures/session-review.md", (review / "SKILL.md").read_text())
+        self.assertFalse((orchestrate / "scripts/session-index.py").exists())
         self.assertIn("## Compare current and proposed guidance", procedure)
-        index = orchestrate / "scripts/session-index.py"
+        index = review / "scripts/session-index.py"
 
         for host in ("codex", "claude-code"):
             with self.subTest(host=host):
@@ -315,7 +318,7 @@ class MaintainerPackageTest(unittest.TestCase):
         package = self.stage("improvement") / "plugins/centimane/skills/orchestrate"
         runner = package / "scripts/improvement.py"
         skill = (package / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("Run the private analysis and evaluation helper", " ".join(skill.split()))
+        self.assertIn("Run the private evaluation helper", " ".join(skill.split()))
         stub = r'''#!/usr/bin/env python3
 import json
 from pathlib import Path
@@ -378,13 +381,18 @@ elif prompt.startswith("Propose"):
     reply = json.dumps({"guidance": "build approved outcome", "reason": "prior fixture failed"})
 else:
     assert "local_only" not in payload
+    assert "A single supported account" in prompt
+    assert '"references":["EXACT_SELECTED_ID"]' in prompt
     finding = {key: "Selected evidence summary" for key in
                ("intended", "observed", "decision", "promised_scope", "artifact_scope",
                 "correction", "effect", "next_test")}
     finding.update(references=["session:12", "session:18"], explanations=[
         {"claim": "lost eventual goal", "test": "test an explicit eventual outcome"},
-        {"claim": "misread task timing", "test": "test a distinct authorization turn"},
     ])
+    if data.get("criterion") == "Unsupported citation":
+        finding["references"] = ["unselected:3"]
+    if data.get("criterion") == "No plausible cause":
+        finding["explanations"] = []
     reply = json.dumps({"coverage": "Two redacted turns", "findings": [finding]})
 
 if "--print" in arguments and data.get("criterion") == "missing terminal":
@@ -424,8 +432,11 @@ else:
             plan = self.scratch / f"{suffix}.json"
             output = self.scratch / suffix
             plan.write_text(json.dumps(data), encoding="utf-8")
+            executable = runner
+            if operation == "analyze":
+                executable = package.parent / "review-sessions/scripts/improvement.py"
             result = subprocess.run([
-                sys.executable, runner, operation, "--host", host, "--model", "fixture-model",
+                sys.executable, executable, operation, "--host", host, "--model", "fixture-model",
                 "--effort", "medium", "--seconds", "20", "--plan", plan, "--output", output,
             ], capture_output=True, text=True, env=env)
             return result, read_json(output / "report.json")
@@ -518,18 +529,29 @@ else:
         self.assertIn("revision limit", report["stop"])
         self.assertEqual(len(report["outcomes"]), 1)
 
-        result, report = run("codex", "analyze", {
+        selection = {
             "criterion": "Scope changed", "local_only": "private extra input",
             "sessions": [{"id": "session", "coverage": "Selected turns only", "evidence": [
                 {"id": "session:12", "kind": "request", "text": "Discuss, then implement.",
                  "local_only": "private extra evidence field"},
                 {"id": "session:18", "kind": "correction", "text": "The eventual goal still applies."},
             ]}],
-        }, "session-analysis")
+        }
+        result, report = run("codex", "analyze", selection, "session-analysis")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(report["analysis"]["findings"][0]["references"], ["session:12", "session:18"])
         self.assertEqual(report["disposition"], "user decision pending")
         self.assertNotIn("eventual goal", result.stdout)
+
+        result, report = run("codex", "analyze", {**selection, "criterion": "No plausible cause"},
+                             "unknown-cause")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(report["analysis"]["findings"][0]["explanations"], [])
+
+        result, report = run("codex", "analyze", {**selection, "criterion": "Unsupported citation"},
+                             "unsupported-citation")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("unselected evidence", report["stop"])
 
         result, report = run("codex", "evaluate", {
             "baseline": "stop after proposal", "cases": [original, fresh], "max_cost_usd": 1,

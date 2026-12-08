@@ -100,26 +100,27 @@ If a record still holds a lasting decision or reusable implementation detail, ro
 and preserve the record until its maintained owner carries the needed fact. Confirm that remaining
 contributors can reach the updated definition without the retired brief.
 
-For authorized removal, update the affected records, links and navigation together. On full
-milestone retirement, clean up `/identity-reservations` for its retired Increment and any of its
+The Librarian identifies eligible record, link, navigation and reservation edits. On full
+milestone retirement, assess `/identity-reservations` for its retired Increment and any of its
 child Increments already retired or retiring with it. Establish actual milestone membership from
 the current records or the final records recovered by exact Git revision and path. Identify each
 exact issued Increment ID and check that no surviving Increment uses it. Check all surviving
 WorkItems in the selected bundle, including items moved to a different owner. Compare the original
 creation prefix in each WorkItem ID (the part before its final hyphen and counter) with the exact
 retired ID. If neither a surviving
-Increment nor a surviving WorkItem uses that ID or prefix, remove the exact ID from
+Increment nor a surviving WorkItem uses that ID or prefix, propose removing the exact ID from
 `increment_ids` and its matching `owner` row from `work_item_counters`, if present. Preserve both
 entries when either kind of surviving record uses them. Preserve unrelated and live entries and
 keep both arrays, using `[]` when an array becomes empty. Retain entries when retirement
 or coverage is unresolved. If a surviving record later retires, revisit its retained reservation in
 an authorized reconciliation of the retired milestone. A released ID is available for new issuance.
 
-Coordinate the reservation edit with the authorized Planning writer. Include it with the removal in
-the same guarded native changeset when possible. After an interruption, reread the selected bundle
-and resolve actual removal effects before retrying cleanup. Check the resulting reservations,
-records and references through native OKF and inspect the Git diff. Report the disposition as
-removal. Only report completed work when the work itself was completed.
+The authorized Planning writer applies the checked edits to records, links, navigation and
+reservations together. The writer includes the reservation edit with removal in the same guarded
+native changeset when possible. After an interruption, reread the selected bundle and resolve actual
+removal effects before retrying cleanup. Check the resulting reservations, records and references
+through native OKF and inspect the Git diff. Report the disposition as removal. Only report
+completed work when the work itself was completed.
 
 ## Retire a satisfied prerequisite
 

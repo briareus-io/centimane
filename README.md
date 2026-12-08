@@ -107,14 +107,14 @@ rework, and cost where usage data supports it. You can see which option met your
 the tested conditions and decide whether to change the project's rules.
 See [Calibrate](package/harness-src/skills/calibrate.md).
 
-**Start from sessions your team has run.** Ask Orchestrate to review specific session logs, for
+**Start from sessions your team has run.** Use Review Sessions directly or ask Orchestrate to route a review of specific sessions, for
 example, “Look at these three changes we classified as routine. Where did we spend time redoing
 work, and what did we miss when we sized them?” Follow a finding back to the session with the
 team and decide whether it was a one-off or a pattern worth testing. If the handoff omitted an
 important constraint, evaluate a revised skill or prompt against the current version on that
 scenario. If the question is which model should handle that class of work, use the case for
 calibration. Review the comparison before adopting a new default.
-See [session review and evaluation](package/harness-src/resources/procedures/skill-evaluation.md#review-selected-sessions).
+See [session review](package/harness-src/skills/review-sessions.md) and [guidance evaluation](package/harness-src/resources/procedures/skill-evaluation.md#compare-current-and-proposed-guidance).
 
 ## Carry work across sessions
 

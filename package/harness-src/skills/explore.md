@@ -25,6 +25,9 @@ Read the bounded code, test or configuration question and the actual read-only a
 Use {{resource:resources/procedures/project-guidance.md}} as consumer `explore`. Resolve
 `investigation` before choosing the real entry point, diagnostic observation or fixture. Resolve
 `external-source` before relying on an external source.
+For a causal question, follow “Trace and discriminate” in `references/procedures/investigation.md`
+to choose an observation that distinguishes plausible explanations. For caller or entry-point
+lookup, trace the requested path directly.
 Use focused searches, public entry points, relevant tests and configuration to trace the mechanism.
 Expand only where a finding or unresolved question requires it. Preserve the inspected revision,
 paths and relevant execution context.

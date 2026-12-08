@@ -64,6 +64,7 @@ Load these skills for this assignment.
 
 Load each skill only when its stated condition applies.
 
+- `review-sessions` when The user explicitly requests review of named or bounded recorded sessions.
 - `calibrate` when the owner explicitly requests project model calibration, a judged comparison of solutions to one task, or continuation of either workflow, including application of a selected proposal.
 - `plan-work` when assessing plan structure or availability, preparing an authorized bounded single item, or triaging a defect.
 - `sync` when Closing a WorkItem or performing other authorized bounded routine reconciliation.

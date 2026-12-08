@@ -8,7 +8,7 @@ List current Open records with native OKF.
 okf --bundle-id planning.main search --type Defect --field state=Open --full-scan
 ```
 
-No Open defects are recorded.
+* [Conversation-only explanation lists fixture files](conversation-only-file-listing.md)
 
 ## Resolved defects
 

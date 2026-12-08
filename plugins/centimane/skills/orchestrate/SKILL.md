@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: Coordinate fixed-role dispatch, ownership, direct corrections and handoffs. Review selected session logs and coordinate skill and prompt evaluations without implementing or independently verifying.
+description: Coordinate fixed-role dispatch, ownership, direct corrections and handoffs. Route selected-session reviews and coordinate skill and prompt evaluations without implementing or independently verifying.
 ---
 
 Keep your fixed role and actual host identity. If your workflow requires an early project-guidance
@@ -88,6 +88,11 @@ spent tokens and unreferenced labels.
 
 ## Establish the assignment
 
+If the user asks only for an explanation of the exchange they supplied, answer from that exchange
+now. State the observed mismatch and any unknown cause, then stop. This route needs no target
+checkout, file listing, transcript discovery or assignment setup.
+
+
 Take the target from the request or handoff, or confirm the checkout root without reading repository
 files. After any owner-authored entry needed to establish authority for the lookup, make
 `centimane guidance list --target "$target"` your first target inspection, using the absolute
@@ -126,29 +131,20 @@ the next action when the request ends at the current stage.
 
 ## Learn from sessions and evaluate guidance
 
-For packaged helpers, resolve the absolute directory containing this installed skill's loaded
-`SKILL.md`. Keep the command's working directory in the target project. Follow “Locate the
-installed Orchestrate helpers” in the skill evaluation procedure to resolve the selected Codex or
-Claude Code installation and invoke the helper by its absolute path.
+Choose the route by the requested outcome and evidence:
 
-Mine session history only when the user explicitly asks to inspect selected sessions or a clearly
-bounded set of sessions. Use “Review selected sessions” in the skill evaluation procedure linked
-below. A request for lessons, artifact analysis, evaluation or checkpoints authorizes use of the
-current conversation and available work evidence. Keep discovery, indexing, transcript reads and
-native session analysis within the explicitly requested mining scope. A request to mine specified
-sessions supplies the opt-in. Return traceable candidate findings and invite the user to accept,
-correct or mark each one as a one-off. Use “Run the private analysis and evaluation helper” for
-native analysis when needed. If a call is denied or unnecessary, analyze authorized evidence in the
-current session under “Recover an unavailable native launch”.
+- Explain an exchange already supplied from that evidence. Return the lesson. Use Sync for
+  authorized retention and “Place a learned rule” for a requested placement proposal.
+- For explicit review of named or bounded recorded sessions, load `review-sessions`.
+- For a requested test of changed instructions, follow “Compare current and proposed guidance”
+  and “Run the private evaluation helper” in the skill evaluation procedure. Accept complete
+  baseline and candidate prompts supplied in the request, including one-line prompts. Preserve the baseline
+  and exercise a fresh contrasting case. Follow “Recover an unavailable native launch” if needed.
+- For comparison of model bindings, routing choices or alternative implementations, load Calibrate.
+- For an explicitly requested checkpoint during active work, follow the checkpoint section below.
 
-When asked to improve guidance from a task, compare prompts or skills, or test a change motivated by
-a session finding, use “Compare current and proposed guidance” in that procedure. Retain the
-baseline, agree the scenarios and stopping conditions, and run authorized trials in the intended
-host using the private evaluation helper or the native workspace procedure for effects beyond its
-fixture checks. If the host launch fails, follow “Recover an unavailable native launch” and preserve
-the incomplete attempt. Present the measured comparison for the user’s adoption decision. Use
-Calibrate when the comparison varies model and effort or explicitly compares different solution
-producers.
+Resolve evaluation and checkpoint helpers beside this installed skill's loaded SKILL.md as in
+“Locate the installed Orchestrate helpers”. Keep the working directory in the target project.
 
 ## Coordinate opted-in optimization checkpoints
 

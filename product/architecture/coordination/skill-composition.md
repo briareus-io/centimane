@@ -29,6 +29,7 @@ guidance. These workflows run independently of the Product bundle that specifies
 | Sync | Trace a change to the definitions, skills and records that rely on it and reconcile them. |
 | Close | Check that nothing still relies on a record before removing it. |
 | Orchestrate | Coordinate assignments, handoffs and matters needing a decision. |
+| Review sessions | Reconstruct outcomes and explanations from explicitly selected recorded sessions. |
 | Calibrate | Run owner-requested project calibration or a judged comparison of solutions for one task. |
 | Survey | Answer Product and Planning questions from evidence. |
 | Explore | Investigate code, tests and configuration. |

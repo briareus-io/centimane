@@ -104,8 +104,19 @@ Use native OKF directly for knowledge work. For a Product review, load
 Select the bundle for each task and follow its guidance.
 
 `package/harness.yaml` configures the distribution inputs for both hosts. Canonical runtime assets
-stay in `package/harness-src/`. Rebuild with `python3 scripts/package-harness.py` and compare
-the marketplace output with `python3 scripts/package-harness.py --check`.
+stay in `package/harness-src/`. After editing the canonical inputs, run
+`python3 scripts/package-harness.py --output "$output"` with a new output directory outside
+the checkout. Use the candidate after a successful build. The Centimane checkout's own Git-tracked
+repository entries are edited directly when the assignment includes them.
+
+For each authorized marketplace destination, compare its bytes and executable mode with the
+candidate and the trusted prior generated state. Preserve divergent or unknown destinations
+for reconciliation. Use `python3 scripts/package-harness.py` to apply a reviewed complete
+marketplace candidate when its changes are in scope. Apply only authorized paths and check that
+the intended files match the candidate. Inspect the Git diff and run
+`python3 scripts/package-harness.py --check` for the full generated package. A fresh host session
+can observe discovery after the selected package is installed.
+
 See the command's `--help` for maintainer dependencies. A local build updates the checkout's
 marketplace files. Use the selected host to check discovery after selecting the candidate.
 Skills contain their own operational procedures and selected task aids. Centimane development

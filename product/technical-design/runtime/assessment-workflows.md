@@ -14,7 +14,8 @@ status: draft
 ---
 # Skill workflows for independent assessment
 
-The Orchestrate and Survey skills carry the assessment procedures. Their source Markdown and
+The assignment determines which skill owns the assessment, as the table below describes. Skill
+source Markdown and
 declared resources define what an agent receives. The project's Product and Planning bundles
 supply the task's definitions and evidence. Read the scope and authority from the actual
 assignment.
@@ -27,6 +28,7 @@ assignment.
 | --- | --- | --- |
 | Review a candidate from one or several independent perspectives | Orchestrate declares `resources/procedures/independent-review.md`. | Give eligible assessors the same identified candidate and governing evidence. Collect their first findings independently when assigning separate assessments. Return one attributable synthesis with coverage, consequential findings, disagreements and gaps. |
 | Compare selected meanings in Product, Planning or skill sources | Survey declares `resources/procedures/semantic-audit.md`. | Use scoped native OKF retrieval and compare the actual claims and their applicability. Report contradictions, compatible distinctions and unknowns with the evidence for each conclusion. |
+| Review explicitly selected sessions | [Review Sessions](../../../package/harness-src/skills/review-sessions.md) owns the session index and [interpretation procedure](../../../package/harness-src/resources/procedures/session-review.md#interpret-the-selected-evidence). | Return scoped findings with cited turns, plausible explanations and evidence gaps. |
 | Evaluate how a skill guides a realistic assignment | Orchestrate, Build and Verify reference the shared `resources/procedures/skill-evaluation.md`. | Builder prepares the exact rendered candidate and disposable fixture. An assigned Verifier assesses the candidate independently under the existing evidence rules. Compare observed decisions and effects with the criteria for the case. |
 
 Independent review and semantic audit are copied under `references/procedures/` in their owning
