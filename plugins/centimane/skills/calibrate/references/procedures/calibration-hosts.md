@@ -1,13 +1,3 @@
----
-type: Guidance
-title: Native calibration launches
-description: >-
-  Launch named roles in disposable Codex and Claude Code fixtures, observe their applied
-  bindings, and propose or apply calibration changes.
-sources:
-- resource: okf://product.main/technical-design/runtime/model-calibration.md
-  id: comparison-design
----
 # Native calibration launches
 
 Use the authorized profile and selected deployment in the accepted preview. Inspect project and

@@ -1,10 +1,3 @@
----
-type: Guidance
-title: Trace change impact
-description: >-
-  Find declared knowledge references and effective Centimane consumers of a changed
-  source.
----
 # Trace change impact
 
 ## Trace knowledge references

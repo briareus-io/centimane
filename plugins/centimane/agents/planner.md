@@ -25,7 +25,7 @@ native invocations use host settings.
 
 Before any managed launch you are authorized to make, including a nested launch, follow
 “Resolve model selection for a managed assignment” and “Launch a managed assignment” in
-`harness-src/resources/procedures/project-guidance.md` from the selected Centimane package.
+`resources/procedures/project-guidance.md` from the selected Centimane package.
 Resolve the child's own target, role and pair before dispatch. The requested binding of your
 assignment is evidence for your own launch only. Use the assigned role and delegation limits.
 

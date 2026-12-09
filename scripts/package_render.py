@@ -1,6 +1,5 @@
 """Compose the maintained marketplace profile from a private OKF read tree."""
 
-from collections import deque
 from dataclasses import dataclass
 from graphlib import CycleError, TopologicalSorter
 import json
@@ -434,32 +433,146 @@ class NativeFiles:
         self.files[path] = (data, executable)
 
 
+def strip_header(data, label):
+    """Return a Markdown resource without its OKF header and the blank lines that follow it.
+
+    Markdown that does not open with a `---` line ships unchanged. A resource that does must
+    carry a header that parses as a YAML mapping with a nonblank `type`, followed by content.
+    """
+    text = data.decode("utf-8")
+    opening = re.match(r"---\r?\n", text)
+    if opening is None:
+        if text.rstrip("\r\n") == "---":
+            raise ValueError(f"{label}: Markdown resource opens with --- but has no OKF header")
+        return data
+    closing = re.compile(r"(?m)^---\r?$").search(text, opening.end())
+    if closing is None:
+        raise ValueError(f"{label}: Markdown resource opens with --- but its header is not closed")
+    fields = yaml_mapping(text[opening.end():closing.start()], label)
+    if not isinstance(fields.get("type"), str) or not fields["type"].strip():
+        raise ValueError(f"{label}: Markdown resource header requires a nonblank type")
+    body = text[closing.end():]
+    body = body[re.match(r"(?:\r?\n)?(?:[ \t]*\r?\n)*", body).end():]
+    if not body.strip():
+        raise ValueError(f"{label}: Markdown resource has only a header")
+    return body.encode("utf-8")
+
+
+def heading_slug(title):
+    """Return the GitHub-style anchor slug for a heading's text.
+
+    Lowercase the text, keep letters, marks, numbers, connector punctuation (such as `_`) and
+    hyphens, turn each space into a hyphen and drop every other character.
+    """
+    slug = []
+    for char in title.lower():
+        if char == " ":
+            slug.append("-")
+        elif char == "-" or unicodedata.category(char)[0] in "LMN" \
+                or unicodedata.category(char) == "Pc":
+            slug.append(char)
+    return "".join(slug)
+
+
+def heading_anchors(text):
+    """Return the GitHub-style anchors of the CommonMark headings in delivered Markdown.
+
+    A heading's text is its rendered inline text and code spans; markup, links' destinations,
+    images and raw HTML contribute nothing. A repeated slug gains `-1`, `-2` and so on in
+    document order.
+    """
+    tokens = MarkdownIt("commonmark").parse(text)
+    anchors, occurrences = set(), {}
+    for index, token in enumerate(tokens):
+        if token.type != "heading_open":
+            continue
+        title = "".join(child.content for child in tokens[index + 1].children or ()
+                        if child.type in ("text", "text_special", "code_inline"))
+        anchor = base = heading_slug(title)
+        while anchor in occurrences:
+            occurrences[base] += 1
+            anchor = f"{base}-{occurrences[base]}"
+        occurrences[anchor] = 0
+        anchors.add(anchor)
+    return anchors
+
+
+def delivered_resource(payload, resource, slot):
+    source = payload / "harness-src" / resource.source
+    if not source.is_file():
+        raise ValueError(f"{slot} references missing resource {resource.source}")
+    data = source.read_bytes()
+    return strip_header(data, resource.source) if source.suffix == ".md" else data
+
+
 def compose_skills(assets, payload, native):
+    delivered = {}
     for slot, asset in assets.items():
         if asset.kind != "Skill":
             continue
         name = slug(slot, "skills")
         directory = Path("skills") / name
         shared = {}
+        copied = []
         for resource in asset.resources:
-            source = payload / "harness-src" / resource.source
-            if not source.is_file():
-                raise ValueError(f"{slot} references missing resource {resource.source}")
-            if resource.destination is not None:
-                native.add(directory / resource.destination, source.read_bytes(), resource.executable)
-                continue
-            fields, _ = document(source.read_bytes().decode("utf-8"), source)
-            nonblank(fields, "type")
-            if resource.source in shared:
-                raise ValueError(f"{slot} repeats shared resource {resource.source}")
-            link = quote(f"harness-src/{resource.source}", safe="/")
-            shared[resource.source] = f"[the shared guidance](../../{link})"
-        remaining = RESOURCE_MARKER.sub("", asset.body)
-        if "{{resource:" in remaining or set(RESOURCE_MARKER.findall(asset.body)) != shared.keys():
-            raise ValueError(f"{slot} shared resource declarations and markers differ")
-        body = RESOURCE_MARKER.sub(lambda match: shared[match[1]], asset.body)
+            data = delivered_resource(payload, resource, slot)
+            if resource.destination is None:
+                if resource.source in shared:
+                    raise ValueError(f"{slot} repeats shared resource {resource.source}")
+                shared[resource.source] = data
+            elif resource.source.endswith(".md"):
+                copied.append((directory / resource.destination, data.decode("utf-8"),
+                               resource.executable))
+            else:
+                native.add(directory / resource.destination, data, resource.executable)
+
+        used = set()
+        anchors = {}
+
+        def substitute(text, location):
+            if "{{resource:" in RESOURCE_MARKER.sub("", text):
+                raise ValueError(f"{slot} has a malformed resource marker in {location}")
+
+            def link(match):
+                # The slot ends at the first `#`; the rest is a section fragment kept in the link.
+                source, hashed, fragment = match[1].partition("#")
+                if source not in shared:
+                    raise ValueError(f"{slot} has a marker in {location} that names no shared "
+                                     f"declaration of the skill: {source}")
+                used.add(source)
+                target = quote(posixpath.relpath(source, location.parent.as_posix()), safe="/")
+                if hashed:
+                    if not fragment:
+                        raise ValueError(f"{slot} has a marker in {location} with an empty "
+                                         f"fragment; name a heading anchor of the delivered "
+                                         f"{source} or omit the `#`")
+                    if source not in anchors:
+                        anchors[source] = heading_anchors(shared[source].decode("utf-8"))
+                    anchor = unquote(fragment)
+                    if anchor not in anchors[source]:
+                        raise ValueError(f"{slot} has a marker in {location} whose fragment names "
+                                         f"no heading of the delivered {source}: #{fragment}")
+                    target += "#" + quote(anchor, safe="")
+                return f"[the shared guidance]({target})"
+
+            return RESOURCE_MARKER.sub(link, text)
+
+        body = substitute(asset.body, directory / "SKILL.md")
+        for path, text, executable in copied:
+            native.add(path, substitute(text, path), executable)
+        unused = sorted(shared.keys() - used)
+        if unused:
+            raise ValueError(f"{slot} declares shared resources without a marker: "
+                             + ", ".join(unused))
         native.add(directory / "SKILL.md", markdown({"name": name, "description": asset.description},
                                                     instructions(asset, assets, body)))
+        delivered.update(shared)
+
+    # Deliver each shared resource once per package at its slot path under the plugin root.
+    for source, data in sorted(delivered.items()):
+        if "{{resource:" in data.decode("utf-8"):
+            raise ValueError(f"shared resource {source} contains a resource marker")
+        native.add(Path(source), data)
 
 
 def compose_roles(assets, native, plugin):
@@ -510,26 +623,23 @@ def verify_links(payload, native):
     parser = MarkdownIt("commonmark")
     # Use the candidate names even on filesystems that accept differently cased lookups.
     paths = {".": True}
-    shared_references = {}
     for entry in payload.rglob("*"):
-        path = entry.relative_to(payload)
-        relative = unicodedata.normalize("NFC", path.as_posix())
+        relative = unicodedata.normalize("NFC", entry.relative_to(payload).as_posix())
         paths[relative] = entry.is_dir()
-        if (not paths[relative] and path.parts[:2] == ("harness-src", "resources")
-                and path.suffix == ".md"):
-            shared_references[relative] = path
+    shared = set()
     for path in native.files:
         paths[unicodedata.normalize("NFC", path.as_posix())] = False
         for parent in path.parents:
             paths[unicodedata.normalize("NFC", parent.as_posix())] = True
+        if path.parts[0] == "resources":
+            shared.add(unicodedata.normalize("NFC", path.as_posix()))
 
-    # Check native instructions and copied Markdown in their rendered locations. Follow links
-    # into shared Markdown resources, leaving other raw inputs in their authoring context.
-    pending = deque(path for path in native.files
-                    if path.suffix == ".md" or path.parent == Path("project-roles"))
-    while pending:
-        path = pending.popleft()
-        data = native.files[path][0] if path in native.files else (payload / path).read_bytes()
+    # Check native instructions, copied Markdown and shared resources in their rendered
+    # locations. Rendered files reach delivered copies, never the shipped asset bundle.
+    for path in native.files:
+        if path.suffix != ".md" and path.parent != Path("project-roles"):
+            continue
+        data = native.files[path][0]
         if path.parent == Path("project-roles"):
             text = tomllib.loads(data.decode("utf-8"))["developer_instructions"]
         else:
@@ -543,12 +653,16 @@ def verify_links(payload, native):
             if target == ".." or target.startswith(("../", "/")):
                 raise ValueError(f"relative link escapes the plugin in {path}: {destination}")
             target = unicodedata.normalize("NFC", target)
+            if target == "harness-src" or target.startswith("harness-src/"):
+                raise ValueError(f"rendered link into harness-src/ in {path}: {destination}; "
+                                 "link to the delivered copy instead")
+            if path.parts[0] == "resources" and target not in shared:
+                raise ValueError(f"shared resource {path} links to a file that is not a delivered "
+                                 f"shared resource: {destination}")
             if target not in paths:
                 raise ValueError(f"unresolved relative link in {path}: {destination}")
             if relative.endswith(("/", "/.", "/..")) and not paths[target]:
                 raise ValueError(f"relative link requires a directory in {path}: {destination}")
-            if target in shared_references:
-                pending.append(shared_references.pop(target))
 
 
 def compose(payload, read_root, environment, plugin):

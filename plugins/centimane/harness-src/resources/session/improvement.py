@@ -1,10 +1,13 @@
 """Run bounded session analysis or guidance evaluation with a native host CLI."""
 
 import argparse
+import contextlib
 import json
 import math
+import mmap
 import os
 from pathlib import Path
+import re
 import shutil
 import signal
 import stat
@@ -17,6 +20,30 @@ import time
 MAX_INPUT = 256 * 1024
 MAX_RESPONSE = 64 * 1024
 MAX_DIAGNOSTIC = 8 * 1024
+# Native output grows with what a producer reads, not with its response: Claude Code's JSON output
+# can be an array of every transcript event, holding each file read about twice, and Codex's JSONL
+# events carry each command's output. The runner keeps the output on disk and decodes it one event
+# at a time, so memory follows the largest decoded event. Events over NATIVE_EVENT_LIMIT are
+# skipped; if one follows the last final response or result, the call is incomplete. The limit
+# admits a final response at the native output-token ceiling with its usage records. A call stops
+# when its output exceeds NATIVE_OUTPUT_LIMIT, 32 times the largest evaluation plan, which bounds
+# disk use for a runaway transcript. Usage and cost are kept whenever their event is decoded.
+NATIVE_EVENT_LIMIT = 8 * 1024 * 1024
+NATIVE_OUTPUT_LIMIT = 64 * 1024 * 1024
+NATIVE_OUTPUT_POLL_SECONDS = 1.0
+# Evaluation plan limits. Guidance must hold a full generated skill such as Orchestrate's SKILL.md
+# (about 25,000 characters) after restructuring. A plan holds six scored cases, one sentinel and
+# one reserve fresh case. Each case fixture can carry a skill's references and linked shared
+# resources at their packaged paths; the largest file is about 37,000 characters and the largest
+# fixture about 111 KB. The plan limit admits eight 150 KB fixtures with margin.
+# optimization-checkpoint.py uses the same guidance and plan limits.
+MAX_GUIDANCE = 64000
+MAX_EVALUATION_PLAN = 2 * 1024 * 1024
+MAX_CASES = 8
+MAX_FIXTURE_FILES = 32
+MAX_FIXTURE_TEXT = 64000
+READ_ONLY_TOOLS = "Read,Glob,Grep"
+WRITE_TOOLS = "Read,Write,Edit,Glob,Grep"
 
 
 CODEX_EVALUATION_PROFILE = "centimane-evaluation"
@@ -51,9 +78,9 @@ def relative_file(value):
     )
 
 
-def file_map(value):
-    return (isinstance(value, dict) and len(value) <= 12
-            and all(relative_file(name) and isinstance(contents, str) and len(contents) <= 16000
+def file_map(value, files=12, limit=16000):
+    return (isinstance(value, dict) and len(value) <= files
+            and all(relative_file(name) and isinstance(contents, str) and len(contents) <= limit
                     for name, contents in value.items()))
 
 
@@ -63,18 +90,19 @@ def distinct_fixture_paths(fixtures):
 
 
 def validate_evaluation(plan):
-    require(text(plan.get("baseline"), 24000), "provide the exact baseline instructions")
-    require("candidate" not in plan or text(plan["candidate"], 24000),
+    require(text(plan.get("baseline"), MAX_GUIDANCE), "provide the exact baseline instructions")
+    require("candidate" not in plan or text(plan["candidate"], MAX_GUIDANCE),
             "candidate must be nonempty guidance")
     revisions = plan.get("max_revisions", 2)
     require(type(revisions) is int and 0 <= revisions <= 4, "max_revisions must be 0 to 4")
     cases = plan.get("cases")
-    require(isinstance(cases, list) and 2 <= len(cases) <= 6, "provide 2 to 6 cases")
+    require(isinstance(cases, list) and 2 <= len(cases) <= MAX_CASES, f"provide 2 to {MAX_CASES} cases")
     for case in cases:
         require(isinstance(case, dict) and text(case.get("id"), 100)
                 and strings(case.get("turns"), 4) and strings(case.get("criteria"), 12, 1000)
                 and isinstance(case.get("fresh", False), bool), "invalid evaluation case")
-        require(file_map(case.get("fixture", {})) and file_map(case.get("artifact_checks", {})),
+        require(file_map(case.get("fixture", {}), MAX_FIXTURE_FILES, MAX_FIXTURE_TEXT)
+                and file_map(case.get("artifact_checks", {})),
                 "fixture and artifact checks must map safe relative paths to text")
         require(distinct_fixture_paths(case.get("fixture", {})),
                 "fixture paths must identify distinct files with no file ancestors")
@@ -144,6 +172,90 @@ def failure_category(diagnostic):
     return "unclassified_native_failure"
 
 
+JSON_WHITESPACE = re.compile(rb"[ \t\r\n]*")
+JSON_STRUCTURE = re.compile(rb'[\[\]{}"]')
+# The rest of a string after its opening quote. Possessive repetition (Python 3.11) keeps no
+# backtracking state, so a long escaped string is skipped in constant memory.
+JSON_STRING_REST = re.compile(rb'(?:[^"\\]++|\\.)*+"', re.DOTALL)
+JSON_SCALAR_END = re.compile(rb"[ \t\r\n,\]}]")
+
+
+def skip_whitespace(data, position):
+    return JSON_WHITESPACE.match(data, position).end()
+
+
+def json_value_end(data, position):
+    # Find where one JSON value ends without decoding it. Unescaped quotes cannot occur inside a
+    # JSON string, so brackets are counted only outside strings; json.loads validates each value
+    # that is decoded.
+    if data[position:position + 1] not in (b"{", b"[", b'"'):
+        match = JSON_SCALAR_END.search(data, position)
+        return match.start() if match else len(data)
+    depth = 0
+    while True:
+        match = JSON_STRUCTURE.search(data, position)
+        if not match:
+            raise ValueError("unterminated JSON value")
+        character = match.group()
+        position = match.end()
+        if character == b'"':
+            rest = JSON_STRING_REST.match(data, position)
+            if not rest:
+                raise ValueError("unterminated JSON string")
+            position = rest.end()
+        elif character in (b"{", b"["):
+            depth += 1
+        else:
+            depth -= 1
+        if depth <= 0:
+            return position
+
+
+def json_top_level_values(data):
+    # Yield the span of a JSON document, or of each element when the document is an array.
+    position = skip_whitespace(data, 0)
+    if position == len(data):
+        raise ValueError("empty JSON document")
+    if data[position:position + 1] != b"[":
+        end = json_value_end(data, position)
+        if skip_whitespace(data, end) != len(data):
+            raise ValueError("extra data after the JSON document")
+        yield position, end
+        return
+    position = skip_whitespace(data, position + 1)
+    if data[position:position + 1] == b"]":
+        position = skip_whitespace(data, position + 1)
+    else:
+        while True:
+            end = json_value_end(data, position)
+            yield position, end
+            position = skip_whitespace(data, end)
+            separator = data[position:position + 1]
+            position = skip_whitespace(data, position + 1)
+            if separator == b"]":
+                break
+            if separator != b",":
+                raise ValueError("invalid JSON array")
+    if position != len(data):
+        raise ValueError("extra data after the JSON document")
+
+
+def json_lines(data):
+    # Yield the span of each line of a JSONL stream.
+    position = 0
+    while position < len(data):
+        end = data.find(b"\n", position)
+        end = len(data) if end < 0 else end
+        yield position, end
+        position = end + 1
+
+
+def bounded_events(data, spans):
+    # Decode each event within the event limit; yield None for a larger one, which is skipped.
+    for start, end in spans:
+        yield None if end - start > NATIVE_EVENT_LIMIT else json.loads(data[start:end])
+
+
 def stop_process_group(process):
     try:
         os.killpg(process.pid, signal.SIGKILL)
@@ -158,6 +270,26 @@ def codex_evaluation_permissions(writable):
             "-c", f"permissions.{CODEX_EVALUATION_PROFILE}.filesystem={filesystem}"]
 
 
+def claude_tools(operation, writable, producer):
+    # --restricted confines these file tools to the call's working directory: the fixture for a
+    # producer. Assessor, revision and analysis calls keep no tools.
+    if writable:
+        return WRITE_TOOLS
+    return READ_ONLY_TOOLS if producer and operation == "evaluate" else ""
+
+
+def development_coverage(report):
+    development = [case["id"] for case in report["input"]["cases"] if not case.get("fresh")]
+    arms = ["baseline", *(candidate["id"] for candidate in report.get("candidates", []))]
+    coverage = {}
+    for arm in arms:
+        observed = {outcome["case"] for outcome in report.get("outcomes", []) if outcome["arm"] == arm}
+        missing = [case for case in development if case not in observed]
+        coverage[arm] = {"observed": [case for case in development if case in observed],
+                         "missing": missing, "complete": not missing}
+    return coverage
+
+
 class Runner:
     def __init__(self, args, output, plan):
         self.args = args
@@ -165,6 +297,11 @@ class Runner:
         self.started = time.monotonic()
         self.deadline = self.started + args.seconds
         self.executable = shutil.which("codex" if args.host == "codex" else "claude")
+        if self.executable and args.host == "codex":
+            # Codex re-executes its own executable inside its filesystem sandbox. The evaluation
+            # profile admits that executable at its resolved path but not through a symlink, such
+            # as a package manager's bin link, so launch the resolved path and grant nothing more.
+            self.executable = os.path.realpath(self.executable)
         self.report = {
             "operation": args.operation, "state": "incomplete", "stop": "interrupted or still running",
             "host": args.host, "requested_model": args.model, "requested_effort": args.effort,
@@ -180,6 +317,8 @@ class Runner:
         costs = [call["reported_cost_usd"] for call in calls if call["reported_cost_usd"] is not None]
         all_reported = bool(costs) and len(costs) == len(calls)
         known_cost = math.fsum(costs) if costs else None
+        if self.report["operation"] == "evaluate":
+            self.report["development_coverage"] = development_coverage(self.report)
         self.report["measurements"] = {
             "elapsed_seconds": round(time.monotonic() - self.started, 3),
             "elapsed_scope": "terminal" if terminal else "through_last_observation",
@@ -193,18 +332,22 @@ class Runner:
 
     def check_rubric_access(self, workspace, permissions, writable):
         # Check the native profile without submitting a model request or disclosing rubric bytes.
+        # The trial's assessment directory is the fixture's sibling; opening a directory for input
+        # succeeds unless the sandbox denies it.
         with tempfile.NamedTemporaryFile(dir=workspace) as public:
             public.write(b"fixture access check\n")
             public.flush()
             write_check = '( : >> "$1" )' if writable else '! ( : >> "$1" )'
             program = ('IFS= read -r label < "$1" && [ "$label" = "fixture access check" ] '
                        f'&& {write_check} 2>/dev/null '
-                       '&& ! ( : < "$2" ) 2>/dev/null && ! ( : < "$3" ) 2>/dev/null')
+                       '&& ! ( : < "$2" ) 2>/dev/null && ! ( : < "$3" ) 2>/dev/null '
+                       '&& ! ( : < "$4" ) 2>/dev/null')
             probe = [self.executable, "sandbox", *permissions, "--include-managed-config",
                      "--permission-profile", CODEX_EVALUATION_PROFILE, "--", "/bin/sh", "-c",
                      program, "centimane-rubric-check", public.name,
                      str(self.args.plan.resolve(strict=True)),
-                     str((self.output / "report.json").resolve(strict=True))]
+                     str((self.output / "report.json").resolve(strict=True)),
+                     str((workspace.parent / "assessment").resolve(strict=True))]
             remaining = self.deadline - time.monotonic()
             if remaining <= 0:
                 raise Incomplete("elapsed-time limit reached before checking rubric isolation")
@@ -245,7 +388,7 @@ class Runner:
         else:
             command = [self.executable, "--print", "--output-format", "json", "--no-session-persistence",
                        "--safe-mode", "--restricted", "--strict-mcp-config", "--model", args.model,
-                       "--effort", args.effort, "--tools", "Read,Write,Edit,Glob,Grep" if writable else "",
+                       "--effort", args.effort, "--tools", claude_tools(args.operation, writable, producer),
                        "--permission-mode", "acceptEdits" if writable else "default"]
         start = time.monotonic()
         try:
@@ -257,28 +400,7 @@ class Runner:
                 remaining = self.deadline - time.monotonic()
                 if remaining <= 0:
                     raise Incomplete("elapsed-time limit reached before the next native call")
-                with subprocess.Popen(command, cwd=workspace, stdin=subprocess.PIPE, stdout=stdout,
-                                      stderr=stderr, start_new_session=True) as process:
-                    call["model_process_started"] = True
-                    try:
-                        process.communicate(input=prompt.encode(), timeout=remaining)
-                    finally:
-                        stop_process_group(process)
-                stdout.seek(0)
-                capture = stdout.read(MAX_INPUT + 1)
-                if process.returncode:
-                    if args.host == "claude-code" and len(capture) <= MAX_INPUT:
-                        try:
-                            self.decode(capture, call)
-                        except (Incomplete, ValueError):
-                            pass
-                    stderr.seek(0)
-                    category = failure_category(stderr.read(MAX_DIAGNOSTIC))
-                    call.update(failure_category=category, exit_code=process.returncode)
-                    raise Incomplete(f"native call exited {process.returncode} ({category})")
-            if len(capture) > MAX_INPUT:
-                raise Incomplete("native observation exceeded the capture limit")
-            response = self.decode(capture, call)
+                response = self.run_native(command, prompt, workspace, stdout, stderr, call)
             if not text(response, MAX_RESPONSE):
                 raise Incomplete("native call produced no bounded final response")
             call.update(state="observed", response=response)
@@ -300,17 +422,63 @@ class Runner:
             call["elapsed_seconds"] = round(time.monotonic() - start, 3)
             self.save()
 
-    def decode(self, capture, call):
+    def run_native(self, command, prompt, workspace, stdout, stderr, call):
+        # The prompt is read from a file so that the wait can stop at intervals to check the size
+        # of the native output, which stays on disk and is decoded from there.
+        with tempfile.TemporaryFile() as stdin:
+            stdin.write(prompt.encode())
+            stdin.seek(0)
+            with subprocess.Popen(command, cwd=workspace, stdin=stdin, stdout=stdout, stderr=stderr,
+                                  start_new_session=True) as process:
+                call["model_process_started"] = True
+                try:
+                    while True:
+                        remaining = self.deadline - time.monotonic()
+                        try:
+                            process.wait(timeout=max(0, min(remaining, NATIVE_OUTPUT_POLL_SECONDS)))
+                            break
+                        except subprocess.TimeoutExpired:
+                            if remaining <= NATIVE_OUTPUT_POLL_SECONDS:
+                                raise
+                        size = os.fstat(stdout.fileno()).st_size
+                        if size > NATIVE_OUTPUT_LIMIT:
+                            call.update(failure_category="capture_limit_exceeded",
+                                        native_output_bytes=size)
+                            raise Incomplete("native observation exceeded the capture limit")
+                finally:
+                    stop_process_group(process)
+        size = call["native_output_bytes"] = os.fstat(stdout.fileno()).st_size
+        # Map the output rather than reading it; an empty file cannot be mapped.
+        with (mmap.mmap(stdout.fileno(), 0, access=mmap.ACCESS_READ) if size
+              else contextlib.nullcontext(b"")) as data:
+            if process.returncode:
+                # Keep the usage or cost of a failed call when its terminal event is available.
+                try:
+                    self.decode(data, call)
+                except (Incomplete, ValueError):
+                    pass
+                stderr.seek(0)
+                category = failure_category(stderr.read(MAX_DIAGNOSTIC))
+                call.update(failure_category=category, exit_code=process.returncode)
+                raise Incomplete(f"native call exited {process.returncode} ({category})")
+            return self.decode(data, call)
+
+    def decode(self, data, call):
+        # A skipped event after the last decoded final response or result may be the terminal one.
+        terminal_skipped = False
         if self.args.host == "claude-code":
-            result = json.loads(capture)
-            if isinstance(result, list):
-                events = [event for event in result
-                          if isinstance(event, dict) and event.get("type") == "result"]
-                if len(events) != 1:
-                    raise Incomplete("Claude Code did not report one terminal result")
-                result = events[0]
-            if not isinstance(result, dict):
-                raise Incomplete("Claude Code returned an unsupported result")
+            results = []
+            for event in bounded_events(data, json_top_level_values(data)):
+                if event is None:
+                    terminal_skipped = True
+                elif isinstance(event, dict) and event.get("type") == "result":
+                    results.append(event)
+                    terminal_skipped = False
+            if terminal_skipped:
+                raise Incomplete("Claude Code's terminal event exceeded the capture limit")
+            if len(results) != 1:
+                raise Incomplete("Claude Code did not report one terminal result")
+            result = results[0]
             models = result.get("modelUsage")
             if isinstance(models, dict) and len(models) == 1:
                 call["effective_model"] = next(iter(models))
@@ -323,8 +491,10 @@ class Runner:
             return result.get("result")
         response = None
         completed = False
-        for raw in capture.splitlines():
-            event = json.loads(raw)
+        for event in bounded_events(data, json_lines(data)):
+            if event is None:
+                terminal_skipped = True
+                continue
             if not isinstance(event, dict):
                 raise Incomplete("Codex returned an unsupported event")
             kind = event.get("type")
@@ -334,11 +504,14 @@ class Runner:
                 item = event.get("item", {})
                 if isinstance(item, dict) and item.get("type") == "agent_message":
                     response = item.get("text")
+                    terminal_skipped = False
             elif kind == "turn.completed":
                 call["usage"] = event.get("usage")
                 completed = True
         if not completed:
             raise Incomplete("Codex did not report a completed turn")
+        if terminal_skipped:
+            raise Incomplete("Codex's final message exceeded the capture limit")
         return response
 
     def ask_json(self, purpose, instructions, data, workspace):
@@ -372,7 +545,8 @@ def observe_path(workspace, name, expected):
         descriptor = os.open(resolved, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
         with os.fdopen(descriptor, "rb") as source:
             if stat.S_ISREG(os.fstat(source.fileno()).st_mode):
-                matches = source.read(MAX_RESPONSE + 1) == expected.encode()
+                required = expected.encode()
+                matches = source.read(len(required) + 1) == required
                 observation.update(status="pass" if matches else "fail",
                                    comparison="equal" if matches else "different")
     except (OSError, RuntimeError):
@@ -593,7 +767,7 @@ def evaluate(runner, plan):
             )
         previous = guidance
         guidance = revision_result.get("guidance")
-        if not text(guidance, 24000) or guidance.strip() == previous.strip():
+        if not text(guidance, MAX_GUIDANCE) or guidance.strip() == previous.strip():
             raise Incomplete("no actionable guidance revision was observed")
         report["last_revision_reason"] = revision_result.get("reason")
 
@@ -659,9 +833,10 @@ def main(operations=("analyze", "evaluate")):
     try:
         require(math.isfinite(args.seconds) and 0 < args.seconds <= 7200, "set a time limit up to 7200 seconds")
         require(text(args.model, 100) and not args.model.startswith("-"), "supply a native model name")
+        limit = MAX_EVALUATION_PLAN if args.operation == "evaluate" else MAX_INPUT
         with args.plan.open("rb") as source:
-            contents = source.read(MAX_INPUT + 1)
-        require(len(contents) <= MAX_INPUT, "plan exceeds the input limit")
+            contents = source.read(limit + 1)
+        require(len(contents) <= limit, "plan exceeds the input limit")
         plan = json.loads(contents)
         require(isinstance(plan, dict), "plan must be a JSON object")
         if args.operation == "analyze":

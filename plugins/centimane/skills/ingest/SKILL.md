@@ -88,12 +88,12 @@ spent tokens and unreferenced labels.
 
 ## Analyze the selected material
 
-Use [the shared guidance](../../harness-src/resources/procedures/project-guidance.md) as consumer `ingest`. Resolve
+Use [the shared guidance](../../resources/procedures/project-guidance.md) as consumer `ingest`. Resolve
 `external-source` before relying on an external source and `knowledge-curation` before
 deciding what becomes maintained knowledge, which source to use, or how to identify a prior
 import. Preserve provenance and route ambiguity within the assigned writer's authority. When the
 selected material includes agent instructions, skills or prompts, classify the selected statements with
-[the shared guidance](../../harness-src/resources/procedures/instruction-classification.md).
+[the shared guidance](../../resources/procedures/instruction-classification.md).
 
 When a selected source is a directory, use `okf source-scan "$source_root" --json` to inventory
 regular files alongside any concept lookup. Include out-of-bundle schemas and configuration
@@ -140,10 +140,10 @@ retirement.
 ## Plan a large ingestion
 
 When the selected material will not fit one session, read
-[the shared guidance](../../harness-src/resources/procedures/large-ingestion.md). Use Plan Work to size the assignments and
+[the shared guidance](../../resources/procedures/large-ingestion.md). Use Plan Work to size the assignments and
 have Orchestrate route the whole-outcome checkpoint to an independent Verifier. For separate
 Product, Planning or code repositories, use “Register and check the bundles” in
-[the shared guidance](../../harness-src/resources/procedures/split-repository-example.md). Below the size gate, use the
+[the shared guidance](../../resources/procedures/split-repository-example.md). Below the size gate, use the
 ordinary ingestion steps above.
 
 ## Required skills

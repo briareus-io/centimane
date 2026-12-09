@@ -63,6 +63,7 @@ class MaintainerPackageTest(unittest.TestCase):
         except (ImportError, ValueError) as error:
             raise unittest.SkipTest(f"missing maintainer check dependency: {error}") from error
         cls.yaml = yaml
+        cls.render = package_render
 
     def setUp(self):
         scratch = tempfile.TemporaryDirectory(prefix="centimane-maintainer-package-")
@@ -235,7 +236,7 @@ class MaintainerPackageTest(unittest.TestCase):
         plugin = self.stage("session-evidence") / "plugins/centimane"
         orchestrate = plugin / "skills/orchestrate"
         skill = (orchestrate / "SKILL.md").read_text(encoding="utf-8")
-        procedure_path = "../../harness-src/resources/procedures/skill-evaluation.md"
+        procedure_path = "../../resources/procedures/skill-evaluation.md"
         self.assertIn(procedure_path, skill)
         procedure = (orchestrate / procedure_path).read_text(encoding="utf-8")
         review = plugin / "skills/review-sessions"
@@ -911,6 +912,7 @@ else:
             "plugins/centimane/agents/advisor.md", "plugins/centimane/project-roles/advisor.toml",
             "plugins/centimane/harness-src/roles/advisor.md",
             "plugins/centimane/harness-src/resources/procedures/project-guidance.md",
+            "plugins/centimane/resources/procedures/project-guidance.md",
         })
         plugin = after / "plugins/centimane"
         codex, claude = self.native_roles(plugin)
@@ -923,11 +925,17 @@ else:
         for manifest in (".codex-plugin/plugin.json", ".claude-plugin/plugin.json"):
             self.assertEqual(read_json(plugin / manifest)["version"], "0.1.7")
             skill = plugin / "skills/advise/SKILL.md"
-            shared = "../../harness-src/resources/procedures/project-guidance.md"
+            shared = "../../resources/procedures/project-guidance.md"
             self.assertIn(f"]({shared})", skill.read_text(encoding="utf-8"))
             resolved = (skill.parent / shared).resolve(strict=True)
-            self.assertIn(procedure_marker, resolved.read_text(encoding="utf-8"))
-            self.assertEqual(stat.S_IMODE(resolved.stat().st_mode), 0o755)
+            delivered = resolved.read_text(encoding="utf-8")
+            self.assertIn(procedure_marker, delivered)
+            self.assertTrue(delivered.startswith("# Select project guidance\n"))
+            # The delivered copy uses normal mode; the shipped asset bundle keeps its source mode.
+            self.assertEqual(stat.S_IMODE(resolved.stat().st_mode), 0o644)
+            canonical = plugin / "harness-src/resources/procedures/project-guidance.md"
+            self.assertEqual(canonical.read_bytes(), procedure.read_bytes())
+            self.assertEqual(stat.S_IMODE(canonical.stat().st_mode), 0o755)
         self.assertFalse(any(".okf-transaction" in path or "okf-cache" in path for path in tree(after)))
         self.assertFalse((self.checkout / "scripts/__pycache__").exists())
 
@@ -1075,11 +1083,17 @@ else:
         resource_dir = assets / "resources"
         (resource_dir / "fixture with spaces.txt").write_text("package data", encoding="utf-8")
         (resource_dir / "fixture(1).txt").write_text("renamed data", encoding="utf-8")
+        # Ship the fixtures as copied resources of Advise, so the role links to delivered files.
+        advise = assets / "skills/advise.md"
+        advise.write_text(advise.read_text(encoding="utf-8").replace(
+            "resources:\n", "resources:\n- resources/fixture with spaces.txt\n"
+            "- resources/fixture(1).txt\n", 1), encoding="utf-8")
+        copied = "../skills/advise/references"
         links = (
-            "\n[shared][resource] · [angle](  <../harness-src/resources/fixture with spaces.txt> )\n"
-            "\n[parentheses](../harness-src/resources/fixture(1).txt) · [skills](../skills/)\n"
-            "\n[raw directory](../harness-src/resources/) · [skill file](../skills/advise/SKILL.md)\n"
-            "\n[resource]: <../harness-src/resources/fixture with spaces.txt>\n"
+            f"\n[shared][resource] · [angle](  <{copied}/fixture with spaces.txt> )\n"
+            f"\n[parentheses]({copied}/fixture(1).txt) · [skills](../skills/)\n"
+            f"\n[raw directory]({copied}/) · [skill file](../skills/advise/SKILL.md)\n"
+            f"\n[resource]: <{copied}/fixture with spaces.txt>\n"
             "\n`[inline example](../../outside.txt)`\n"
             "\n```markdown\n[fenced example](../../outside.txt)\n"
             "[not a definition]: ../missing.txt\n```\n"
@@ -1101,14 +1115,17 @@ else:
             ("[parentheses](../missing(1).txt)", "unresolved relative link"),
             ("![image](../missing.png)", "unresolved relative link"),
             ("[escaped](<../../outside data.txt>)", "relative link escapes the plugin"),
-            ("[raw file as directory](../harness-src/resources/fixture(1).txt/)",
+            ("[raw file as directory](../skills/advise/references/fixture(1).txt/)",
              "relative link requires a directory"),
             ("[skill file as directory](../skills/advise/SKILL.md/)",
              "relative link requires a directory"),
-            ("[wrong payload directory case](../harness-src/Resources/fixture(1).txt)",
+            ("[wrong copied directory case](../skills/advise/References/fixture(1).txt)",
              "unresolved relative link"),
-            ("[wrong payload file case](../harness-src/resources/Fixture(1).txt)",
+            ("[wrong copied file case](../skills/advise/references/Fixture(1).txt)",
              "unresolved relative link"),
+            ("[asset bundle](../harness-src/resources/procedures/handoffs.md)",
+             "rendered link into harness-src/"),
+            ("[asset bundle root](../harness-src/)", "rendered link into harness-src/"),
             ("[wrong generated case](../skills/advise/skill.md)", "unresolved relative link"),
         )
         for markdown, diagnostic in cases:
@@ -1138,24 +1155,277 @@ else:
         self.assertFalse(copied.exists())
         adoption.write_text(guide, encoding="utf-8")
 
+        # A shared resource links to another delivered shared resource from its delivered location.
         shared = resources / "procedures/project-guidance.md"
-        nested = shared.with_name("reference-fixture.md")
         with shared.open("a", encoding="utf-8") as handle:
-            handle.write("\n[Shared example](reference-fixture.md)\n")
-        nested.write_text("---\n\n[Return to the shared procedure](project-guidance.md)\n"
-                          "[Missing fixture](missing-fixture.txt)\n", encoding="utf-8")
-        linked = self.scratch / "broken-shared-reference"
-        result = self.run_build("--output", linked)
-        self.assertEqual(result.returncode, 1, result.stderr)
-        self.assertIn("unresolved relative link in harness-src/resources/procedures/"
-                      "reference-fixture.md: missing-fixture.txt", result.stderr)
-        self.assertFalse(linked.exists())
-
-        nested.with_name("missing-fixture.txt").write_text("fixture", encoding="utf-8")
+            handle.write("\n[Shared example](split-repository-example.md#register-and-check-the-bundles)\n")
         plugin = self.stage("valid-references") / "plugins/centimane"
         adoption_references = plugin / "skills/adopt/references/distribution"
         self.assertTrue((adoption_references / "guidance-ontology.yaml").is_file())
-        self.assertTrue((plugin / "harness-src/resources/procedures/missing-fixture.txt").is_file())
+        delivered = plugin / "resources/procedures"
+        self.assertIn("](split-repository-example.md#register-and-check-the-bundles)",
+                      (delivered / "project-guidance.md").read_text(encoding="utf-8"))
+        self.assertTrue((delivered / "split-repository-example.md").is_file())
+
+    def declared_resources(self):
+        """Map each skill to its parsed resource declarations from the authored sources."""
+        declarations = {}
+        for path in sorted((self.source / "harness-src/skills").glob("*.md")):
+            if path.name == "index.md":
+                continue
+            fields, _ = self.render.document(path.read_text(encoding="utf-8"), path)
+            declarations[path.stem] = [self.render.Resource.parse(entry)
+                                       for entry in fields.get("resources") or []]
+        return declarations
+
+    def test_resources_ship_without_headers_at_their_delivered_paths(self):
+        assets = self.source / "harness-src"
+        local = assets / "resources/procedures/explore/entry-points.md"
+        local.parent.mkdir()
+        local.write_text("---\ntype: Guidance\ntitle: Entry points\ndescription: Fixture.\n---\n\n\n"
+                         "# Entry points\n\nStart with {{resource:resources/procedures/"
+                         "project-guidance.md}} before choosing an entry point.\n", encoding="utf-8")
+        explore = assets / "skills/explore.md"
+        explore.write_text(explore.read_text(encoding="utf-8").replace(
+            "resources:\n", "resources:\n- source: resources/procedures/explore/entry-points.md\n"
+            "  destination: references/entry-points.md\n", 1), encoding="utf-8")
+        output = self.stage("delivered")
+        plugin = output / "plugins/centimane"
+        marker = re.compile(r"\{\{resource:([^{}]*)\}\}")
+
+        def stripped(text):
+            header = re.match(r"---\n.*?\n---\n\n*", text, re.S)
+            return text[header.end():] if header else text
+
+        def substituted(text, location):
+            return marker.sub(lambda match: "[the shared guidance]("
+                              + os.path.relpath(match[1], location.parent.as_posix()) + ")", text)
+
+        # The shipped asset bundle is the source bundle, byte for byte and mode for mode.
+        self.assertEqual(tree(plugin / "harness-src"), tree(assets))
+        self.assertTrue((plugin / "harness-src/resources/procedures/project-guidance.md")
+                        .read_text(encoding="utf-8").startswith("---\ntype: Guidance\n"))
+
+        shared, delivered = set(), {}
+        for skill, resources in self.declared_resources().items():
+            for resource in resources:
+                if resource.destination is None:
+                    shared.add(resource.source)
+                else:
+                    delivered[Path("skills") / skill / resource.destination] = resource
+        self.assertEqual({path.relative_to(plugin).as_posix()
+                          for path in (plugin / "resources").rglob("*") if path.is_file()}, shared)
+        self.assertIn(Path("skills/explore/references/entry-points.md"), delivered)
+        for source in sorted(shared):
+            with self.subTest(shared=source):
+                text = (plugin / source).read_text(encoding="utf-8")
+                self.assertFalse(text.startswith("---"))
+                self.assertEqual(text, stripped((assets / source).read_text(encoding="utf-8")))
+                self.assertEqual(stat.S_IMODE((plugin / source).stat().st_mode), 0o644)
+        for relative, resource in sorted(delivered.items()):
+            with self.subTest(copied=relative.as_posix()):
+                path, source = plugin / relative, assets / resource.source
+                mode = stat.S_IMODE(path.stat().st_mode)
+                self.assertEqual(mode, 0o755 if resource.executable else 0o644)
+                if source.suffix != ".md":
+                    self.assertEqual(path.read_bytes(), source.read_bytes())
+                    continue
+                text = path.read_text(encoding="utf-8")
+                self.assertFalse(text.startswith("---"))
+                self.assertEqual(text, substituted(stripped(source.read_text(encoding="utf-8")),
+                                                   relative))
+        local_copy = (plugin / "skills/explore/references/entry-points.md").read_text(encoding="utf-8")
+        self.assertTrue(local_copy.startswith("# Entry points\n"))
+        self.assertIn("](../../../resources/procedures/project-guidance.md)", local_copy)
+        self.assertTrue((plugin / "skills/adopt/scripts/adopt-codex.py").stat().st_mode & 0o111)
+
+        # Skills keep their host header and link to delivered copies; nothing rendered links into
+        # the shipped asset bundle.
+        rendered = [*plugin.glob("skills/*/SKILL.md"), *plugin.glob("skills/*/references/**/*.md"),
+                    *plugin.glob("agents/*.md"), *plugin.glob("project-roles/*.toml")]
+        for path in rendered:
+            with self.subTest(rendered=path.relative_to(plugin).as_posix()):
+                text = path.read_text(encoding="utf-8")
+                self.assertNotIn("{{resource:", text)
+                self.assertEqual([link for link in re.findall(r"\]\(([^)\s]*)", text)
+                                  if "harness-src/" in link], [])
+        for path in plugin.glob("skills/*/SKILL.md"):
+            skill = path.parent.name
+            header, body = path.read_text(encoding="utf-8")[4:].split("\n---\n\n", 1)
+            self.assertEqual(set(self.yaml.safe_load(header)), {"name", "description"})
+            authored = (assets / f"skills/{skill}.md").read_text(encoding="utf-8")
+            expected = {f"../../{source}" for source in marker.findall(authored)}
+            links = set(re.findall(r"\[the shared guidance\]\(([^)]*)\)", body))
+            self.assertEqual(links, expected, skill)
+
+        # Native OKF validates the shipped asset bundle through the package catalog.
+        validated = subprocess.run(
+            ["okf", "--catalog", "okf-catalog.yaml", "--bundle-id", "harness.assets", "validate",
+             "--profile", "bundle"], cwd=plugin, capture_output=True, text=True)
+        self.assertEqual(validated.returncode, 0, validated.stdout + validated.stderr)
+
+    def test_resource_delivery_rejects_invalid_resources_before_output(self):
+        assets = self.source / "harness-src"
+        shared_marker = "{{resource:resources/procedures/project-guidance.md}}"
+        cases = (
+            ("resources/procedures/refine.md", "type: Guidance\n", "",
+             "Markdown resource header requires a nonblank type"),
+            ("resources/procedures/refine.md", "type: Guidance\n", "type: ' '\n",
+             "Markdown resource header requires a nonblank type"),
+            ("resources/procedures/refine.md", None, "---\ntype: Guidance\ntitle: Refine\n"
+             "description: Fixture.\n---\n\n \n", "Markdown resource has only a header"),
+            ("resources/procedures/refine.md", None, "---\n\nA thematic break first.\n",
+             "header is not closed"),
+            ("resources/procedures/handoffs.md", "type: Guidance\n", "",
+             "Markdown resource header requires a nonblank type"),
+            ("skills/explore.md", shared_marker,
+             shared_marker + " and {{resource:resources/procedures/validation.md}}",
+             "names no shared declaration of the skill: resources/procedures/validation.md"),
+            ("resources/procedures/investigation.md", "# Investigation procedure\n",
+             "# Investigation procedure\n\n{{resource:resources/procedures/validation.md}}\n",
+             "marker in skills/explore/references/procedures/investigation.md that names no "
+             "shared declaration"),
+            ("skills/close.md", shared_marker, "the project-guidance procedure",
+             "declares shared resources without a marker: "
+             "resources/procedures/project-guidance.md"),
+            ("resources/procedures/validation.md", "\n# ",
+             "\n{{resource:resources/procedures/handoffs.md}}\n\n# ",
+             "shared resource resources/procedures/validation.md contains a resource marker"),
+            ("resources/procedures/project-guidance.md", "\n# ",
+             "\n[Investigation](investigation.md)\n\n# ",
+             "links to a file that is not a delivered shared resource: investigation.md"),
+            ("resources/procedures/project-guidance.md", "\n# ",
+             "\n[Asset bundle](../../harness-src/resources/procedures/handoffs.md)\n\n# ",
+             "rendered link into harness-src/"),
+        )
+        for relative, old, new, diagnostic in cases:
+            path = assets / relative
+            original = path.read_text(encoding="utf-8")
+            if old is not None:
+                self.assertIn(old, original)
+            with self.subTest(relative=relative, diagnostic=diagnostic):
+                path.write_text(new if old is None else original.replace(old, new, 1),
+                                encoding="utf-8")
+                output = self.scratch / "rejected"
+                rejected = self.run_build("--output", output)
+                self.assertEqual(rejected.returncode, 1, rejected.stderr)
+                self.assertIn(diagnostic, rejected.stderr)
+                self.assertFalse(output.exists())
+            path.write_text(original, encoding="utf-8")
+        self.stage("accepted")
+
+    def test_resource_markers_keep_section_fragments(self):
+        baseline = self.stage("baseline") / "plugins/centimane"
+        assets = self.source / "harness-src"
+        sections = "resources/procedures/fixture-sections.md"
+        # Only Explore declares this shared resource, and only fragment markers name it.
+        (assets / sections).write_text(
+            "---\ntype: Guidance\ntitle: Fixture sections\ndescription: Fixture.\n---\n\n"
+            "# Fixture sections\n\n## Keep the handoff record bounded\n\n"
+            "## Use `okf show` & check (again)!\n\n## Repeat\n\n## Repeat\n\n"
+            "```markdown\n## Not a heading\n```\n\nSetext Heading\n--------------\n\nBody.\n",
+            encoding="utf-8")
+        local = assets / "resources/procedures/explore/entry-points.md"
+        local.parent.mkdir()
+        local.write_text(
+            "---\ntype: Guidance\ntitle: Entry points\ndescription: Fixture.\n---\n\n"
+            "# Entry points\n\nStart with {{resource:resources/procedures/project-guidance.md}}, "
+            "then {{resource:" + sections + "#repeat-1}} and {{resource:" + sections
+            + "#setext-heading}}.\n", encoding="utf-8")
+        explore = assets / "skills/explore.md"
+        authored = explore.read_text(encoding="utf-8").replace(
+            "resources:\n", "resources:\n- source: resources/procedures/explore/entry-points.md\n"
+            "  destination: references/entry-points.md\n- source: " + sections
+            + "\n  shared: true\n", 1)
+        body_marker = "{{resource:" + sections + "#use-okf-show--check-again}}"
+        explore.write_text(authored + "\nFixture: " + body_marker + ".\n", encoding="utf-8")
+
+        plugin = self.stage("fragments") / "plugins/centimane"
+        skill = (plugin / "skills/explore/SKILL.md").read_text(encoding="utf-8")
+        self.assertEqual(skill, (baseline / "skills/explore/SKILL.md").read_text(encoding="utf-8")
+                         + "\nFixture: [the shared guidance](../../" + sections
+                         + "#use-okf-show--check-again).\n")
+        reference = (plugin / "skills/explore/references/entry-points.md").read_text(encoding="utf-8")
+        self.assertEqual(reference, "# Entry points\n\nStart with [the shared guidance]"
+                         "(../../../resources/procedures/project-guidance.md), then "
+                         "[the shared guidance](../../../" + sections + "#repeat-1) and "
+                         "[the shared guidance](../../../" + sections + "#setext-heading).\n")
+        delivered = (plugin / sections).read_text(encoding="utf-8")
+        self.assertTrue(delivered.startswith("# Fixture sections\n\n## Keep the handoff"))
+        self.assertEqual(self.render.heading_anchors(delivered), {
+            "fixture-sections", "keep-the-handoff-record-bounded", "use-okf-show--check-again",
+            "repeat", "repeat-1", "setext-heading"})
+
+        # Markers without a fragment render exactly as before, and nothing else changes.
+        before, after = tree(baseline), tree(plugin)
+        changed = {path for path in before.keys() | after.keys()
+                   if before.get(path) != after.get(path)}
+        self.assertEqual({path for path in changed if not path.startswith("harness-src/")}, {
+            "skills/explore/SKILL.md", "skills/explore/references/entry-points.md", sections})
+
+        fixture = explore.read_text(encoding="utf-8")
+        cases = (
+            ("#not-a-heading", "whose fragment names no heading of the delivered " + sections
+             + ": #not-a-heading"),
+            ("#Keep-the-handoff-record-bounded", "names no heading of the delivered " + sections
+             + ": #Keep-the-handoff-record-bounded"),
+            ("#repeat-2", "names no heading of the delivered " + sections + ": #repeat-2"),
+            ("#", "with an empty fragment"),
+            ("#fixture", "names no heading of the delivered " + sections + ": #fixture"),
+        )
+        for fragment, diagnostic in cases:
+            with self.subTest(fragment=fragment):
+                explore.write_text(fixture.replace(body_marker, "{{resource:" + sections
+                                                   + fragment + "}}"), encoding="utf-8")
+                output = self.scratch / "rejected"
+                rejected = self.run_build("--output", output)
+                self.assertEqual(rejected.returncode, 1, rejected.stderr)
+                self.assertIn(diagnostic, rejected.stderr)
+                self.assertFalse(output.exists())
+        with self.subTest(undeclared="resources/procedures/validation.md"):
+            explore.write_text(fixture + "{{resource:resources/procedures/validation.md"
+                               "#keep-the-handoff-record-bounded}}\n", encoding="utf-8")
+            output = self.scratch / "rejected"
+            rejected = self.run_build("--output", output)
+            self.assertEqual(rejected.returncode, 1, rejected.stderr)
+            self.assertIn("names no shared declaration of the skill: "
+                          "resources/procedures/validation.md\n", rejected.stderr)
+            self.assertFalse(output.exists())
+        with self.subTest(reference="skills/explore/references/entry-points.md"):
+            explore.write_text(fixture, encoding="utf-8")
+            reference_source = local.read_text(encoding="utf-8")
+            local.write_text(reference_source.replace("#repeat-1", "#repeat-3"), encoding="utf-8")
+            output = self.scratch / "rejected"
+            rejected = self.run_build("--output", output)
+            self.assertEqual(rejected.returncode, 1, rejected.stderr)
+            self.assertIn("marker in skills/explore/references/entry-points.md whose fragment "
+                          "names no heading", rejected.stderr)
+            self.assertFalse(output.exists())
+            local.write_text(reference_source, encoding="utf-8")
+
+    def test_heading_anchor_suffix_collisions(self):
+        # A repeated slug takes `-1`; a later heading that already reads `a-1` then takes `a-1-1`,
+        # as GitHub does.
+        self.assertEqual(self.render.heading_anchors("# A\n\n# A\n\n# A-1\n"),
+                         {"a", "a-1", "a-1-1"})
+
+    def test_bare_fragment_fails_even_with_empty_slug_heading(self):
+        assets = self.source / "harness-src"
+        sections = "resources/procedures/fixture-sections.md"
+        (assets / sections).write_text(
+            "---\ntype: Guidance\ntitle: Fixture sections\ndescription: Fixture.\n---\n\n"
+            "# Fixture sections\n\n## !!!\n\nBody.\n", encoding="utf-8")
+        self.assertIn("", self.render.heading_anchors("## !!!\n"))
+        explore = assets / "skills/explore.md"
+        authored = explore.read_text(encoding="utf-8").replace(
+            "resources:\n", "resources:\n- source: " + sections + "\n  shared: true\n", 1)
+        explore.write_text(authored + "\nFixture: {{resource:" + sections + "#}}.\n",
+                           encoding="utf-8")
+        output = self.scratch / "rejected"
+        rejected = self.run_build("--output", output)
+        self.assertEqual(rejected.returncode, 1, rejected.stderr)
+        self.assertIn("with an empty fragment", rejected.stderr)
+        self.assertFalse(output.exists())
 
     def test_consultation_table_rejects_bad_rows(self):
         procedure = self.source / "harness-src/resources/procedures/project-guidance.md"

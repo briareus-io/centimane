@@ -92,7 +92,7 @@ Start from the user request, current Product knowledge, affected consumers and a
 Ask only questions that materially change the target; continue independent work while awaiting
 answers. Read code or evidence when feasibility or observed behavior informs the question.
 
-Use [the shared guidance](../../harness-src/resources/procedures/project-guidance.md) as consumer `elicit`. Resolve
+Use [the shared guidance](../../resources/procedures/project-guidance.md) as consumer `elicit`. Resolve
 `requirements-analysis` before interpreting project vocabulary and near misses, choosing
 questions, setting scope or defining acceptance. Resolve `acceptance-evidence` before specifying
 what a future reader needs to establish, and `decision-routing` before routing an open question.
@@ -121,6 +121,6 @@ outcome and criteria are settled, identify the technical decision Refine can tak
 Keep unanswered requirement decisions visible with the work they affect.
 Inspect affected consumers and reconcile local changes within your requirements authority. Use
 Sync for wider or cross-owner impact, and coordinate affected dependencies before work resumes.
-For an optional design example, consult [the shared guidance](../../harness-src/resources/procedures/design-example.md). For an
-elicitation handoff example, consult [the shared guidance](../../harness-src/resources/procedures/handoffs.md). Reuse either
+For an optional design example, consult [the shared guidance](../../resources/procedures/design-example.md). For an
+elicitation handoff example, consult [the shared guidance](../../resources/procedures/handoffs.md). Reuse either
 reference if already loaded and still current.

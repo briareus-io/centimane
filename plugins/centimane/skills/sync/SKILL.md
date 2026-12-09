@@ -88,7 +88,7 @@ spent tokens and unreferenced labels.
 
 ## Trace the effect
 
-Use [the shared guidance](../../harness-src/resources/procedures/project-guidance.md) as consumer `sync`. Resolve
+Use [the shared guidance](../../resources/procedures/project-guidance.md) as consumer `sync`. Resolve
 `change-reconciliation` before identifying decisions affected by changed guidance. Preserve
 earlier observations and identify newly required checks. Resolve `external-source` before
 relying on external evidence.
@@ -143,7 +143,7 @@ failure can be detected mechanically. Show that the check detects a representati
 accepts the correction. Route judgment or a disputed guarantee to the responsible decision-maker.
 Capture a retained lesson with provenance in Planning and route its adoption to a role whose write
 scope covers it. Choose the level for any rule it suggests with “Place a learned rule” in
-[the shared guidance](../../harness-src/resources/procedures/project-guidance.md), and ask the owner before a project or
+[the shared guidance](../../resources/procedures/project-guidance.md), and ask the owner before a project or
 harness rule changes.
 
 For a retained Lesson or a Defect involving binding or routing, capture a brief calibration
@@ -174,7 +174,7 @@ which prerequisite, action and result are supported by evidence. Keep any pendin
 Read `references/procedures/planning-completion.md` before recording a WorkItem or Increment as
 `Done`. Leave an Increment Active when the evidence covers only member outcomes. When the code
 candidate lives outside the Planning repository, consult
-[the shared guidance](../../harness-src/resources/procedures/split-repository-example.md).
+[the shared guidance](../../resources/procedures/split-repository-example.md).
 Reuse guidance already loaded and still current.
 
 After the completion procedure establishes eligibility, record the result and evidence. Assess
@@ -205,7 +205,7 @@ updated or confirmed current, or the discrepancy and who will resolve it.
 Read the WorkItem outcome section of `references/procedures/planning-completion.md` to reconcile
 its Product scope and owning Increments. Leave completion pending if governing definitions or
 required evidence are unavailable. When the outcome updates a handoff record, follow “Keep the
-handoff record bounded” in [the shared guidance](../../harness-src/resources/procedures/handoffs.md).
+handoff record bounded” in [the shared guidance](../../resources/procedures/handoffs.md).
 
 ### Resolve a Defect
 

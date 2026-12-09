@@ -87,7 +87,7 @@ recovery step actually uses. Refer to resolved holds and decisions by their mean
 spent tokens and unreferenced labels.
 
 Read the bounded code, test or configuration question and the actual read-only assignment.
-Use [the shared guidance](../../harness-src/resources/procedures/project-guidance.md) as consumer `explore`. Resolve
+Use [the shared guidance](../../resources/procedures/project-guidance.md) as consumer `explore`. Resolve
 `investigation` before choosing the real entry point, diagnostic observation or fixture. Resolve
 `external-source` before relying on an external source.
 For a causal question, follow “Trace and discriminate” in `references/procedures/investigation.md`

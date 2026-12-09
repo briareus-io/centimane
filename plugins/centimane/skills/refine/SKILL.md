@@ -90,7 +90,7 @@ spent tokens and unreferenced labels.
 
 Start with the target repository's entry and root `okf-catalog.yaml` when present. Exclude enrolled
 guidance bundle roots from orientation reads and searches. Use
-[the shared guidance](../../harness-src/resources/procedures/project-guidance.md) as consumer `refine`. Use the strict guidance
+[the shared guidance](../../resources/procedures/project-guidance.md) as consumer `refine`. Use the strict guidance
 check to shortlist rules, then use exact native OKF reads for applicable rules and their references.
 Resolve `architecture-design` before authoring principles or patterns, choosing constraints or
 weighing design trade-offs. Resolve `decision-routing` before routing an open design question.
@@ -134,7 +134,7 @@ correction. Identify any choice that still prevents dependent work.
 Before changing a shared contract, inspect affected consumers and coordinate protection and sync.
 For an existing protected publication, respect its outstanding requirements; native
 OKF edits cannot substitute for it. Preserve unresolved effects and retirement prerequisites.
-For an optional worked definition, consult [the shared guidance](../../harness-src/resources/procedures/design-example.md).
+For an optional worked definition, consult [the shared guidance](../../resources/procedures/design-example.md).
 Reuse it if already loaded and still current.
 
 ## Conditional skills

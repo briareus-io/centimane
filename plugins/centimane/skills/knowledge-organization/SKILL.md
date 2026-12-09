@@ -11,7 +11,7 @@ for types, status, references and authorized writers. Use native OKF to inspect 
 and their relationships. Return a read-only recommendation. The calling role uses it within its
 existing authority for authoring, review or reconciliation.
 
-Use [the shared guidance](../../harness-src/resources/procedures/project-guidance.md) as consumer `knowledge-organization`.
+Use [the shared guidance](../../resources/procedures/project-guidance.md) as consumer `knowledge-organization`.
 Resolve `knowledge-curation` before recommending a glossary, owning concept, relationship
 or retrieval path. Resolve `external-source` before relying on an external source.
 

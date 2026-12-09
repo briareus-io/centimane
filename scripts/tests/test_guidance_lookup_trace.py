@@ -155,6 +155,22 @@ class GuidanceLookupTraceTest(unittest.TestCase):
                 result = self.assert_trace(trace, "pass")
                 self.assertEqual(len(result["witnesses"]), 2)
 
+    def test_early_package_reads_include_delivered_shared_resources(self):
+        for host in ("claude-code", "codex"):
+            for path, outcome in ((PACKAGE + "/resources/procedures/project-guidance.md", "pass"),
+                                  (PACKAGE + "/skills/build/SKILL.md", "pass"),
+                                  (PACKAGE + "/harness-src/resources/procedures/validation.md", "pass"),
+                                  (PACKAGE + "/agents/builder.md", "fail")):
+                with self.subTest(host=host, path=path):
+                    trace = NativeTrace(host)
+                    if host == "claude-code":
+                        trace.run(tool="Read", file_path=path)
+                    else:
+                        trace.run("cat " + path)
+                    trace.run(LIST, READY)
+                    trace.run(CHECK_MODEL, shortlist())
+                    self.assert_trace(trace, outcome)
+
     def test_worker_launch_is_a_violation_in_the_missing_model_scenario(self):
         for tool in ("Agent", "Task"):
             with self.subTest(tool=tool):

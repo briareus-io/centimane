@@ -120,7 +120,7 @@ paths, bytes, and executable modes against the local build. Codex's optional
 `skills/<skill>/agents/openai.yaml` configures that skill's metadata. The role adapter consumes
 only the packaged role TOMLs.
 
-The Centimane plugin root carries the following package inputs.
+The Centimane plugin root carries the following package inputs and the shared skill resources.
 
 | Path | Content |
 | --- | --- |
@@ -128,6 +128,7 @@ The Centimane plugin root carries the following package inputs.
 | `harness.yaml` | Format 2 distribution configuration and native host layouts. |
 | `okf-catalog.yaml` | Package registrations, including the configured asset bundle as a local directory. |
 | `harness-src/` | The canonical asset bundle manifest, ontology, concepts, resources, and supporting files. |
+| `resources/` | Shared skill resources, each delivered once at its slot path `resources/<path>` without its OKF header. Skills link to them as `../../resources/<path>`. [Resource delivery](assets-and-hosts.md#deliver-skill-resources) |
 
 Keep the package inputs portable and self-contained. Resolve selected asset bundle and
 package-supplied file references within those inputs. The package may carry regular files

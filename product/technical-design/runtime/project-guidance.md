@@ -13,7 +13,7 @@ status: draft
 Shared workflows find the guidance that governs the target repository and current decision. The
 [selection contract](../../architecture/coordination/skill-composition.md#select-project-guidance)
 defines the discovery boundary. The [common discovery design](#common-discovery-design)
-describes browsing for maintainers and agents. Ordinary shared workflows use the same listing for
+describes browsing for maintainers and agents. Ordinary shared workflows use the listing for
 an [early lookup](#early-lookup-in-shared-workflows) of project-declared decisions. The
 [consumer definition](#consumer-definition) and [structural checker](#invoke-the-structural-checker)
 describe the delivered authoring check and lookup for known decisions. The authoring check
@@ -222,6 +222,14 @@ counts as a change. The lock file stays outside the guarantee whether or not the
 it. Adopt adds `.okf-transaction.lock` to the target's `.gitignore` during an owner-approved setup,
 so an ordinary `git status` stays clean after discovery.
 [Adoption setup](harness-distribution.md#marketplace-installation)
+
+### Evaluated scenario-table design
+
+A scenario table and listing fallback for skills, which had replaced an earlier skill-menu
+proposal, was evaluated against the current skill text and not adopted. The owner kept the current
+skill text. The [listing](#browse-consultations-and-candidates), the
+[structural check](#invoke-the-structural-checker) and the
+[early lookup](#early-lookup-in-shared-workflows) keep their contracts.
 
 ### Consultation declaration and terms
 

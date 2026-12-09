@@ -1,8 +1,3 @@
----
-type: Guidance
-title: Centimane adoption and project setup
-description: Adopt the marketplace package and prepare project guidance, Product and Planning.
----
 # Centimane adoption and project setup
 
 If this is your first project, [install the marketplace package for your host](#adopt-from-a-marketplace),
@@ -741,9 +736,9 @@ available locator or an explicit path supplied by the owner. Confirm that the pa
 selected marketplace. A plugin manifest identifies the plugin and version. The selected host
 entry or explicit owner choice establishes the marketplace origin. When multiple marketplaces
 offer the plugin, select the origin before choosing the path. Use the package directory containing
-`.codex-plugin/plugin.json`, `centimane-package.json`, `harness-src/` and `project-roles/`. Run the
-bundled helper with Python 3.11 or later on Unix. Set `adopt_dir` to the installed Adopt skill
-directory found by the host.
+`.codex-plugin/plugin.json`, `centimane-package.json`, `harness-src/`,
+`project-roles/` and `resources/`. Run the bundled helper with Python 3.11 or later on Unix. Set
+`adopt_dir` to the installed Adopt skill directory found by the host.
 
 ```sh
 "$adopt_dir/scripts/adopt-codex.py" \

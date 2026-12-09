@@ -89,7 +89,7 @@ spent tokens and unreferenced labels.
 ## Implement the assigned change
 
 As consumer `build`, follow “Look up project decisions early” in
-[the shared guidance](../../harness-src/resources/procedures/project-guidance.md) as your first inspection of the target.
+[the shared guidance](../../resources/procedures/project-guidance.md) as your first inspection of the target.
 
 Then read the actual assignment, Product definitions, settled contribution, methods, environment and
 write resources. Confirm the fixed Builder identity and current claim or exclusive direct dispatch.
@@ -114,10 +114,10 @@ refined check for a future WorkItem, as a proposal with the evidence that prompt
 it.
 
 Implement within scope and inspect the public user path. When choosing meaningful checks or
-assessing measurements, use [the shared guidance](../../harness-src/resources/procedures/validation.md). Run the appropriate
+assessing measurements, use [the shared guidance](../../resources/procedures/validation.md). Run the appropriate
 checks, inspect full outcomes and distinguish self-checks from independent verification. Preserve
 other contributors and unrelated edits. For an optional Builder handoff example, consult
-[the shared guidance](../../harness-src/resources/procedures/handoffs.md). Reuse shared guidance if already loaded and still
+[the shared guidance](../../resources/procedures/handoffs.md). Reuse shared guidance if already loaded and still
 current.
 
 ## Deliver exact work
@@ -145,16 +145,16 @@ corrections so Sync can act without a WorkItem.
 
 Before writing a rule that a review, lesson or session finding motivated into project guidance or
 Centimane assets, confirm that the assignment names the rule and its level, as chosen under “Place
-a learned rule” in [the shared guidance](../../harness-src/resources/procedures/project-guidance.md). An assignment that names
+a learned rule” in [the shared guidance](../../resources/procedures/project-guidance.md). An assignment that names
 the canonical harness asset to change names its level. Hold the edit and report when the rule or
 its level is not named.
 
 Generated files and configuration are in Builder scope when the assignment names them. Commit
 the scoped change only when authorized. Active assignments, holds and interrupted writes still
 protect their resources. For selected skill evaluations, follow “Prepare an observable evaluation” in
-[the shared guidance](../../harness-src/resources/procedures/skill-evaluation.md).
+[the shared guidance](../../resources/procedures/skill-evaluation.md).
 
 ## Resume an interrupted run
 
 Before retrying a runner, follow “Recover an interrupted runner” in
-[the shared guidance](../../harness-src/resources/procedures/validation.md).
+[the shared guidance](../../resources/procedures/validation.md).

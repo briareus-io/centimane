@@ -1,15 +1,3 @@
----
-type: Guidance
-title: Elicitation and requirement definition
-description: >-
-  Discover material requirement distinctions and author observable scoped Product
-  definitions.
-sources:
-- resource: okf://product.main/architecture/knowledge-model/product-model.md
-  id: product-model
-- resource: okf://product.main/architecture/coordination/workflow.md
-  id: workflow
----
 # Elicitation and requirement definition
 
 Use this procedure when the desired behavior is ambiguous, changing or missing. Start with the

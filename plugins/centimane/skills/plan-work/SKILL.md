@@ -89,7 +89,7 @@ spent tokens and unreferenced labels.
 ## Decide whether to plan
 
 As consumer `plan-work`, follow “Look up project decisions early” in
-[the shared guidance](../../harness-src/resources/procedures/project-guidance.md) as your first inspection of the target.
+[the shared guidance](../../resources/procedures/project-guidance.md) as your first inspection of the target.
 Resolve `work-planning` before assessing complexity or choosing an approach, default, scope, order,
 deferrals, completion checks or handoff. Resolve `decision-routing` before sequencing a downstream
 decision or review, `acceptance-evidence` before assigning evidence capture, and `external-source`
@@ -100,13 +100,13 @@ Start with the user’s requested outcome. Use the direct correction path with o
 small, clearly scoped edit. Plan when work needs coordination across owners, dependencies, stages
 or sessions. Use `references/procedures/plan-work.md` for that work.
 For the optional worked definition and its planning examples, consult
-[the shared guidance](../../harness-src/resources/procedures/design-example.md).
+[the shared guidance](../../resources/procedures/design-example.md).
 
 Load guidance for the Planning bundle that owns the work and the relevant Product bundles. For a
 Planning lookup, run `okf --bundle-id planning.main bundle context --operation search --format agent`
 with the actual registered bundle ID. Inspect existing work where it affects the request.
 For separate Product, Planning and code roots, read
-[the shared guidance](../../harness-src/resources/procedures/split-repository-example.md)
+[the shared guidance](../../resources/procedures/split-repository-example.md)
 to select the code repository for comparisons. Reuse shared guidance if already loaded and still
 current.
 
@@ -143,7 +143,7 @@ and unresolved facts. The Orchestrator rechecks current conditions before any au
 ## Prepare and hand off
 
 When you write or update a handoff record, follow “Keep the handoff record bounded” in
-[the shared guidance](../../harness-src/resources/procedures/handoffs.md).
+[the shared guidance](../../resources/procedures/handoffs.md).
 
 Before authoring a record through Centimane or Git, load the Planning bundle's `record-authoring`
 workflow if it declares one. Discover the workflow with

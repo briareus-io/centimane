@@ -1,10 +1,3 @@
----
-type: Guidance
-title: Semantic consistency audit
-description: >-
-  Compare scoped Product, Planning and skill claims, evidence and applicability without
-  changing records.
----
 # Semantic consistency audit
 
 Use this procedure when asked to examine consistency of selected claims in Product, Planning and the

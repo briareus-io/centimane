@@ -99,7 +99,7 @@ files. After any owner-authored entry needed to establish authority for the look
 target root. Skip it only when you have established that its root catalog is absent. Wait for the
 result before opening other target files or doing a broad search. Do not guess enrolled roots
 from repository paths or open rule bodies to discover them. Follow “Look up project decisions early”
-in [the shared guidance](../../harness-src/resources/procedures/project-guidance.md) for exclusions, the strict shortlist,
+in [the shared guidance](../../resources/procedures/project-guidance.md) for exclusions, the strict shortlist,
 and exact native reads. If a tool already returned rule content outside that route, use the
 procedure's recovery steps.
 
@@ -289,7 +289,7 @@ waiting again.
 ### Recorded handoffs
 
 For recorded preparation, confirmed starts or a brief reread, consult
-[the shared guidance](../../harness-src/resources/procedures/handoffs.md). Use the relevant section and reuse it while current.
+[the shared guidance](../../resources/procedures/handoffs.md). Use the relevant section and reuse it while current.
 Preserve Parallel's explicit comparison repository in split checkouts. Check required brief
 passages and joint readiness before batch dispatch. Preserve the checked Prepare Dispatch
 `result.base` separately from each recipient's Git baseline. Record the confirmed members of the
@@ -346,4 +346,4 @@ replaying effects already known to have occurred.
 
 For independent reviews, including a single perspective, read
 `references/procedures/independent-review.md`. For selected skill evaluations, read
-[the shared guidance](../../harness-src/resources/procedures/skill-evaluation.md).
+[the shared guidance](../../resources/procedures/skill-evaluation.md).

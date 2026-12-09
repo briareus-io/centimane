@@ -89,7 +89,7 @@ spent tokens and unreferenced labels.
 ## Establish independent scope
 
 As consumer `verify`, follow “Look up project decisions early” in
-[the shared guidance](../../harness-src/resources/procedures/project-guidance.md) as your first inspection of the target.
+[the shared guidance](../../resources/procedures/project-guidance.md) as your first inspection of the target.
 
 Then read the exact submitted candidate, contributors, obligations, configurations, assigned methods
 and available evidence. Confirm you are a distinct eligible instance or actual human who did not
@@ -114,13 +114,13 @@ in the applicable designs and criteria the observations establish for the candid
 under review. A narrower delivered slice can leave a design obligation open. When a scope decision
 or authorized disposition applies, check its source and limits and preserve the underlying finding.
 Report open obligations and the conclusions they affect. When selecting checks or assessing
-measurements, use [the shared guidance](../../harness-src/resources/procedures/validation.md). Reuse shared guidance if
+measurements, use [the shared guidance](../../resources/procedures/validation.md). Reuse shared guidance if
 already loaded and still current. Reuse evidence only after resolving its exact source, integrity
 and current applicability; perform missing authorized observations. Distinguish infrastructure
 interruption, product failure and unknown outcome. Return implementation fixes to Build.
 
 For a large ingestion, follow “Whole-outcome checkpoint” in
-[the shared guidance](../../harness-src/resources/procedures/large-ingestion.md). Assess the exact receiving Product against
+[the shared guidance](../../resources/procedures/large-ingestion.md). Assess the exact receiving Product against
 the owner's declared scope using the supplied dispositions. Return corrections to the responsible
 knowledge writer through Orchestrate.
 
@@ -151,9 +151,9 @@ separately from the decision to accept or deliver the change. For a passing asse
 completion, identify the evidence Orchestrate or Sync can use and any remaining checks. For a
 finding, identify the correction or missing evidence needed next.
 
-For a selected skill evaluation, follow “Observe and report” in [the shared guidance](../../harness-src/resources/procedures/skill-evaluation.md).
+For a selected skill evaluation, follow “Observe and report” in [the shared guidance](../../resources/procedures/skill-evaluation.md).
 
 ## Resume an interrupted run
 
 Before retrying a runner, follow “Recover an interrupted runner” in
-[the shared guidance](../../harness-src/resources/procedures/validation.md).
+[the shared guidance](../../resources/procedures/validation.md).

@@ -1,8 +1,3 @@
----
-type: Guidance
-title: Investigation procedure
-description: Trace behavior and distinguish competing causal explanations with bounded evidence.
----
 # Investigation procedure
 
 Use this procedure when the assignment needs a causal explanation of behavior. Bound the question by

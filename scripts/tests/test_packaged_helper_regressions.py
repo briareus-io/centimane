@@ -75,9 +75,84 @@ sys.exit(7)
         self.assertIn('--permission-profile', probe)
         self.assertIn('permissions.centimane-evaluation.filesystem={ ":minimal" = "read", '
                       '":workspace_roots" = "read" }', probe)
-        self.assertEqual(probe[-2:], [str(self.root / "plan.json"), str(self.root / "isolation/report.json")])
+        self.assertEqual(probe[-3:-1], [str(self.root / "plan.json"), str(self.root / "isolation/report.json")])
+        self.assertEqual(Path(probe[-1]).name, "assessment")
         self.assertNotIn("rubric_isolation", report["attempts"][0])
         self.assertEqual(report["measurements"]["native_call_count"], 0)
+
+    def test_codex_launches_its_resolved_executable_without_extra_filesystem_grants(self):
+        # Codex re-executes itself inside its filesystem sandbox, which admits the resolved
+        # executable but not a symlink to it such as a package manager's bin link.
+        calls = self.root / "native-calls.json"
+        installed = self.root / "install/bin"
+        installed.mkdir(parents=True)
+        self.host("install/bin/codex", f"""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+arguments = sys.argv[1:]
+with Path({str(calls)!r}).open("a") as log:
+    log.write(json.dumps({{"executable": sys.argv[0], "argv": arguments, "cwd": os.getcwd()}}) + "\\n")
+if arguments[0] == "sandbox":
+    command = arguments[arguments.index("--") + 1:]
+    if any(item.endswith('":workspace_roots" = "read" }}') for item in arguments):
+        os.chmod(command[4], 0o444)
+    absent = [os.path.join(os.getcwd(), "absent-" + name) for name in ("plan", "report", "assessment")]
+    sys.exit(subprocess.run([*command[:5], *absent]).returncode)
+prompt = sys.stdin.read()
+reply = "Fixture observed."
+if prompt.startswith("Assess"):
+    criteria = json.loads(prompt.rsplit("\\n", 1)[1])["criteria"]
+    reply = json.dumps({{"judgments": [{{"status": "pass", "evidence": "Observed."}} for _ in criteria]}})
+for event in ({{"type": "thread.started", "thread_id": "fixture-thread"}},
+              {{"type": "item.completed", "item": {{"type": "agent_message", "text": reply}}}},
+              {{"type": "turn.completed", "usage": {{"input_tokens": 1, "output_tokens": 1}}}}):
+    print(json.dumps(event))
+""")
+        (self.root / "codex").symlink_to(installed / "codex")
+        self.plan["cases"][0].update(turns=["Discuss first.", "Write the result."],
+                                     artifact_checks={"result.txt": "unused"}, write_from_turn=2)
+        result, report = self.evaluate("resolved", host="codex")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        resolved = str(installed / "codex")
+        self.assertEqual(report["native_executable"], resolved)
+        logged = [json.loads(line) for line in calls.read_text(encoding="utf-8").splitlines()]
+        self.assertTrue(logged)
+        self.assertEqual({call["executable"] for call in logged}, {resolved})
+        producers = [call for call in logged if call["argv"][0] == "sandbox"]
+        self.assertEqual(len(producers), 2)
+        for probe, access in zip(producers, ("read", "write")):
+            self.assertIn('permissions.centimane-evaluation.filesystem={ ":minimal" = "read", '
+                          f'":workspace_roots" = "{access}" }}', probe["argv"])
+            self.assertEqual(Path(probe["argv"][-1]), Path(probe["cwd"]).parent / "assessment")
+        self.assertEqual([attempt.get("rubric_isolation") for attempt in report["attempts"][:2]],
+                         ["native access probe passed"] * 2)
+        for call in logged:
+            grants = [item for item in call["argv"] if item.startswith("permissions.")]
+            self.assertLessEqual(len(grants), 1)
+            if grants:
+                self.assertNotIn(str(installed), grants[0])
+
+    def test_claude_code_launches_the_executable_found_on_path(self):
+        calls = self.root / "native-calls.json"
+        installed = self.root / "install/bin"
+        installed.mkdir(parents=True)
+        self.host("install/bin/claude", f"""
+import json
+from pathlib import Path
+import sys
+with Path({str(calls)!r}).open("a") as log:
+    log.write(sys.argv[0] + "\\n")
+sys.stdin.read()
+sys.exit(9)
+""")
+        (self.root / "claude").symlink_to(installed / "claude")
+        result, report = self.evaluate("on-path")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(report["native_executable"], str(self.root / "claude"))
+        self.assertEqual(calls.read_text(encoding="utf-8").splitlines(), [str(self.root / "claude")])
 
     def test_fixture_paths_reject_aliases_and_file_ancestors_before_launch(self):
         for name, fixture in (("aliases", {"file.txt": "one", "./file.txt": "two"}),

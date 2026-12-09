@@ -1,8 +1,3 @@
----
-type: Guidance
-title: Reconcile and record Planning completion
-description: Reconcile WorkItem outcomes and record checked WorkItem or Increment completion.
----
 # Reconcile and record Planning completion
 
 ## Report a WorkItem outcome

@@ -1,8 +1,3 @@
----
-type: Guidance
-title: Cancel affected execution
-description: Reconcile ownership, effects and obligations when cancelling a WorkItem or Increment.
----
 # Cancel affected execution
 
 Identify the exact WorkItem or Increment, reason, current scope, partial effects, decisions and

@@ -1,8 +1,3 @@
----
-type: Guidance
-title: Plan work procedure
-description: Choose when to plan and prepare or adjust scoped work.
----
 # Plan work procedure
 
 ## Choose the scope

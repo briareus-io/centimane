@@ -6,7 +6,7 @@ description: Assess a material choice through read-only evidence gathering and r
 The caller gives the Advisor the choice, intended outcome, relevant constraints, alternatives and
 available evidence or source references. Include any explicit mandate that applies.
 
-Use [the shared guidance](../../harness-src/resources/procedures/project-guidance.md) as consumer `advise` before recommending
+Use [the shared guidance](../../resources/procedures/project-guidance.md) as consumer `advise` before recommending
 a choice. Resolve `architecture-design` for a design trade-off, `review-scope` for proposed
 review dimensions, or the supported key for the actual advice topic. Respect any explicit
 rule recipients. Resolve `external-source` before relying on external evidence.
@@ -35,4 +35,4 @@ needed. An explicit mandate can permit a contained reversible provisional decisi
 response. An authorized writer records it, and applicable human resolution remains necessary
 before dependent completion. Foundational choices remain with Owner. Only the owner or an
 authorized human delegate accepts completion deviations. For an advice handoff example, consult
-[the shared guidance](../../harness-src/resources/procedures/handoffs.md). Reuse it if already loaded and still current.
+[the shared guidance](../../resources/procedures/handoffs.md). Reuse it if already loaded and still current.

@@ -9,6 +9,16 @@ summarized in the Planning index.
 
 ## Retired increments
 
+### Skill structure evaluation and restructuring
+
+`SKILLEVAL` evaluated skill structure on four pilot skills; the owner kept the current skill text,
+and its child `SKILLEVAL-ADOPT` reconciled Product with that decision. Both were Done when retired
+with their 47 WorkItems. The records are recoverable at revision
+`ef6a17c892af0c9e529f14a053ed111a5eb7bb61` under `planning/increments/skill-structure-evaluation.md`
+and `planning/increments/skill-structure-evaluation/` on the preserved branch
+`feat/skill-structure-eval`. The `SKILLEVAL` and `SKILLEVAL-ADOPT` IDs and counters were released
+from the identity reservations on retirement.
+
 ### Recovery and resumption
 
 `RECOVERY-RESUMPTION` qualified interrupted Sync and Close and managed resumption after contract

@@ -106,7 +106,7 @@ class LookupTrace:
         elif not path:
             self.note(line, "content path could not be resolved")
         elif self.package and any(self.under(path, posixpath.join(self.package, prefix))
-                                  for prefix in ("skills", "harness-src/resources")):
+                                  for prefix in ("skills", "resources", "harness-src/resources")):
             return
         elif self.enrollment is None and self.under(path, self.target) and path not in self.entries:
             self.note(line, "target content or broad search was attempted before completed lookup",

@@ -127,16 +127,20 @@ python3 "$orchestrate_skill_dir/scripts/improvement.py" evaluate --host claude-c
 ```
 
 The runner uses a fresh native model invocation per turn and carries the earlier exchanges and
-fixture forward within a case. It enables scoped native fixture writes only on authorized turns with
-a declared artifact or command check. All arms start from equivalent new fixtures.
+fixture forward within a case. Every producer turn can read its fixture. The runner enables scoped
+native fixture writes only on authorized turns with a declared artifact or command check. All arms
+start from equivalent new fixtures.
 
-For Codex evaluations, the helper uses a fixture-scoped permission profile. Before each producer
-call, a native sandbox probe verifies that fixture reads and writes match the turn's permissions and
-the private plan and report cannot be opened. An unsupported profile or failed probe leaves the
-evaluation incomplete and prevents the affected producer call. Keep additional rubric materials out
-of the fixture and the host's readable scope. A stubbed launch exercises the controller. Native
-qualification requires the actual sandbox and selected host. Claude Code evaluations use restricted
-native file tools.
+For Codex evaluations, the helper uses a fixture-scoped permission profile and launches Codex at its
+resolved executable path, which the profile lets Codex re-execute inside its sandbox. Before each
+producer call, a native sandbox probe verifies that fixture reads and writes match the turn's
+permissions and that the private plan, the report and the trial's assessment directory cannot be
+opened. An unsupported profile or failed probe leaves the evaluation incomplete and prevents the
+affected producer call. Keep additional rubric materials out of the fixture and the host's readable
+scope. A stubbed launch exercises the controller. Native qualification requires the actual sandbox
+and selected host. Claude Code evaluations use restricted native file tools confined to the fixture:
+Read, Glob and Grep on producer turns, with Write and Edit added on authorized write turns. Assessor
+and revision calls receive no tools.
 
 The assessor gets the exchanges and file observations in another fresh session, separate from the
 producer's execution. This is automated judgment; identify it as such in the report. Use the actual
@@ -165,10 +169,12 @@ development criterion can inform a targeted revision and rerun. Once the current
 development, run it on an unused fresh case. A failed fresh case becomes known evidence for future
 revisions and another untouched case is needed. The runner stops when development and a fresh case
 pass, when the agreed bounds are reached, or when a required observation cannot be obtained. The
-exit code is nonzero for incomplete work. Reconcile a previously interrupted run before you start
-another. Keep measured elapsed time, reported cost and effective settings distinct from unavailable
-fields. An observed trial may be inconclusive about causation when effective settings remain
-unknown. Report the assessment for the user's adoption decision.
+exit code is nonzero for incomplete work. For each arm, `development_coverage` lists the development
+cases with an assessed outcome and those still missing, so a run that observed every development
+case remains distinct from an interrupted one. Reconcile a previously interrupted run before you
+start another. Keep measured elapsed time, reported cost and effective settings distinct from
+unavailable fields. An observed trial may be inconclusive about causation when effective settings
+remain unknown. Report the assessment for the user's adoption decision.
 
 The runner records its wall time directly, including fixture work, calls, checks and assessment
 repair. A terminal measurement can accompany a completed or incomplete evaluation. An interrupted

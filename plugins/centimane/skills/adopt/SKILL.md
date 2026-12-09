@@ -88,13 +88,13 @@ spent tokens and unreferenced labels.
 
 ## Inventory the actual repository
 
-Use [the shared guidance](../../harness-src/resources/procedures/project-guidance.md) as consumer `adopt`. Resolve `adoption`
+Use [the shared guidance](../../resources/procedures/project-guidance.md) as consumer `adopt`. Resolve `adoption`
 before choosing what to preserve, which setup checks to use or whether to rely on an installed
 contribution. Resolve `external-source` before relying on an external source for that decision.
 
 Read existing instructions, assets, configuration, generators and owner permissions. Identify useful
 controls and concrete retain/adapt/replace/remove dispositions. When the assignment includes adopting or migrating existing instructions, use
-[the shared guidance](../../harness-src/resources/procedures/instruction-classification.md). For a package refresh, follow
+[the shared guidance](../../resources/procedures/instruction-classification.md). For a package refresh, follow
 “Adopt from a marketplace” and “Observe the selected deployment” for source, registration and
 fresh-session checks. Prevent retired generators from recreating conflicting outputs. Check
 what the selected host already has installed.
@@ -115,7 +115,7 @@ entries. Report an existing pattern that already covers the file instead of addi
 repository follows its owner's choice. If the owner declines, leave `.gitignore` unchanged and
 report the recommendation.
 When Product, Planning and code have separate Git roots, read
-[the shared guidance](../../harness-src/resources/procedures/split-repository-example.md)
+[the shared guidance](../../resources/procedures/split-repository-example.md)
 to check catalog resolution and typed links. Reuse the guidance if already loaded and still current.
 
 ## Adopt from a marketplace

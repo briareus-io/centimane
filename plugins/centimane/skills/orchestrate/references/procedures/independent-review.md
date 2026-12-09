@@ -1,13 +1,3 @@
----
-type: Guidance
-title: Independent multidimensional review
-description: >-
-  Select and coordinate proportionate independent perspectives and synthesize their
-  findings.
-sources:
-- resource: okf://product.main/capabilities/coordination/independent-assessments.md
-  id: independent-assessments
----
 # Independent multidimensional review
 
 Use this procedure for an independent review of a candidate or question, including a single selected

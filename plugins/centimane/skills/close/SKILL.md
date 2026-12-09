@@ -96,7 +96,7 @@ the supporting outcome or disposition for work and defects. If a materially dist
 acceptance obligation is still open, confirm where it remains actionable and who owns it before
 removing a record that carries it.
 
-Use [the shared guidance](../../harness-src/resources/procedures/project-guidance.md) as consumer `close`. Resolve
+Use [the shared guidance](../../resources/procedures/project-guidance.md) as consumer `close`. Resolve
 `change-reconciliation` before choosing what to retain or retiring a record whose evidence
 survives. Confirm that surviving consumers can recover earlier evidence under the existing
 retention rules. Resolve `external-source` before relying on an external source for those checks.

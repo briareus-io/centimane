@@ -93,7 +93,7 @@ the starter catalog default. Select Planning explicitly for Planning queries, fo
 and complete relevant source reads. Distinguish the agreed target, implementation status, evidence
 and unknown facts. A missing result in a partial scan cannot establish absence.
 
-Use [the shared guidance](../../harness-src/resources/procedures/project-guidance.md) as consumer `survey`. Resolve
+Use [the shared guidance](../../resources/procedures/project-guidance.md) as consumer `survey`. Resolve
 `investigation` before selecting audit scope, editions, contracts or saved queries and when
 explaining audit coverage. Resolve `external-source` before relying on an external source.
 
@@ -131,7 +131,7 @@ code investigation when necessary.
 Answer with source lineage and material limitations. Route requirements to elicit, architecture to
 refine, execution changes to `plan-work` and broad reconciliation to sync. Keep the inspection
 read-only and report its evidence limits. For optional return examples, consult
-[the shared guidance](../../harness-src/resources/procedures/handoffs.md). Reuse it if already loaded and still current.
+[the shared guidance](../../resources/procedures/handoffs.md). Reuse it if already loaded and still current.
 
 ## Conditional skills
 

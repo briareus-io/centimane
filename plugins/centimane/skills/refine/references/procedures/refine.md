@@ -1,10 +1,3 @@
----
-type: Guidance
-title: Refinement procedures
-description: >-
-  Task-selected procedures for technical design, Specification authoring and contract
-  lifecycle changes.
----
 # Refinement procedures
 
 Select the procedure for the actual assignment and load the selected Product bundle guidance. Base

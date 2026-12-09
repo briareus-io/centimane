@@ -11,7 +11,7 @@ Resolve operational references from the selected installed skill.
 ## Preview
 
 Identify the selected project, host, deployment and native role. Use
-[the shared guidance](../../harness-src/resources/procedures/project-guidance.md) as consumer `calibrate`.
+[the shared guidance](../../resources/procedures/project-guidance.md) as consumer `calibrate`.
 Resolve `calibration-cases` before proposing representative cases or choosing how to interpret
 their quality, rework, time and cost. Resolve `model-selection` and any referenced task-complexity rule
 for the target before previewing the ordinary binding or classifying a routing case.
@@ -21,7 +21,7 @@ cases. Check the exact baseline, observable outcome and reproducible setup for a
 Explain what each exercises and which observations could distinguish the owner's explanation
 from alternatives for a past delay.
 For fixture and rubric checks, use
-[the shared guidance](../../harness-src/resources/procedures/skill-evaluation.md).
+[the shared guidance](../../resources/procedures/skill-evaluation.md).
 
 Present a labeled preview:
 
@@ -78,7 +78,7 @@ Keep any trial choice scoped to the accepted arm and fixture. If a changed sourc
 the preview, refresh it before launch.
 
 Before timing a write attempt, follow “Preflight timed writes” in
-[the shared guidance](../../harness-src/resources/procedures/skill-evaluation.md).
+[the shared guidance](../../resources/procedures/skill-evaluation.md).
 
 Keep evaluator materials and prior outputs outside the actor's context and fixture. Check actual
 write permissions, including shared paths. If relevant answers remain readable, use an authorized

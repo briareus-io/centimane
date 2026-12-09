@@ -92,39 +92,137 @@ for Claude.
 
 ### Deliver skill resources
 
-For a short `resources/<path>` declaration, use `references/<path>` under the installed skill
-directory. For an explicit mapping, use its declared skill-relative destination and executable
-bit. Resolve local bundle paths through the native artifact interface and read the bytes from
-the contained source file. This resource read copies opaque bytes, including any Markdown
-frontmatter. A copied `Guidance` concept therefore retains its `type: Guidance` header. Use
-normal file mode for resources unless the mapping declares executable mode. Never execute a resource.
-Source provenance in `sources` contributes no files or runtime instructions.
+A skill declares each resource by its logical slot `resources/<path>` in the asset bundle. The
+maintained build delivers it in one of three forms. Delivered paths are relative to the plugin
+root, and both hosts load the same plugin tree.
 
-For shared guidance, declare a resource mapping with a Markdown `source` slot and
-`shared: true`. The shared form takes neither `destination` nor `executable`. Use
-`{{resource:resources/<path>.md}}` in the skill body where the renderer should supply the
-runtime reference. The renderer rejects undeclared markers and shared declarations without a
-corresponding marker. It resolves each source from the effective configuration, including project
-replacements. The declaration remains a logical dependency of every consuming skill.
+| Declaration | Delivered path | How the skill reaches it |
+| --- | --- | --- |
+| String `resources/<path>` | `skills/<skill>/references/<path>` | The skill names the delivered path relative to its directory. |
+| Mapping with `destination` and optional `executable` | `skills/<skill>/<destination>` | The skill names the delivered path relative to its directory. |
+| Mapping with `shared: true`, Markdown only | `resources/<path>`, once per package | A `{{resource:resources/<path>}}` marker, optionally with a `#<anchor>` fragment. |
 
-In historical repository renders, each shared resource was delivered once per selected host. Its
-path was under a renderer-owned shared resource directory in `.agents/` for Codex or `.claude/`
-for Claude Code. The file retained the rest of its logical slot after `resources/`. Use its logical
-resource slot to locate the delivered file and supply a relative Markdown reference from each
-consuming skill. Resolve the effective asset bundle and each replacement during rendering.
-Installed skills resolve the delivered file from their own location. Ordinary consumers need
-only their own catalog registrations. A renderer uses its selected source catalog when composing
-an editable harness.
+Read the bytes from the contained source file through the native artifact interface. A Markdown
+resource (`.md`) that the asset bundle reads as an OKF concept ships without its frontmatter. Remove
+the block from the opening `---` line through the closing `---` line and the blank lines that
+follow it. Keep the remaining bytes, including headings, anchors, links and the final newline. A
+copied `Guidance` concept therefore starts at its body heading and has no `type: Guidance` header.
+Markdown without a frontmatter block, YAML, scripts and other files ship byte for byte. The result
+depends only on the source, so a resource that one skill copies and another shares ships the same
+body. Use normal file mode unless the mapping declares executable mode. Never execute a resource.
+Source provenance in a skill's `sources` contributes no files or runtime instructions.
 
-In the former marketplace assembly, the packager invoked the standalone renderer on its staged
-starter with `--plugin`.
-The renderer points each skill to the effective file under the plugin's existing `harness-src/`
-tree with a relative Markdown link, such as
-`../../harness-src/resources/procedures/split-repository-example.md`. Preflight rejects targets
-outside that tree. The packager places the rendered skills at `skills/<skill>/SKILL.md` for both
-hosts. The plugin resolves the same packaged source from each skill without requiring the
-consumer's catalog to register the package. The resource locator supports reuse within a
-session. Actual retrieval depends on the host, available context, and the assignment.
+Fail the build before it writes outputs when a Markdown resource opens with a `---` line but its
+header does not parse as a YAML mapping with a nonblank `type`, or when only whitespace remains
+after removing the header. An ordinary Markdown resource therefore cannot open with a thematic
+break.
+
+Stripping relocates the header; it does not discard it. The plugin ships the asset bundle unchanged
+under `harness-src/`, so `harness-src/<slot>` keeps `type`, `title`, `description` and `sources`
+for every delivered file. A shared copy keeps its slot path: `resources/<path>` comes from
+`harness-src/resources/<path>`. A copied resource follows its declaration in the shipped skill
+source `harness-src/skills/<skill>.md`. Delivered files carry no provenance marker.
+`harness-src/` remains the package's registered asset bundle and a valid OKF bundle for the package
+catalog, consumer catalogs that register it, and the Codex adoption helper. Session helpers that read
+a procedure section from `harness-src/` select it by heading and are unaffected. Skills and copied
+references link to the delivered copies, not into `harness-src/`. Stripping inside `harness-src/`
+was rejected because it would invalidate the bundle that those registrations select.
+
+#### Shared guidance
+
+For shared guidance, declare a mapping with a Markdown `source` slot and `shared: true`. The
+shared form takes neither `destination` nor `executable`. Deliver each shared resource once per
+package at `resources/<path>` under the plugin root, stripped as above. The delivered tree holds
+exactly the resources that at least one skill declares shared. A relative link in a delivered
+shared resource must resolve to another delivered shared resource, and the build fails otherwise.
+A shared resource contains no `{{resource:...}}` marker. The declaration remains a logical
+dependency of every consuming skill.
+
+Put `{{resource:resources/<path>.md}}` where the renderer should supply the runtime reference. A
+marker may appear in the skill body or in a Markdown resource that the same skill copies. Replace
+it with a relative link from the delivered file: `../../resources/<path>` from
+`skills/<skill>/SKILL.md`, and `../../../resources/<path>` from
+`skills/<skill>/references/<doc>.md`. For example, a marker in the Refine body becomes
+`[the shared guidance](../../resources/procedures/project-guidance.md)`. Reject a marker that names
+no shared declaration of that skill.
+
+Every shared declaration needs at least one marker in the skill body or in that skill's copied
+Markdown resources. A marker can add a fragment to name a section, as in
+`{{resource:resources/procedures/handoffs.md#keep-the-handoff-record-bounded}}`. The renderer
+matches the slot before the first `#` against the skill's shared declarations, counts the marker
+toward that declaration and keeps the fragment in the link. A resource mapping carries no reading
+condition; the skill states when to read each resource in its own text.
+
+The fragment must name a heading anchor of the delivered shared file, after its header is
+stripped. Otherwise the build fails before it writes outputs. Anchors follow the GitHub style. Take
+each CommonMark heading's inline text, including code spans; link destinations, images and raw HTML
+contribute nothing. Lowercase the text, keep letters, marks, numbers, connector punctuation and
+`-`, turn each space into `-` and drop every other character. A repeated slug gains `-1`, `-2` and
+so on in document order. The renderer percent-decodes the fragment before matching it. For
+example, ``## Use `okf show` & check (again)!`` has the anchor `use-okf-show--check-again`.
+
+A fragment, when present, must be nonempty. A bare `#` fails the build before it writes outputs,
+even when the delivered file has a heading whose slug is empty.
+
+Installed skills resolve these links from their own location, so they resolve under the Claude Code
+plugin root and the Codex cached plugin directory without a catalog registration. The resource
+locator supports reuse within a session. Actual retrieval depends on the host, available context and
+the assignment.
+
+#### Skill-local references
+
+A skill-local reference is a Markdown resource that one skill declares and the build copies into
+that skill's directory. Existing references keep the string form and ship at `references/<path>`,
+for example `references/procedures/refine.md`. For a reference at `references/<doc>.md`, author the
+source under `resources/procedures/<skill>/<doc>.md` and declare an explicit mapping:
+
+```yaml
+resources:
+- source: resources/procedures/explore/entry-points.md
+  destination: references/entry-points.md
+```
+
+The source directory names the owning skill, so references from different skills cannot collide with
+each other or with shared procedures. The skill names the reference by its delivered path and states
+the condition for reading it. A copied reference resolves relative links from its delivered
+location, and the build verifies them there. Link it only to files delivered into the same skill
+directory, and reach shared guidance through a marker.
+
+#### Delivery checks
+
+Build the package from the maintained inputs and check these outcomes:
+
+- Every `.md` under `plugins/centimane/resources/` and `plugins/centimane/skills/*/references/`
+  equals its canonical file in `harness-src/` with the header and the following blank lines
+  removed, apart from substituted markers. None opens with a frontmatter block.
+- `plugins/centimane/harness-src/` matches the source bundle byte for byte, and native OKF validates
+  it through the package catalog. YAML resources and helper scripts match their sources in bytes and
+  executable mode.
+- Every `SKILL.md` keeps its host header with `name` and `description`. Shared links target
+  `../../resources/<path>`, and no skill or copied reference links into `harness-src/`.
+- A mapping to `references/<doc>.md` ships at that path, stripped. A marker in a copied reference
+  resolves to the shared copy. A marker with a fragment keeps the fragment in its rendered link
+  and satisfies its declaration; repeated and Setext headings, code spans and punctuation yield
+  the anchors of the slug rule.
+- Separate fixtures fail before output writes: a header without `type`, a header-only concept, an
+  undeclared marker, a shared declaration without a marker, a marker inside a shared resource,
+  a shared resource linking to an undelivered file, a fragment naming no delivered heading and a bare
+  `#` fragment.
+
+The checks must reject a package that keeps the old links into `harness-src/` while also shipping
+stripped copies. The agent would still read the header. They must also reject stripping that
+changes a `SKILL.md` header, a YAML file or a script. In fresh Claude Code and Codex sessions with
+the package installed from a local-directory marketplace, a skill's shared link and a skill-local
+reference resolve from the loaded skill directory and show no frontmatter.
+
+#### Earlier layouts
+
+In historical repository renders, each shared resource was delivered once per selected host under
+a renderer-owned shared resource directory in `.agents/` for Codex or `.claude/` for Claude Code.
+The former marketplace assembly linked each consuming skill to the canonical file under
+`harness-src/`, for example `../../harness-src/resources/procedures/split-repository-example.md`,
+so the agent received the concept header. Copied resources kept their frontmatter as opaque bytes.
+The maintained build replaces both behaviors as described above.
 
 ## Trace source impact
 

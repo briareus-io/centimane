@@ -11,6 +11,9 @@ import tempfile
 
 MAX_INPUT = 256 * 1024
 MAX_REPORT = 64 * 1024 * 1024
+# Match the guidance and evaluation plan limits in improvement.py.
+MAX_GUIDANCE = 64000
+MAX_EVALUATION_PLAN = 2 * 1024 * 1024
 
 
 def require(condition, reason):
@@ -206,8 +209,8 @@ def prepare(state, event, plan_path):
     reuse = event.get("reuse_decision")
     require(reuse is None or text(reuse, 2000), "reuse needs an attributable scoped decision")
     require(plan_path is not None, "supply the exact evaluation plan")
-    plan = read_object(plan_path)
-    require(text(plan.get("baseline"), 24000) and isinstance(plan.get("cases"), list),
+    plan = read_object(plan_path, MAX_EVALUATION_PLAN)
+    require(text(plan.get("baseline"), MAX_GUIDANCE) and isinstance(plan.get("cases"), list),
             "provide the planned baseline and cases")
     binding = {"run": policy["run"], "checkpoint": event["checkpoint"], "evidence": evidence}
     require(plan.get("checkpoint_binding", binding) == binding,
@@ -290,7 +293,7 @@ def candidate_from(report, time_limit):
     candidates = report.get("candidates")
     require(isinstance(candidates, list), "report does not retain its evaluated candidates")
     for candidate in candidates:
-        if isinstance(candidate, dict) and candidate.get("id") == best and text(candidate.get("guidance"), 24000):
+        if isinstance(candidate, dict) and candidate.get("id") == best and text(candidate.get("guidance"), MAX_GUIDANCE):
             return {"guidance": candidate["guidance"], "arm": best,
                     "evaluation_binding": settings.get("checkpoint_binding"), "host": host}
     raise ValueError("evaluation did not select a passing proposed candidate")
@@ -308,7 +311,7 @@ def finish(state, event, report_path):
         require(event == record["decision"], "checkpoint already has a different disposition")
         return receipt(state, record, "inspect_existing_checkpoint")
     if decision in ("recommend", "refer_shared"):
-        require(text(event.get("proposal"), 24000), "record the inspectable proposal")
+        require(text(event.get("proposal"), MAX_GUIDANCE), "record the inspectable proposal")
     if decision == "refer_shared":
         require(text(event.get("required_authority")), "identify the accountable shared decision maker")
     measurement = {"attribution": "unavailable", "observed": None}
