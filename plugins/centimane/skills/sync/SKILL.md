@@ -89,9 +89,9 @@ spent tokens and unreferenced labels.
 ## Trace the effect
 
 Use [the shared guidance](../../resources/procedures/project-guidance.md) as consumer `sync`. Resolve
-`change-reconciliation` before identifying decisions affected by changed guidance. Preserve
-earlier observations and identify newly required checks. Resolve `external-source` before
-relying on external evidence.
+`change-reconciliation` before identifying which decisions depend on a changed source,
+definition, record or observed outcome. Preserve earlier observations and identify newly
+required checks. Resolve `external-source` before relying on external evidence.
 
 Read the changed sources, actual outcomes, affected consumers, current baselines and unresolved
 impacts. Follow references and inspect why each consumer may change; search public names and
@@ -131,11 +131,79 @@ reconciliation. Coordinate with the holder when a live hold, active writer or pe
 protects part of the change. Preserve its evidence and recover actual partial effects before
 retrying.
 
+Orchestrator can reconcile one bounded item. Librarian handles broad reconciliation. Use Close for
+eligible record removal.
+
+## Reconcile the observed delivery outcome
+
+Resolve `delivery-completion` before reconciling the observed delivery outcome. Confirm
+which prerequisite, action and result are supported by evidence. Keep any pending effects visible.
+
+### Report a WorkItem outcome
+
+Read the WorkItem outcome section of `references/procedures/planning-completion.md` to reconcile
+its Product scope and owning Increments. Leave completion pending if governing definitions or
+required evidence are unavailable. When the outcome updates a handoff record, follow “Keep the
+handoff record bounded” in [the shared guidance](../../resources/procedures/handoffs.md).
+
+### Reconcile durable discoveries
+
+Compare the delivery diff and Builder's findings with the maintained definitions and code anchors.
+Use this check on direct corrections as well as WorkItem outcomes. Changes to reusable entry points,
+modules, configuration or tests belong in the owning Technical Design. Changes to a shared agreement
+belong with its Contract or Interface. Route material changes to Architect, and changed behavior or
+acceptance to Analyst. Reconcile already-decided references and status within your role. Keep
+assignment details and exact delivery evidence in the existing delivery context.
+
+At the first material observed discrepancy about a boundary, find the Product passage that
+establishes the expected behavior. If the passage is absent or disputed, retain the observation and
+user impact as unresolved in the current work and route the decision to its Product owner. Use a
+Defect when the finding needs separately owned or durable follow-up. Keep dependent acceptance
+pending until the boundary or its disposition is established.
+
+Resolve a boundary change before affected contributors rely on it. Coordinate the governing
+definition, shared example and dependent briefs with their owners. Reconcile other durable facts
+with delivery or integration while the evidence is available. Record the applicable definition
+updated or confirmed current, or the discrepancy and who will resolve it.
+
+## Record supported completion
+
+Reconcile the observed delivery outcome before recording completion.
+
 Ground completion in attributable observations of exact delivery, current obligation evidence, known
 failures and human dispositions. Direct completion requires no known failure. A managed criterion
 deviation requires applicable acceptance by the owner or an authorized human delegate. Invariant
-failures prevent completion. Orchestrator can reconcile one bounded item. Librarian handles broad
-reconciliation. Use Close for eligible record removal.
+failures prevent completion.
+
+Read `references/procedures/planning-completion.md` before recording a WorkItem or Increment as
+`Done`. Leave an Increment Active when the evidence covers only member outcomes. When the code
+candidate lives outside the Planning repository, consult
+[the shared guidance](../../resources/procedures/split-repository-example.md).
+Reuse guidance already loaded and still current.
+
+After the completion procedure establishes eligibility, record the result and evidence. Assess
+Product implementation against its declared scope and report which dependent work can resume.
+
+## Resolve a Defect
+
+Keep the Defect `Open` while follow-up remains. Set it to `Resolved` when the body records
+the outcome, its scope, and the supporting evidence or authorized disposition. For an
+authorized disposition, record who made the decision and what it covers. For a verified
+correction, identify the regression check and compare its observed result with the original
+failure and expected result. Cite a test outside the bundle by repository-relative path and test
+name in prose. Reserve bundle links for resolvable targets.
+
+Preserve the original observation and reproduction. If new evidence leaves follow-up
+outstanding, return the Defect to `Open` and describe what remains. Route lasting behavior or
+design changes to their Product owner.
+
+## Cancel affected execution
+
+Before cancelling a WorkItem or Increment, read `references/procedures/planning-cancellation.md`.
+For active work, coordinate with Orchestrate before stopping dispatch or releasing ownership.
+Account for every remaining obligation before setting `Cancelled`.
+
+## Retain lessons and supporting evidence
 
 When reviewing a useful lesson from observed work, ask what change would have prevented the problem.
 Improve navigation when agents missed existing information. Use a focused regression check when
@@ -165,61 +233,6 @@ artifact inside the bundle, set `kind: file` and make `resource` relative to the
 concept source use its qualified OKF resource. If evidence is elsewhere in the owning repository
 and has no resolvable OKF source locator, give its repository-relative path in the body. Inspect
 native lint for source-resolution findings before returning the record.
-
-### Record supported completion
-
-Resolve `delivery-completion` before reconciling the observed delivery outcome. Confirm
-which prerequisite, action and result are supported by evidence. Keep any pending effects visible.
-
-Read `references/procedures/planning-completion.md` before recording a WorkItem or Increment as
-`Done`. Leave an Increment Active when the evidence covers only member outcomes. When the code
-candidate lives outside the Planning repository, consult
-[the shared guidance](../../resources/procedures/split-repository-example.md).
-Reuse guidance already loaded and still current.
-
-After the completion procedure establishes eligibility, record the result and evidence. Assess
-Product implementation against its declared scope and report which dependent work can resume.
-
-### Reconcile durable discoveries
-
-Compare the delivery diff and Builder's findings with the maintained definitions and code anchors.
-Use this check on direct corrections as well as WorkItem outcomes. Changes to reusable entry points,
-modules, configuration or tests belong in the owning Technical Design. Changes to a shared agreement
-belong with its Contract or Interface. Route material changes to Architect, and changed behavior or
-acceptance to Analyst. Reconcile already-decided references and status within your role. Keep
-assignment details and exact delivery evidence in the existing delivery context.
-
-At the first material observed discrepancy about a boundary, find the Product passage that
-establishes the expected behavior. If the passage is absent or disputed, retain the observation and
-user impact as unresolved in the current work and route the decision to its Product owner. Use a
-Defect when the finding needs separately owned or durable follow-up. Keep dependent acceptance
-pending until the boundary or its disposition is established.
-
-Resolve a boundary change before affected contributors rely on it. Coordinate the governing
-definition, shared example and dependent briefs with their owners. Reconcile other durable facts
-with delivery or integration while the evidence is available. Record the applicable definition
-updated or confirmed current, or the discrepancy and who will resolve it.
-
-### Report a WorkItem outcome
-
-Read the WorkItem outcome section of `references/procedures/planning-completion.md` to reconcile
-its Product scope and owning Increments. Leave completion pending if governing definitions or
-required evidence are unavailable. When the outcome updates a handoff record, follow “Keep the
-handoff record bounded” in [the shared guidance](../../resources/procedures/handoffs.md).
-
-### Resolve a Defect
-
-Keep the Defect `Open` while follow-up is needed. Set `Resolved` when the body records what
-resolved it, the covered scope and the supporting evidence or applicable disposition. Link the
-actual regression check and compare its expected and observed results with the original
-reproduction. Keep the original observation and any scope that still needs follow-up visible.
-Route lasting behavior or design changes to their Product owner.
-
-## Cancel affected execution
-
-Before cancelling a WorkItem or Increment, read `references/procedures/planning-cancellation.md`.
-For active work, coordinate with Orchestrate before stopping dispatch or releasing ownership.
-Account for every remaining obligation before setting `Cancelled`.
 
 ## Conditional skills
 

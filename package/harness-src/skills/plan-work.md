@@ -35,101 +35,116 @@ sources:
 - resource: okf://harness.assets/resources/procedures/project-guidance.md
   id: procedure-project-guidance
 ---
-## Decide whether to plan
+## Which project guidance applies?
 
-As consumer `plan-work`, follow “Look up project decisions early” in
-{{resource:resources/procedures/project-guidance.md}} as your first inspection of the target.
-Resolve `work-planning` before assessing complexity or choosing an approach, default, scope, order,
-deferrals, completion checks or handoff. Resolve `decision-routing` before sequencing a downstream
-decision or review, `acceptance-evidence` before assigning evidence capture, and `external-source`
-before relying on an external source. Use “Carry guidance in a handoff” when a project decision
-can change the recipient's action.
+Set `target` to the absolute checkout. Follow “Look up project decisions early” in
+{{resource:resources/procedures/project-guidance.md#look-up-project-decisions-early}}.
+Confirmed absence of root `okf-catalog.yaml` satisfies startup. Otherwise run this unfiltered
+listing first and wait for its result before other target reads or broad searches.
 
-Start with the user’s requested outcome. Use the direct correction path with ordinary Git for a
-small, clearly scoped edit. Plan when work needs coordination across owners, dependencies, stages
-or sessions. Use `references/procedures/plan-work.md` for that work.
-For the optional worked definition and its planning examples, consult
-{{resource:resources/procedures/design-example.md}}.
+```sh
+centimane guidance list --target "$target"
+```
 
-Load guidance for the Planning bundle that owns the work and the relevant Product bundles. For a
-Planning lookup, run `okf --bundle-id planning.main bundle context --operation search --format agent`
-with the actual registered bundle ID. Inspect existing work where it affects the request.
-For separate Product, Planning and code roots, read
-{{resource:resources/procedures/split-repository-example.md}}
-to select the code repository for comparisons. Reuse shared guidance if already loaded and still
-current.
+Use `centimane guidance check --target "$target" --consumer plan-work` with one `--decision` per
+imminent shared key. Follow the declaring skill for any listed project decision that may apply.
 
-## Assess available work
+- `work-planning` before assessing complexity or choosing an approach, default, scope, order,
+  deferrals, completion checks or handoff.
+- `decision-routing` before sequencing a downstream decision or review.
+- `acceptance-evidence` before assigning evidence capture.
+- `external-source` before relying on an external source.
 
-Planner and Orchestrator use this read-only assessment when asked what can start in an existing
-plan. From the consumer checkout, run `centimane plan available --bundle-id <bundle>` with the
-registered Planning bundle. Add `--increment <planning-id>` when the request selects an Increment.
-Check the reported scope, prerequisite chains and requested follow-up reads. Use “Gather evidence for readiness and checkpoints” in `references/procedures/plan-work.md` to confirm current assignments, applicable holds, resource conflicts and outstanding
-checkpoint actions. Reuse the assessment before dispatch. For an availability question, return
-the supported findings without changing records or assigning work.
+## Does the request need a plan?
 
-## Check plan structure
+Use ordinary Git for a small, clearly scoped correction. Plan for coordination across owners,
+dependencies, stages or sessions. Planner decomposes work. Orchestrator prepares one bounded item.
 
-Review the selected plan before handoff with `centimane plan check --bundle-id <bundle>` from the
-consumer checkout. Add `--increment <planning-id>` to check an Increment and its affected
-dependencies. Read the scope, closed cycle paths and ID collisions before relying on the result.
-For a structure-only review, report the declared matches and the assumptions on each cycle.
-Assess applicable prerequisite outcomes and current assignments, holds and actual writers
-separately before making a start or compatibility decision. Use the plan work procedure for
-selected write comparisons and for resolving reported gaps. Use `centimane plan depend` to see who
-waits on a record and to change its `depends_on` with the same cycle check, as in
-“Replan or convert work” in `references/procedures/plan-work.md`.
+Load the owning Planning and relevant Product bundle guidance. For Planning lookups, use
+`okf --bundle-id <bundle> bundle context --operation search --format agent` with its registered ID.
+Read existing work that affects the request. Reuse current shared guidance.
 
-## Select compatible batches
+For separate Product, Planning and code roots, follow “Compare writes in the code repository” in
+{{resource:resources/procedures/split-repository-example.md#compare-writes-in-the-code-repository}}.
+For a worked plan, see “Parallel work and durable handoff” in
+{{resource:resources/procedures/design-example.md#parallel-work-and-durable-handoff}}.
 
-Run `centimane plan parallel` from the consumer checkout when choosing work that can run together.
-Use the requested Increment and the observed free builder slots and execution evidence from the
-“Select compatible batches” in `references/procedures/plan-work.md`. Report the selected scope and
-present the primary and alternative batches as separate choices for the same slots. Wave numbers
-and batch order give planning context only. Explain individual blockers, declared write conflicts
-and unresolved facts. The Orchestrator rechecks current conditions before any authorized handoff.
+Use the sections named below in `references/procedures/plan-work.md`. Run plan commands from the
+consumer checkout with the registered Planning bundle. Add `--increment <planning-id>` to scope
+`available` to that Increment or `check` to that Increment and its affected dependencies.
 
-## Prepare and hand off
+## What can start now?
 
-When you write or update a handoff record, follow “Keep the handoff record bounded” in
-{{resource:resources/procedures/handoffs.md}}.
+Run `centimane plan available --bundle-id <bundle>`. Check scope, prerequisite chains and follow-up
+reads. Use “Gather evidence for readiness and checkpoints” to verify current assignments, holds,
+competing writers and pending checkpoint actions. Reuse the assessment before dispatch. For an
+availability question, report supported findings and keep the assessment read-only.
 
-Before authoring a record through Centimane or Git, load the Planning bundle's `record-authoring`
-workflow if it declares one. Discover the workflow with
-`okf --bundle-id planning.main bundle context --format agent` and add `--workflow record-authoring`
-to select it. Use the actual registered bundle ID and follow its general guidance when it has
-no authoring workflow. For native guarded issuance, request both `--operation 'changeset plan'`
-and `--operation 'changeset apply'` in the same context call.
+## What does the plan structure show?
 
-Read the applicable obligations and acceptance criteria linked by the selected Specification. Use
-them with the requested outcome and established direction to choose what to deliver first. Apply the
-planning posture guidance in the procedure when it affects the work. If the intended focus is
-unclear and would change the plan, ask the invoking agent or user before setting the affected scope
-or sequence.
+Before handoff, run `centimane plan check --bundle-id <bundle>`. Check scope, closed cycle paths and
+ID collisions. Use “Review the proposed plan” for write comparisons and gaps. Report declared
+matches, unknowns and each cycle's assumptions for a structure-only review.
 
-Before decomposing implementation work, check that the selected Product scope is ready for planning.
-Use “Check readiness for planning” in `references/procedures/plan-work.md`. Route unresolved requirements to Elicit and insufficient
-Specifications or designs to Refine. Continue separable work whose scope and checks are clear.
-Before handoff, compare the brief, exclusions and checks with the material obligations in the
-governing designs and criteria. For split delivery, assign each remaining obligation to a follow-up
-contribution or record its authorized deferral and owner. Surface any contradiction with its
-governing passage and resolve it with the responsible owner before the affected handoff. Check that
-a fresh session at the intended binding can start each contribution from its brief and linked
-sources.
+Check prerequisite outcomes, assignments, holds and actual writers before judging readiness or
+compatibility. An owner hold can block a WorkItem in a cycle-free plan with satisfied prerequisites.
 
-Identify the outcome, necessary contributions, affected resources, dependencies and observable
-checks. Link to the relevant Product concepts. Where project guidance can change a contribution's
-decision, carry the facts from “Carry guidance in a handoff” in the project guidance procedure
-through the brief and `reading` entries. Keep ordinary coding choices with Builder. Keep a
-Planning record when a named person or agent will use it later, and say in the record who will use
-it and for what. Each WorkItem identifies its owning Increment through `parent`. Child Increments
-use the same field to identify their parent Increment. Preserve `planning_id` when moving or
-reparenting either type. Keep repository paths relative to the checkout. In a plan using identity
-reservations, preview new WorkItems and Increments with `centimane plan add`. Review the selected plan,
-proposed path and ID. Apply with the same chosen ID and checked base, then read the record and
-reservation through native OKF. Follow the creation and recovery steps in the procedure.
+## Which work can run together?
 
-Coordinate with affected owners before changing assigned work. Preserve useful partial results and
-original evidence. Orchestrator preparation covers a single bounded item. Route decomposition to
-Planner. Identify the first contribution Orchestrate can assign to a Builder, why it can start, and
-any dependent work still waiting. Return the settled scope for that assignment.
+Follow “Select compatible batches” to run `centimane plan parallel` with the requested scope,
+observed free builder slots and execution evidence. Report scope, individual blockers, declared
+write conflicts and unknowns. Present primary and alternative batches as choices for the same slots.
+Waves and batch order give planning context only. Orchestrator rechecks live conditions before
+authorized handoff.
+
+## Who depends on this item, or what needs to change?
+
+Use `centimane plan depend` to see who waits or to change `depends_on` with cycle checking. Follow
+“Replan or convert work” for dependency changes, splits or conversions. For assigned work, use
+“Adjust assigned work”. Coordinate changes with affected owners and preserve useful partial results
+and original evidence.
+
+## Is the Product scope ready to plan?
+
+Before decomposition, follow “Check readiness for planning”. Read the Specification's applicable
+linked obligations and acceptance criteria. Route unresolved requirements to Elicit and insufficient
+Specifications or designs to Refine. Continue separable work with clear scope and checks.
+
+Use the request and established direction to choose first delivery. See “Translate delivery
+priorities into a plan”. Ask the invoking agent or user about unclear focus that would change scope
+or sequence before settling it.
+
+## What belongs in the plan and handoff?
+
+Name the outcome, contributions, resources, dependencies and observable checks. Link Product
+concepts and leave ordinary coding choices with Builder. See “Decompose and prepare” and “Prepare
+for the intended executor”.
+
+- Compare the brief, exclusions and checks with governing designs and criteria. For split delivery,
+  assign remaining obligations to follow-up contributions or record each authorized deferral and
+  owner. Cite the governing passage for each contradiction and resolve it with the responsible
+  owner before the affected handoff.
+- Carry project guidance that can change a decision in the brief and `reading` entries. Follow
+  “Carry guidance in a handoff” in
+  {{resource:resources/procedures/project-guidance.md#carry-guidance-in-a-handoff}}.
+- Check that a fresh session at the intended binding can start from each brief and its sources.
+  Return settled scope, the first contribution Orchestrate can assign to Builder, why it can start
+  and any dependent work waiting.
+
+## When should I create or update a record?
+
+Keep a Planning record for a named future reader. Record the reader and purpose. For handoff
+records, follow “Keep the handoff record bounded” in
+{{resource:resources/procedures/handoffs.md#keep-the-handoff-record-bounded}}.
+
+Before Centimane or Git authoring, discover workflows with
+`okf --bundle-id <bundle> bundle context --format agent`. Select `--workflow record-authoring` if
+declared. Otherwise use general bundle guidance. For native guarded issuance, request
+`--operation 'changeset plan'` and `--operation 'changeset apply'` together in that call.
+
+- Set `parent` to the owning Increment on each WorkItem and child Increment. Preserve `planning_id`
+  during moves and reparenting. Keep repository paths relative to the checkout.
+- With identity reservations, preview new WorkItems and Increments with `centimane plan add`.
+  Check the plan, proposed path and ID. Apply with the same ID and checked base. Read the record and
+  reservation through native OKF. See “Preview and add” under “Create and locate records” for
+  issuance and recovery.

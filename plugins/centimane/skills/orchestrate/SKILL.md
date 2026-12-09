@@ -88,18 +88,18 @@ spent tokens and unreferenced labels.
 
 ## Establish the assignment
 
-If the user asks only for an explanation of the exchange they supplied, answer from that exchange
-now. State the observed mismatch and any unknown cause, then stop. This route needs no target
-checkout, file listing, transcript discovery or assignment setup.
+**Explain a supplied exchange.** If the user asks only for this explanation, use the supplied
+turns. State the observed
+mismatch and what remains uncertain about its cause, then stop before checkout inspection,
+history lookup or dispatch.
 
-
-Take the target from the request or handoff, or confirm the checkout root without reading repository
+**Coordinate work in a target.** Take the target from the request or handoff, or confirm the checkout root without reading repository
 files. After any owner-authored entry needed to establish authority for the lookup, make
 `centimane guidance list --target "$target"` your first target inspection, using the absolute
 target root. Skip it only when you have established that its root catalog is absent. Wait for the
 result before opening other target files or doing a broad search. Do not guess enrolled roots
 from repository paths or open rule bodies to discover them. Follow “Look up project decisions early”
-in [the shared guidance](../../resources/procedures/project-guidance.md) for exclusions, the strict shortlist,
+in [the shared guidance](../../resources/procedures/project-guidance.md#look-up-project-decisions-early) for exclusions, the strict shortlist,
 and exact native reads. If a tool already returned rule content outside that route, use the
 procedure's recovery steps.
 
@@ -133,9 +133,10 @@ the next action when the request ends at the current stage.
 
 Choose the route by the requested outcome and evidence:
 
-- Explain an exchange already supplied from that evidence. Return the lesson. Use Sync for
-  authorized retention and “Place a learned rule” for a requested placement proposal.
-- For explicit review of named or bounded recorded sessions, load `review-sessions`.
+- **Review recorded sessions.** When the user explicitly selects sessions by name or bounds the
+  set to review, load `review-sessions` for the selection and evidence procedure.
+- **Retain a lesson.** Use Sync for authorized retention. For a requested placement proposal,
+  follow “Place a learned rule” in [the shared guidance](../../resources/procedures/project-guidance.md#place-a-learned-rule).
 - For a requested test of changed instructions, follow “Compare current and proposed guidance”
   and “Run the private evaluation helper” in the skill evaluation procedure. Accept complete
   baseline and candidate prompts supplied in the request, including one-line prompts. Preserve the baseline

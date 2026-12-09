@@ -16,6 +16,7 @@ PACKAGE = REPOSITORY / "plugins/centimane"
 ORCHESTRATE = PACKAGE / "skills/orchestrate/SKILL.md"
 PACKAGED_REFERENCES = (
     "resources/procedures/project-guidance.md",
+    "resources/procedures/known-project-guidance.md",
     "resources/procedures/skill-evaluation.md",
     "resources/procedures/handoffs.md",
     "resources/procedures/validation.md",

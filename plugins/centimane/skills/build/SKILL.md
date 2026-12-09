@@ -86,10 +86,23 @@ ordinary integrity checks by outcome. Keep identifiers that a live operation, ev
 recovery step actually uses. Refer to resolved holds and decisions by their meaning in prose. Omit
 spent tokens and unreferenced labels.
 
-## Implement the assigned change
+## Which project guidance applies?
 
-As consumer `build`, follow “Look up project decisions early” in
-[the shared guidance](../../resources/procedures/project-guidance.md) as your first inspection of the target.
+Set `target` to the absolute checkout. Follow “Look up project decisions early” in
+[the shared guidance](../../resources/procedures/project-guidance.md#look-up-project-decisions-early).
+Reuse a current startup listing from the native role. Confirmed absence of root `okf-catalog.yaml`
+also satisfies startup. Otherwise run this unfiltered listing first and wait for its result before
+other target reads or broad searches.
+
+```sh
+centimane guidance list --target "$target"
+```
+
+Follow the declaring skill for any listed project decision that may apply. Use
+`centimane guidance check --target "$target" --consumer build` with one `--decision` per imminent
+shared key at its consultation point.
+
+## Implement the assigned change
 
 Then read the actual assignment, Product definitions, settled contribution, methods, environment and
 write resources. Confirm the fixed Builder identity and current claim or exclusive direct dispatch.
@@ -141,13 +154,13 @@ symbol, path, test or boundary difference and its evidence. Point to the maintai
 its likely owner and identify any dependent assignment. Include the same information for direct
 corrections so Sync can act without a WorkItem.
 
-## Apply an assigned guidance change
+## What level does the assigned rule belong to?
 
 Before writing a rule that a review, lesson or session finding motivated into project guidance or
-Centimane assets, confirm that the assignment names the rule and its level, as chosen under “Place
-a learned rule” in [the shared guidance](../../resources/procedures/project-guidance.md). An assignment that names
-the canonical harness asset to change names its level. Hold the edit and report when the rule or
-its level is not named.
+Centimane assets, confirm that the assignment names the rule and its level. Follow “Place a learned
+rule” in [the shared guidance](../../resources/procedures/project-guidance.md#place-a-learned-rule). An assignment
+that names the canonical harness asset to change names its level. Hold the edit and report when the
+rule or its level is unspecified.
 
 Generated files and configuration are in Builder scope when the assignment names them. Commit
 the scoped change only when authorized. Active assignments, holds and interrupted writes still
@@ -157,4 +170,4 @@ protect their resources. For selected skill evaluations, follow “Prepare an ob
 ## Resume an interrupted run
 
 Before retrying a runner, follow “Recover an interrupted runner” in
-[the shared guidance](../../resources/procedures/validation.md).
+[the shared guidance](../../resources/procedures/validation.md#recover-an-interrupted-runner).

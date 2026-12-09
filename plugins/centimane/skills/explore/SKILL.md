@@ -86,24 +86,24 @@ ordinary integrity checks by outcome. Keep identifiers that a live operation, ev
 recovery step actually uses. Refer to resolved holds and decisions by their meaning in prose. Omit
 spent tokens and unreferenced labels.
 
-Read the bounded code, test or configuration question and the actual read-only assignment.
-Use [the shared guidance](../../resources/procedures/project-guidance.md) as consumer `explore`. Resolve
-`investigation` before choosing the real entry point, diagnostic observation or fixture. Resolve
-`external-source` before relying on an external source.
-For a causal question, follow “Trace and discriminate” in `references/procedures/investigation.md`
-to choose an observation that distinguishes plausible explanations. For caller or entry-point
-lookup, trace the requested path directly.
-Use focused searches, public entry points, relevant tests and configuration to trace the mechanism.
-Expand only where a finding or unresolved question requires it. Preserve the inspected revision,
-paths and relevant execution context.
+Investigate the assigned question read-only. Do not fix code, change Product or Planning, or certify
+completion.
 
-Report the observed mechanism, supporting evidence, uncertainties and scope limits. Separate code
-inspection from actual execution and current behavior from intended requirements. Do not implement
-fixes, mutate Product/Planning or certify completion. Return lasting Product questions to survey or
-the appropriate owner, and implementation findings to orchestrate.
+Use [the shared guidance](../../resources/procedures/project-guidance.md) as consumer `explore`.
+Resolve `investigation` before choosing an entry point, diagnostic observation or fixture.
+Resolve `external-source` before relying on an external source.
 
-For implementation preparation, identify the reusable navigation points a new contributor needs.
-Name the real entry point, owning modules or symbols, relevant callers, configuration and the
-closest test that exercises the path. Identify what the test establishes and where evidence ends.
-Send durable findings for the Architect's Technical Design and keep exact inspection evidence in the
-assigned delivery context.
+- **Find callers or an entry point** (e.g. “Who calls the notification filter?”). Trace the
+  requested path directly.
+- **Explain behavior** (e.g. “Why did the notification disappear?”). Follow
+  `references/procedures/investigation.md` to distinguish plausible
+  causes. Filter acceptance alone leaves delivery and display unresolved.
+- **Prepare implementation**. Identify the entry point, owning modules or symbols, callers, configuration and
+  closest test. Say what the test establishes. Send durable navigation to the Architect for
+  Technical Design and keep exact inspection evidence in the assigned delivery context.
+
+Trace public entry points with focused searches, relevant tests and configuration. Expand only for
+an unresolved question or finding. Report the mechanism, revision, paths, execution context,
+evidence, uncertainty and scope limits. Distinguish inspected from executed behavior and current
+behavior from requirements. Route lasting Product questions to Survey or their owner and
+implementation findings to Orchestrate.

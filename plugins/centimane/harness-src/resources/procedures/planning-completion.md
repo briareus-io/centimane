@@ -5,6 +5,9 @@ description: Reconcile WorkItem outcomes and record checked WorkItem or Incremen
 ---
 # Reconcile and record Planning completion
 
+Follow Sync's “Reconcile the observed delivery outcome” instructions before using this procedure.
+Reuse any consultation that is current for the outcome.
+
 ## Report a WorkItem outcome
 
 Read the assigned portion in the selected Planning WorkItem and follow its links to the Product
@@ -34,10 +37,11 @@ WorkItems that contribute to them, select the relevant Planning bundle and pass 
 centimane plan scope --bundle-id "$planning_bundle" --direction design-to-planning --root "$design"
 ```
 
-Use the impact procedure for direct relationship inspection, for native tracing when the installed
-Centimane has no `plan scope`, or to retrieve only distinct terminal definitions with the
-`work-item-product-scope` saved query when the active Planning manifest defines it. Run saved
-queries with `--json`, because OKF 0.7.0 text output omits the delivery fields and trailer.
+For direct relationship inspection, native tracing when `plan scope` is unavailable, or distinct
+terminal definitions from the `work-item-product-scope` saved query, see
+[“Trace Product and Planning scope” in Trace change impact](trace-change-impact.md#trace-product-and-planning-scope).
+Use the saved query when the active Planning manifest defines it. Run it with `--json`, because
+OKF 0.7.0 text output omits the delivery fields and trailer.
 
 For each linked Specification, read the project's implementation lifecycle definitions and allowed
 values. Where status applies, compare the stored `implementation` value with the value supported by
@@ -53,19 +57,19 @@ for any mismatch, with the reason, to the Product owner. In the WorkItem outcome
 definitions and criteria actually checked, record which were updated or confirmed current, and
 identify any unresolved discrepancy and its owner. Record the relevant revision when available.
 
-When completing a WorkItem or Increment that links a bounded Specification, assess its live use
-as you confirm or reconfirm full delivery. Check structured Product and Planning references and
-authored navigation. Ask who still needs the live definition and for which decision, including
-other Increments selecting it and consumers with pending migration or support obligations. Keep
-the Specification live while a current decision, open portion, or obligation recorded only there
-depends on it. In the existing Planning outcome, name any reader who still needs it and their
-decision, and identify any outstanding rule and its owning writer. Have the responsible Product
-writers carry durable rules into their owning concepts before retirement.
+When completing a WorkItem or Increment that links a bounded Specification, assess its live use as
+you confirm or reconfirm full delivery. Check structured Product and Planning references and
+authored navigation. Ask who still needs the live definition and for which decision, including other
+Increments selecting it and consumers with pending migration or support obligations. Keep the
+Specification live while a current decision, open portion, or obligation recorded only there depends
+on it. In the existing Planning outcome, name any reader who still needs it and their decision, and
+identify any outstanding rule and its owning writer. Have the responsible Product writers carry
+durable rules into their owning concepts before retirement.
 
 When only historical use remains, hand off proposed retirement to the authorized Product writer
-(Architect for a standard Specification). Before that writer removes the definition, Librarian
-and the affected owners reconcile live dependencies and authored links and confirm that the exact
-final definition is recoverable from Git. Keep the definition live while any of these checks is
+(Architect for a standard Specification). Before that writer removes the definition, Librarian and
+the affected owners reconcile live dependencies and authored links and confirm that the exact final
+definition is recoverable from Git. Keep the definition live while any of these checks is
 unresolved. Record supported Planning completion while Product retirement is pending.
 
 Follow `parent` from the WorkItem through all owning Increments. When the handoff establishes that

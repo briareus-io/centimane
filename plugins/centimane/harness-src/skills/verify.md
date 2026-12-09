@@ -28,8 +28,12 @@ sources:
 ---
 ## Establish independent scope
 
-As consumer `verify`, follow “Look up project decisions early” in
-{{resource:resources/procedures/project-guidance.md}} as your first inspection of the target.
+Set `target` to the absolute checkout. Follow “Look up project decisions early” in
+{{resource:resources/procedures/project-guidance.md#look-up-project-decisions-early}}.
+Reuse a current startup listing from the native role. Confirmed absence of root `okf-catalog.yaml`
+also satisfies startup. Otherwise run `centimane guidance list --target "$target"` without filters
+as the first target inspection and wait for its result before opening the candidate or searching
+the target. Use consumer `verify` for the shared consultations below.
 
 Then read the exact submitted candidate, contributors, obligations, configurations, assigned methods
 and available evidence. Confirm you are a distinct eligible instance or actual human who did not
@@ -96,4 +100,4 @@ For a selected skill evaluation, follow “Observe and report” in {{resource:r
 ## Resume an interrupted run
 
 Before retrying a runner, follow “Recover an interrupted runner” in
-{{resource:resources/procedures/validation.md}}.
+{{resource:resources/procedures/validation.md#recover-an-interrupted-runner}}.

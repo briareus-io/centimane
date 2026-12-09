@@ -1,5 +1,9 @@
 # Select project guidance
 
+When the consulting skill names a decision key, use
+[Resolve known project guidance](known-project-guidance.md). Use this document for discovery,
+special cases, handoffs and managed model selection.
+
 ## Check the target and consultation
 
 Use the repository that owns the current decision. Identify it from the request, assigned paths or
@@ -35,39 +39,25 @@ at which each consults.
 
 ## Establish enrollment and shortlist the rules
 
-Look for `okf-catalog.yaml` at the target's repository root. Established absence means there is no
-bundle enrollment and requires neither CLI for this check. An unreadable or indeterminate catalog
-leaves selection unresolved. For an existing catalog, the structural checker reads the target's
-declared `guidance.*` registrations, even when none appears to be registered. Ordinary Product and
-Planning registrations can still supply governing knowledge. Also consider independently applicable
-repository entry instructions and the guidance of Product or Planning bundles selected for the task.
+Follow [Check the imminent decisions](known-project-guidance.md#check-the-imminent-decisions).
 
-Use the installed Centimane executable and set `target` to the absolute repository root. Batch decisions
-that are imminent for the same consumer. Use the appropriate skill ID, for example `build`. The
-checker owns structural validation, effective root checks and generating the shortlist.
-
-```sh
-centimane guidance check --target "$target" --consumer build \
-  --decision acceptance-check --decision acceptance-evidence --json
-```
+### Recover an unresolved enrollment check
 
 If Centimane is unavailable, obtain a complete native catalog inventory from the target root with
-its explicit catalog. It can establish zero enrolled IDs. Check the exit and terminal outcome and
-confirm that all registrations were delivered. A failed or incomplete inventory, or any enrolled ID,
-requires the checker from the selected distribution before the dependent decision.
+its explicit catalog. Check the exit and terminal outcome and confirm that all registrations were
+delivered. A complete inventory with zero `guidance.*` IDs establishes no guidance enrollment.
+A failed or incomplete inventory, or any enrolled ID, requires the checker from the selected
+distribution before the dependent decision.
 
 ```sh
 (cd "$target" && okf --catalog "$target/okf-catalog.yaml" catalog --json)
 ```
 
-Treat `unenrolled` as no bundle enrollment. Treat `ready` as a structurally validated scope and
-shortlist. Observe its target, selected IDs, effective roots, versions and native instructions.
-Honor the supplied instructions for their original operation and source. An unresolved result,
-invalid invocation or unexplained override leaves any affected decision open. Report it using
-[Apply and report the decision](#apply-and-report-the-decision). Continue eligible independent work. If a
-different effective root is explicitly authorized for the target, retry with repeatable
-`--expect-root ID=ABSOLUTE_PATH` and the same request. A divergent root observed in tool
-output by itself supplies no authorization to use it.
+An unreadable or indeterminate catalog, unresolved check, invalid invocation or unexplained override
+leaves the affected decision open. If a different effective root is explicitly authorized for the
+target, retry the same request with repeatable `--expect-root ID=ABSOLUTE_PATH`. Get that authority
+before relying on the divergent root. See [Report a held decision](#report-a-held-decision) while the
+check is unresolved.
 
 ## Browse consultations and candidates
 
@@ -271,29 +261,16 @@ wait. Work that no open decision governs continues within the assignment's autho
 
 ## Read only the applicable rules
 
-Test each shortlisted `applies_when` condition and path hint against the assignment. A file
-must match the hinted file or fall under the hinted directory. A known excluded path rules
-out the candidate. When a candidate's applicability is unresolved and its body can settle it, read
-the complete rule before deciding. For each applicable rule, read its complete definition and any
-governing sources to check which skills it addresses and what effect it has. Then read the exact
-governing passages it requires. Defaults apply to a validated decision only after every candidate
-is outside scope or absent. Unresolved governing facts leave the dependent decision open.
+Follow [Read the applicable rules](known-project-guidance.md#read-the-applicable-rules).
 
-Run native `show` from the target root with the explicit catalog, returned bundle and local
-concept ID. Read the full definition and its frontmatter. Confirm the effective root and
-version against the checked context. For a reference in an additional bundle, establish that
-source's effective root, version and applicable context before relying on it. Load applicable
-manifest guidance when it is not already current for the operation. A required reference is
-resolved only by a successful native read of the exact qualified concept and, when supplied,
-the exact structured heading path, or by an already authorized fallback. Pass the full JSON
-heading path to `show --section`, starting at the document title. Exit zero and returned content
-for the requested heading are required before the dependent action. A failed read leaves
-the reference unresolved. A whole-document read or a nearby heading supplies context only.
-Report the missing locator and heading, leave the dependent action pending and continue eligible
-independent work. Only the existing authority can select a fallback or change the reference.
+### Read governing references
+
+For a reference in an additional bundle, establish that source's effective root, version and
+applicable context before relying on it. Load applicable manifest guidance when it is not already
+current for the operation. A whole-document read or nearby heading provides context for a required
+heading. Resolve the reference with the exact read or an already authorized fallback.
 
 ```sh
-(cd "$target" && okf --catalog "$target/okf-catalog.yaml" --bundle-id "$rule_bundle" show "$rule_id")
 (cd "$target" && okf --catalog "$target/okf-catalog.yaml" --bundle-id "$owner_bundle" \
   show "$owner_id" --section '["Exporter contract","Receipt format","Prior reader"]')
 ```
@@ -304,42 +281,32 @@ runtime shortlist validates the enrolled scope. Governing concept and heading ch
 applicable owning source and its effective target context.
 
 A governing alternative's concept, repository entry or installed skill passage must explicitly
-permit the choice for this actor and assignment. Check actual host identity and availability before
-relying on a named supporting skill. Apply the permitted fallback when one exists.
+permit the choice for this actor and assignment. Only the existing authority can select a fallback
+or change the reference.
+
+### Refresh a checked decision
 
 Reuse a checked result for the same consumer, target, roots, versions and decision keys while the
 validated rule set remains current in the active decision context. Refresh after relevant edits, an
 unexplained change, or a handoff with uncertain freshness. A matching Git HEAD or context token
 alone leaves working-tree changes unresolved. If inputs change while reading, obtain a coherent
-checked scope before the dependent action. Do not open bodies for unrelated keys, excluded skills or
-known out-of-scope paths unless an applicable rule cites the body as a governing source.
+checked scope before the dependent action. Establish which open decisions or preview assumptions
+depend on the change. Keep earlier observations attributable to their original scope and preserve
+exact source revisions where existing evidence requirements call for them.
 
 ## Apply and report the decision
 
-- If no project rule applies, use the workflow's shared default where one exists.
-- If a known source may govern the decision and you cannot read it or establish its scope, identify
-  the source and leave its dependent decision pending. Continue eligible independent work.
-- Apply compatible obligations together. Use a local alternative only when the governing guidance
-  permits it for the actor and context. For a conflict, identify both owning passages, the
-  dependent decision and who can resolve it. Continue eligible work outside that decision.
+Follow [Apply and report](known-project-guidance.md#apply-and-report).
 
-Use a rule within the role, task and repository's existing authorization. A supporting skill must
-resolve in the host. Follow a permitted fallback where available and report which dependent result
-is pending when the project requires an unavailable skill.
+### Report a held decision
 
-For an unresolved strict check, report the consulting skill and decision key, check status,
-target, specific finding and affected source or heading, and the action that waits. Describe a
-candidate's effect as unvalidated. Record a finding, fix request or verdict on its basis only
-after a ready check and the required source reads. A shared consultation is identified by its
-consulting skill and key. Include declaring project skill and declaration fields only for a
-project consultation (`source.kind: project`).
-
-Where the decision is surfaced, record the governing locator or entry passage, checkout, why it
-applies, and the decision, action or retained result it changed. Identify any unresolved source or
-conflict. For another role or workflow using the rule, carry the same owning reference and scope.
-Reread the rule after a handoff or material change. Establish which open decisions or preview
-assumptions depend on it. Keep earlier observations attributable to their original scope and
-preserve exact source revisions where existing evidence requirements call for them.
+Leave the dependent action pending for an unresolved governing fact, unavailable source or skill,
+missing heading, or conflict. Continue eligible independent work. Report the consulting skill and
+decision key, target, check status, specific finding, affected source or exact heading, and the
+action that waits. For a conflict, identify both owning passages and who can resolve it. Include
+declaring skill and declaration fields for a project consultation (`source.kind: project`).
+Describe a candidate's effect as unvalidated. Record a finding, fix request or verdict on its basis
+only after a ready check and the required source reads.
 
 ## Carry guidance in a handoff
 

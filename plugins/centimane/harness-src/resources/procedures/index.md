@@ -14,6 +14,7 @@ recipes; Centimane development specifications remain in Product rather than skil
 * [Validation](validation.md): selecting checks and assessing what their observations establish.
 * [Native calibration launches](calibration-hosts.md) for fixture dispatch and applied binding evidence.
 * [Project guidance](project-guidance.md) for target-scoped workflow decisions.
+* [Resolve known project guidance](known-project-guidance.md) for the decision keys a skill names.
 * [Semantic consistency audit](semantic-audit.md): read-only scoped comparison of claims,
   applicability and supporting evidence, including audits without a known change.
 * [Trace change impact](trace-change-impact.md): trace knowledge references, Planning delivery
