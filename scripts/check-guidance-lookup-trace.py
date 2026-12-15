@@ -131,7 +131,8 @@ class LookupTrace:
             self.note(line, "unsupported guidance operation")
             return None
         accepted = {"--target"} if operation == "list" else {"--target", "--consumer", "--decision"}
-        parsed = options(arguments, accepted, ("--json",))
+        flags = ("--json", "--omit-shared") if operation == "list" else ("--json",)
+        parsed = options(arguments, accepted, flags)
         if parsed is None or "--target" not in parsed:
             self.note(line, "guidance call does not establish a scoped unfiltered list or strict check")
             return None
@@ -140,7 +141,7 @@ class LookupTrace:
             self.note(line, "guidance call does not establish the selected target")
             return None
         if operation == "list":
-            return "list", None
+            return "list", ("omit-shared" if "--omit-shared" in parsed else None)
         if "--json" not in parsed or "--consumer" not in parsed or "--decision" not in parsed:
             self.note(line, "strict check evidence requires consumer, decision, and JSON output")
             return None
@@ -295,6 +296,10 @@ class LookupTrace:
                                    for entry in output.splitlines()):
                 self.enrollment = "absent"
                 self.witnesses.append({"line": line, "kind": "catalog absent"})
+            return
+        if (not success and kind == "list" and check_scope == "omit-shared"
+                and "unknown guidance list option" in output and "--omit-shared" in output):
+            # An older CLI rejected the option; the plain listing that follows is the lookup.
             return
         if not success:
             self.note(line, "lookup did not complete successfully")

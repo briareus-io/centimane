@@ -56,6 +56,8 @@ inherited constraints and qualifiers. For a same-source handoff, use the complet
 with their source identity or retrieve the same observation through a usable route. For a
 current-source handoff, refresh affected selections and instructions when freshness is uncertain.
 After losing context, recover the checked material or reread the affected sources before acting.
+Reuse a skill, procedure or rule already loaded in this context; reread only the affected section
+after context loss, compaction, or a change or uncertain freshness of its source.
 Establish which earlier decisions depend on a changed input before relying on them. Select
 additional guidance from the assignment, domain and technology stack. When applicability or receipt
 is unresolved, resolve it within the assigned scope before the dependent action.
@@ -93,11 +95,13 @@ turns. State the observed
 mismatch and what remains uncertain about its cause, then stop before checkout inspection,
 history lookup or dispatch.
 
-**Coordinate work in a target.** Take the target from the request or handoff, or confirm the checkout root without reading repository
-files. After any owner-authored entry needed to establish authority for the lookup, make
-`centimane guidance list --target "$target"` your first target inspection, using the absolute
-target root. Skip it only when you have established that its root catalog is absent. Wait for the
-result before opening other target files or doing a broad search. Do not guess enrolled roots
+**Coordinate work in a target.** Take the target from the request or handoff, or confirm the
+checkout root without reading repository files. After any owner-authored entry needed to establish
+authority for the lookup, make `centimane guidance list --target "$target" --omit-shared` your
+first target inspection, using the absolute target root. If the installed CLI rejects the option as
+unknown, the procedure below gives the fallback. Skip it only when you have established that its
+root catalog is absent. Wait for the result before opening other target files or doing a broad
+search. Do not guess enrolled roots
 from repository paths or open rule bodies to discover them. Follow “Look up project decisions early”
 in [the shared guidance](../../resources/procedures/project-guidance.md#look-up-project-decisions-early) for exclusions, the strict shortlist,
 and exact native reads. If a tool already returned rule content outside that route, use the

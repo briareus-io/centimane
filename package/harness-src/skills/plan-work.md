@@ -39,15 +39,19 @@ sources:
 
 Set `target` to the absolute checkout. Follow “Look up project decisions early” in
 {{resource:resources/procedures/project-guidance.md#look-up-project-decisions-early}}.
-Confirmed absence of root `okf-catalog.yaml` satisfies startup. Otherwise run this unfiltered
-listing first and wait for its result before other target reads or broad searches.
+Confirmed absence of root `okf-catalog.yaml` satisfies startup. Otherwise run the listing without a
+consumer or decision filter first and wait for its result before other target reads or broad
+searches.
 
 ```sh
-centimane guidance list --target "$target"
+centimane guidance list --target "$target" --omit-shared
 ```
 
-Use `centimane guidance check --target "$target" --consumer plan-work` with one `--decision` per
-imminent shared key. Follow the declaring skill for any listed project decision that may apply.
+If the installed CLI rejects `--omit-shared` as unknown, use the procedure's fallback.
+
+Use `centimane guidance check --target "$target" --consumer plan-work` as one call that
+repeats `--decision` for each imminent shared key. Follow the declaring skill for any listed
+project decision that may apply.
 
 - `work-planning` before assessing complexity or choosing an approach, default, scope, order,
   deferrals, completion checks or handoff.

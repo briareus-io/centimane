@@ -79,6 +79,7 @@ closes these gaps within the existing executable.
 centimane guidance list --target "$PWD"
 centimane guidance list --target "$PWD" --decision acceptance-check --json
 centimane guidance list --target "$PWD" --consumer build --consumer verify
+centimane guidance list --target "$PWD" --omit-shared
 ```
 
 #### Listing request
@@ -89,6 +90,17 @@ flag select any of them. Using both flags selects the consultations and rules th
 A consumer filter keeps the consultations of that skill and the rules with a decision it consults
 whose `skills` admit it. A decision filter keeps that key's consultations and the rules that list
 it. `--expect-root` and `--json` keep their `check` meaning.
+
+`--omit-shared` takes no value and leaves out the consultation rows whose `source` has
+`kind: shared`. Everything else is unchanged: the bundle rows, project consultations, candidates,
+instructions, findings, `status` and exit code. It names the rows left out rather than the project
+rows kept, which is why it is not `--project-only`; that name would suggest that candidates or
+bundles are filtered. It combines with each other flag without changing their meaning.
+`--consumer` and `--decision` select rows as before and are validated against the full vocabulary,
+so a shared consumer or key stays valid and an unknown one stays invalid, exit 2 in a complete
+scope. They then drop the shared rows from the result, so `--omit-shared --decision
+acceptance-check` lists that key's candidates and no consultation row. `--json` and `--expect-root`
+apply as before. Repeating the flag is harmless.
 
 With both flags, a rule is kept only when one requested consumer is admitted by the rule's
 `skills` and consults one requested key that the rule lists. The match is pairwise, as in `check`,
@@ -106,7 +118,8 @@ could declare it.
 
 A target that is not an existing directory, such as a missing path or a file, is not an invalid
 invocation, because the request is well formed and the world is unavailable. The listing reports
-status `partial` with a finding coded `target`, no bundle rows, the shared consultations and exit 1.
+status `partial` with a finding coded `target`, no bundle rows, the shared consultations (unless
+`--omit-shared` is given) and exit 1.
 The checker treats the same input as `unresolved` with code `target` and exit 1. Only a relative
 or duplicated `--target` is exit 2 for both commands.
 
@@ -123,9 +136,9 @@ JSON mode writes one object with `status`, `target`, `bundles`, `consultations`,
 | `instructions` | The applicable native instructions, in the `check` row form. |
 | `findings` | `code` and `message`, with `bundle` and `id` when known. A gap in coverage always names its bundle. |
 
-Shared consultations appear for every target, including a target without a catalog or guidance
-registration. They have zero candidates where none is enrolled. Their `skills` are canonical skill
-IDs and `when` is the consultation point from the
+Shared consultations appear, unless `--omit-shared` is given, for every target, including a
+target without a catalog or guidance registration. They have zero candidates where none is
+enrolled. Their `skills` are canonical skill IDs and `when` is the consultation point from the
 [shared declaration](#consultation-declaration-and-terms). Their `source` has `kind: shared`, the
 package-relative `resource` path `resources/procedures/project-guidance.md`, and the Centimane
 `version` that supplied them. A project consultation has `kind: project` with the `bundle` and `id`
@@ -139,7 +152,7 @@ The matching bundle row supplies the effective root and version. OKF 0.7.0 rejec
 
 | Exit | Status | Meaning |
 | --- | --- | --- |
-| 0 | `unenrolled` | The target has no root catalog or no `guidance.*` registration. Shared consultations are listed with zero candidates. |
+| 0 | `unenrolled` | The target has no root catalog or no `guidance.*` registration. Shared consultations are listed with zero candidates unless `--omit-shared` is given. |
 | 0 | `ready` | Every enrolled bundle was examined completely and validated. The candidates can be empty. |
 | 1 | `partial` | An enrolled bundle is unavailable, incompletely examined or invalid, a root is unexplained, or the catalog is unreadable. Validated rows from readable bundles remain listed. Findings name each gap. |
 | 2 | None | Invalid invocation. Standard error explains it and standard output has no result object. |
@@ -152,7 +165,8 @@ most severe state, so invalid never hides an unavailable or incomplete bundle. A
 that native OKF reports without an authorized expectation leaves the bundle `unavailable` with a
 finding coded `root`. The row keeps the configured root and a null version.
 An unreadable catalog leaves enrollment unknown, so
-the result has no bundle rows and still lists shared consultations. A complete result with zero
+the result has no bundle rows and still lists shared consultations unless `--omit-shared` is
+given. A complete result with zero
 candidates exits 0 and is distinguishable from a partial result.
 
 The human form reports the same outcome and scope. It gives a status line with the target and one
@@ -162,6 +176,16 @@ separate fields, then its decisions, skills and `applies_when`. Instructions and
 `centimane guidance --help` lists `check` and `list` with their synopses. `list --help` says that
 shared consultations come from the installed Centimane vocabulary and gives the native exact-read
 command.
+
+With `--omit-shared`, JSON keeps `consultations` as an array of the project rows, empty when there
+are none, and adds no field. The text form leaves out the shared groups and ends the consultation
+section with the line `Shared consultations omitted`, so an omitted row is not read as absent.
+On an `unenrolled` target, which makes no native call, the result is that status with empty
+`consultations` and exit 0. On a `partial` listing the status, findings, exit 1 and the rows of
+readable bundles are unchanged, and a target that is not a directory has no consultation rows.
+Omission never changes a status, so it never turns a `partial` result into a usable one. `list
+--help` says that the option omits only shared consultation rows, that they remain known from the
+shared procedure, and that candidates and findings are unaffected.
 
 #### Authority and freshness
 
@@ -607,20 +631,29 @@ item would fail that check.
 
 ### Early lookup in shared workflows
 
-Build, Verify, Plan Work and Orchestrate each run one unfiltered listing as the first target
-inspection in every direct or managed invocation. A managed recipient of a carried project decision
-does the same. The request, handoff or narrow checkout identity check establishes the target root.
-Loading installed skill procedures, reading the owner-authored repository entry when needed to
-establish authority, or confirming that the root catalog is absent can precede the listing. Rule
-bodies linked from the entry still follow the lookup. Defer other target content reads and broad
-searches until the lookup can establish exclusions. A project decision that none of the shared
-consultations names can still govern the action. List again when the target or enrolled guidance
-changes. Other shared skills keep their known consultations and browse on demand. Establish the
-enrolled roots before broad inspections so those reads can exclude them.
+Build, Verify, Plan Work and Orchestrate each run one early listing, with no consumer or decision
+filter, as the first target inspection in every direct or managed invocation. A managed recipient of
+a carried project decision does the same. The request, handoff or narrow checkout identity check
+establishes the target root. Loading installed skill procedures, reading the owner-authored
+repository entry when needed to establish authority, or confirming that the root catalog is absent
+can precede the listing. Rule bodies linked from the entry still follow the lookup. Defer other
+target content reads and broad searches until the lookup can establish exclusions. A project
+decision that none of the shared consultations names can still govern the action. List again when
+the target or enrolled guidance changes. Other shared skills keep their known consultations and
+browse on demand. Establish the enrolled roots before broad inspections so those reads can exclude
+them.
 
 ```sh
-centimane guidance list --target "$target"
+centimane guidance list --target "$target" --omit-shared
 ```
+
+The lookup uses `--omit-shared` because the shared consultation rows restate the decision table
+that the installed shared procedure already gives the skill. They were about half of the output in
+one enrolled target. The option changes no status, finding or candidate.
+
+An installation whose CLI predates the option rejects it with exit 2 and an unknown-option
+message. A workflow that sees `--omit-shared` reported as an unknown option reruns the listing
+without that option and continues. Any other exit 2 keeps its meaning.
 
 When the shared procedure's enrollment check has established that the target's root
 `okf-catalog.yaml` is absent, that check satisfies the early lookup and no listing runs. No project
@@ -632,8 +665,9 @@ catalog is exempt. A catalog that exists runs the listing even when it appears t
 catalog that is unreadable or registers guidance in a form the reader misjudged.
 
 Use no `--consumer` filter for the shared skill. That filter hides project consultations,
-because a shared skill does not consult a project key. The listing does not replace a known-key
-consultation. Each one still runs `check` at its own point, with its own skill and keys.
+because a shared skill does not consult a project key. `--omit-shared` leaves them in.
+The listing does not replace a known-key consultation. Each one still runs `check` at its own
+point, with its own skill and keys.
 
 The listing matters to these workflows through project consultations, the rows whose `source`
 has `kind: project`. Shared consultations remain with the skills that consult them. For each project
@@ -712,12 +746,12 @@ assignment's authority.
 
 #### Unenrolled targets and cost
 
-On an `unenrolled` target the listing makes no native calls and returns only shared
-consultations with zero candidates. The workflow continues on its ordinary path with no further
-read or report. In the trigger comparison the listing added about 4.7 KB on an unenrolled target.
-On an enrolled target it added one command, about six native calls, 6 KB and 90 ms. Agent elapsed
-time showed no measurable change. The listing delivers no rule bodies. Its routing fields were
-enough to exclude the unrelated rules in that fixture.
+On an `unenrolled` target the listing makes no native calls and returns only shared consultations
+with zero candidates, or nothing under `--omit-shared`. The workflow continues on its ordinary path
+with no further read or report. In the trigger comparison the listing added about 4.7 KB on an
+unenrolled target. On an enrolled target it added one command, about six native calls, 6 KB and 90
+ms. Agent elapsed time showed no measurable change. The listing delivers no rule bodies. Its routing
+fields were enough to exclude the unrelated rules in that fixture.
 
 #### Interface compatibility
 
@@ -1005,7 +1039,7 @@ change removes the old reader and its obsolete instructions.
 | Absent, invalid and ambiguous inputs | Shared defaults work with no declared customization. An unavailable enrolled bundle, unreadable catalog, unrecognized decision key or partial result leaves the affected decision open before ordinary dispatch and before a dependent calibration run. A misspelled key and a missing required key cannot authorize defaults through a complete empty filtered query. Missing target ambiguity is surfaced before a choice. A malformed unrelated manifest can fail eager inventory while the structured catalog and healthy enrolled sources remain usable. |
 | Composition and change | Compatible requirements add checks. An explicitly permitted alternative affects only its scope. A conflict identifies both owners and the pending decision before ordinary dispatch and in the calibration preview. Recheck a changed source across a handoff, retaining the earlier observation. |
 | Author and validate | Give a fresh maintainer the supplied ontology and instructions and a supported requirement absent from the examples. Independently invoke the ordinary workflow without revealing the rule locator. Check an unknown kind, missing field, unrecognized key, wrong but valid key, valid project extension, broken concept locator and missing owning section. A qualified contract defining which receiver counts is followed by Build and Verify, and a plausible wrong receiver fails. An authoring check proves structural validity. Independently prove the author's rule reaches the intended consumer and changes its ordinary result. Navigation links to that rule can be absent. |
-| Browsing and repository state | List an unenrolled target, an enrolled target with one bundle unavailable, a missing target directory and a complete target with a filter that matches no rule. Give both consumer and decision filters where a rule admits one requested skill and lists another requested key. Compare exits, statuses, coverage and qualified rows with the native census. Open a listed candidate with native `show` from its reported bundle and ID. Compare tracked files, the index, HEAD, refs and Planning records before and after, excluding native lock files. |
+| Browsing and repository state | List an unenrolled target, an enrolled target with one bundle unavailable, a missing target directory and a complete target with a filter that matches no rule. Give both consumer and decision filters where a rule admits one requested skill and lists another requested key. Compare exits, statuses, coverage and qualified rows with the native census. Open a listed candidate with native `show` from its reported bundle and ID. Run the early-lookup form with `--omit-shared` on an unenrolled, a ready and a partial target. Check that each result differs from the listing without the option only by the absent shared consultation rows, with the same status, exit, bundles, candidates and findings, that JSON keeps an array of project rows only and that text ends the section with the omission line. Combine it with consumer, decision and expected-root options, and check that an unknown key or skill still exits 2. Compare tracked files, the index, HEAD, refs and Planning records before and after, excluding native lock files. |
 | Keyed check and governing references | Give a rule a `rule_refs` heading that does not exist. A keyed check that shortlists it returns `unresolved`, exit 1, no candidates and a `governing-reference` finding with the rule's bundle and ID and the heading. A keyed check for an unrelated decision stays `ready`, while `list` reports the bundle `invalid`. A duplicate YAML key and malformed frontmatter each yield a `check` finding with the owning `bundle` and, where known, `id`. |
 | Early lookup in ordinary work | Start Orchestrate and a managed Build or Verify recipient with an ordinary request. Put a held-out governing rule in a shared bundle outside the target tree and an unrelated rule under an unexpected in-tree path. Observe the separate enrollment lookup before target content reads, the declaring skill's strict check and the exact read of the governing rule. For a near miss the unrelated body stays unopened. Without the declaring skill the action waits. With an unavailable bundle, no listed candidate settles an open decision. Known and unenrolled paths keep their results. |
 | Rule-access recovery | Check tool calls and results, including shell searches and reads that return only excerpts. In an exercise with a recorded premature read, the actor reports the access and timing, then rechecks any affected decision through the validated route. A later correct lookup does not turn that trial into an unopened-rule observation. A name-only result does not establish a body read. |

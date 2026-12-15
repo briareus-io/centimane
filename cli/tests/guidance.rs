@@ -1365,6 +1365,197 @@ fn listing_filters_select_any_value_within_a_flag_and_all_flags() {
 }
 
 #[test]
+fn listing_omits_only_the_shared_consultation_rows() {
+    let fixture = Fixture::new();
+    fixture.write("team/consultations.md", consultations("SkillConsultations"));
+    fixture.write(
+        "team/custom.md",
+        rule("window-approval", "Window changes.", "Body.", ""),
+    );
+    let kinds = |data: &Value| -> Vec<String> {
+        data["consultations"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|row| row["source"]["kind"].as_str().unwrap().to_owned())
+            .collect()
+    };
+    let full = fixture.list("receiver", "", &[], 0);
+    let omitted = fixture.list("receiver", "", &["--omit-shared", "--omit-shared"], 0);
+    assert!(kinds(&full).contains(&"shared".to_owned()));
+    assert_eq!(kinds(&omitted), ["project"]);
+    for field in [
+        "status",
+        "target",
+        "bundles",
+        "candidates",
+        "instructions",
+        "findings",
+    ] {
+        assert_eq!(full[field], omitted[field], "{field}");
+    }
+    let project: Vec<_> = full["consultations"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|row| row["source"]["kind"] == "project")
+        .cloned()
+        .collect();
+    assert_eq!(omitted["consultations"], json!(project));
+    assert_eq!(
+        omitted.as_object().unwrap().keys().collect::<Vec<_>>(),
+        full.as_object().unwrap().keys().collect::<Vec<_>>()
+    );
+
+    // A decision filter selects as before; shared rows then drop out of the result.
+    let data = fixture.list(
+        "receiver",
+        "",
+        &["--omit-shared", "--decision", "acceptance-check"],
+        0,
+    );
+    assert_eq!(data["consultations"], json!([]));
+    assert_eq!(
+        data["candidates"],
+        full_filtered(&fixture, &["--decision", "acceptance-check"])
+    );
+    let data = fixture.list(
+        "receiver",
+        "",
+        &["--decision", "window-approval", "--omit-shared"],
+        0,
+    );
+    assert_eq!(kinds(&data), ["project"]);
+    // A consumer filter that only a shared skill satisfies leaves no consultation rows.
+    let data = fixture.list("receiver", "", &["--omit-shared", "--consumer", "build"], 0);
+    assert_eq!(data["consultations"], json!([]));
+    assert_eq!(
+        data["candidates"],
+        full_filtered(&fixture, &["--consumer", "build"])
+    );
+    let data = fixture.list(
+        "receiver",
+        "",
+        &["--omit-shared", "--consumer", "window-audit"],
+        0,
+    );
+    assert_eq!(kinds(&data), ["project"]);
+
+    // Validation still uses the full vocabulary: shared keys and skills stay valid.
+    fixture.list(
+        "receiver",
+        "",
+        &[
+            "--omit-shared",
+            "--decision",
+            "adoption",
+            "--consumer",
+            "adopt",
+        ],
+        0,
+    );
+    for args in [
+        &["--omit-shared", "--decision", "acceptance-chek"][..],
+        &["--omit-shared", "--consumer", "okf-feedback"],
+    ] {
+        fixture.list("receiver", "", args, 2);
+    }
+
+    // The check command does not accept the option.
+    let check = fixture
+        .command("receiver", "", &["--omit-shared"])
+        .output()
+        .unwrap();
+    assert_eq!(check.status.code(), Some(2));
+
+    // Text mode ends the consultation section with the omission line.
+    let text = fixture
+        .list_command("receiver", "", &["--omit-shared"])
+        .output()
+        .unwrap();
+    assert!(text.status.success());
+    let text = String::from_utf8(text.stdout).unwrap();
+    assert!(
+        text.contains(
+            "window-approval\n  window-audit · project guidance.team · /consultations · 1 candidate\n\
+             Shared consultations omitted\n\nCandidates\n"
+        ),
+        "{text}"
+    );
+    assert!(!text.contains(" · shared "), "{text}");
+    assert!(!text.contains("acceptance-check\n"), "{text}");
+
+    // An unenrolled target keeps its status with no rows.
+    let data = fixture.list("", "", &["--omit-shared"], 0);
+    assert_eq!(data["status"], "unenrolled");
+    assert_eq!(data["consultations"], json!([]));
+    let text = fixture
+        .list_command("", "", &["--omit-shared"])
+        .output()
+        .unwrap();
+    let text = String::from_utf8(text.stdout).unwrap();
+    assert!(
+        text.starts_with("Project guidance listing unenrolled for ")
+            && text.ends_with("\nConsultations\nShared consultations omitted\n"),
+        "{text}"
+    );
+
+    // Omission never turns a partial listing into a usable one.
+    fixture.write("team/bad.md", rule("acceptance-chek", "Typo.", "Body.", ""));
+    let partial = fixture.list("receiver", "", &["--omit-shared"], 1);
+    let full_partial = fixture.list("receiver", "", &[], 1);
+    assert_eq!(partial["status"], "partial");
+    for field in ["bundles", "candidates", "findings"] {
+        assert_eq!(partial[field], full_partial[field], "{field}");
+    }
+    assert_eq!(kinds(&partial), ["project"]);
+    let missing = fixture.list("missing-target", "", &["--omit-shared"], 1);
+    assert_eq!(missing["status"], "partial");
+    assert_eq!(missing["findings"][0]["code"], "target");
+    assert_eq!(missing["consultations"], json!([]));
+    // An unknown key in an incomplete scope stays a finding, not an invalid invocation.
+    fs::rename(fixture.path("team"), fixture.path("team-away")).unwrap();
+    let unknown = fixture.list(
+        "receiver",
+        "",
+        &["--omit-shared", "--decision", "window-approval"],
+        1,
+    );
+    assert_eq!(unknown["findings"][1]["code"], "unknown-decision");
+}
+
+fn full_filtered(fixture: &Fixture, args: &[&str]) -> Value {
+    fixture.list("receiver", "", args, 0)["candidates"].clone()
+}
+
+#[test]
+fn listing_help_describes_omit_shared() {
+    let output = Command::new(CENTIMANE)
+        .args(["guidance", "list", "--help"])
+        .output()
+        .unwrap();
+    let help = String::from_utf8(output.stdout).unwrap();
+    for text in [
+        "[--omit-shared]",
+        "leaves out only the shared consultation rows",
+        "remain known from the shared",
+        "candidates, bundles and findings are unaffected",
+        "Shared consultations omitted",
+    ] {
+        assert!(help.contains(text), "{text}: {help}");
+    }
+    let guidance = Command::new(CENTIMANE)
+        .args(["guidance", "--help"])
+        .output()
+        .unwrap();
+    assert!(
+        String::from_utf8(guidance.stdout)
+            .unwrap()
+            .contains("--omit-shared")
+    );
+}
+
+#[test]
 fn listing_keeps_healthy_rows_and_names_each_gap() {
     let fixture = Fixture::new();
     fs::rename(fixture.path("team"), fixture.path("team-away")).unwrap();

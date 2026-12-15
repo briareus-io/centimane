@@ -31,8 +31,9 @@ sources:
 Set `target` to the absolute checkout. Follow “Look up project decisions early” in
 {{resource:resources/procedures/project-guidance.md#look-up-project-decisions-early}}.
 Reuse a current startup listing from the native role. Confirmed absence of root `okf-catalog.yaml`
-also satisfies startup. Otherwise run `centimane guidance list --target "$target"` without filters
-as the first target inspection and wait for its result before opening the candidate or searching
+also satisfies startup. Otherwise run `centimane guidance list --target "$target" --omit-shared`
+without a consumer or decision filter as the first target inspection, with the procedure's fallback
+if the CLI rejects the option, and wait for its result before opening the candidate or searching
 the target. Use consumer `verify` for the shared consultations below.
 
 Then read the exact submitted candidate, contributors, obligations, configurations, assigned methods

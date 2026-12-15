@@ -45,11 +45,13 @@ turns. State the observed
 mismatch and what remains uncertain about its cause, then stop before checkout inspection,
 history lookup or dispatch.
 
-**Coordinate work in a target.** Take the target from the request or handoff, or confirm the checkout root without reading repository
-files. After any owner-authored entry needed to establish authority for the lookup, make
-`centimane guidance list --target "$target"` your first target inspection, using the absolute
-target root. Skip it only when you have established that its root catalog is absent. Wait for the
-result before opening other target files or doing a broad search. Do not guess enrolled roots
+**Coordinate work in a target.** Take the target from the request or handoff, or confirm the
+checkout root without reading repository files. After any owner-authored entry needed to establish
+authority for the lookup, make `centimane guidance list --target "$target" --omit-shared` your
+first target inspection, using the absolute target root. If the installed CLI rejects the option as
+unknown, the procedure below gives the fallback. Skip it only when you have established that its
+root catalog is absent. Wait for the result before opening other target files or doing a broad
+search. Do not guess enrolled roots
 from repository paths or open rule bodies to discover them. Follow “Look up project decisions early”
 in {{resource:resources/procedures/project-guidance.md#look-up-project-decisions-early}} for exclusions, the strict shortlist,
 and exact native reads. If a tool already returned rule content outside that route, use the

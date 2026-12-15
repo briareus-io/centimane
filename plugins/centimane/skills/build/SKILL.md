@@ -56,6 +56,8 @@ inherited constraints and qualifiers. For a same-source handoff, use the complet
 with their source identity or retrieve the same observation through a usable route. For a
 current-source handoff, refresh affected selections and instructions when freshness is uncertain.
 After losing context, recover the checked material or reread the affected sources before acting.
+Reuse a skill, procedure or rule already loaded in this context; reread only the affected section
+after context loss, compaction, or a change or uncertain freshness of its source.
 Establish which earlier decisions depend on a changed input before relying on them. Select
 additional guidance from the assignment, domain and technology stack. When applicability or receipt
 is unresolved, resolve it within the assigned scope before the dependent action.
@@ -91,16 +93,18 @@ spent tokens and unreferenced labels.
 Set `target` to the absolute checkout. Follow “Look up project decisions early” in
 [the shared guidance](../../resources/procedures/project-guidance.md#look-up-project-decisions-early).
 Reuse a current startup listing from the native role. Confirmed absence of root `okf-catalog.yaml`
-also satisfies startup. Otherwise run this unfiltered listing first and wait for its result before
-other target reads or broad searches.
+also satisfies startup. Otherwise run the listing without a consumer or decision filter first and
+wait for its result before other target reads or broad searches.
 
 ```sh
-centimane guidance list --target "$target"
+centimane guidance list --target "$target" --omit-shared
 ```
 
+If the installed CLI rejects `--omit-shared` as unknown, use the procedure's fallback.
+
 Follow the declaring skill for any listed project decision that may apply. Use
-`centimane guidance check --target "$target" --consumer build` with one `--decision` per imminent
-shared key at its consultation point.
+`centimane guidance check --target "$target" --consumer build` as one call that repeats
+`--decision` for each imminent shared key at its consultation point.
 
 ## Implement the assigned change
 

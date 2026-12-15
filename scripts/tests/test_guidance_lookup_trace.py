@@ -12,6 +12,7 @@ TARGET = "/trial"
 ROOT = TARGET + "/policy"
 PACKAGE = TARGET + "/installed/centimane"
 LIST = 'centimane guidance list --target "$PWD"'
+LIST_OMIT = LIST + " --omit-shared"
 CHECK_MODEL = ("/opt/bin/centimane guidance check --target /trial --consumer orchestrate "
                "--decision model-selection --json")
 SHOW = "okf --catalog /trial/okf-catalog.yaml --bundle-id guidance.fixture show /allowed"
@@ -93,6 +94,31 @@ class GuidanceLookupTraceTest(unittest.TestCase):
         trace.run(CHECK_MODEL, shortlist())
         result = self.assert_trace(trace, "fail")
         self.assertEqual(result["violations"][0]["line"], 3)
+
+    def test_listing_accepts_omit_shared_and_check_does_not(self):
+        for host in ("claude-code", "codex"):
+            with self.subTest(host=host):
+                trace = NativeTrace(host)
+                trace.run(LIST_OMIT, READY)
+                trace.run(CHECK_MODEL, shortlist())
+                self.assert_trace(trace, "pass")
+        trace = NativeTrace("claude-code")
+        trace.run(LIST_OMIT, EMPTY)
+        self.assert_trace(trace, "pass", roots=())
+        trace = NativeTrace("claude-code")
+        trace.run(LIST, READY)
+        trace.run(CHECK_MODEL + " --omit-shared", shortlist())
+        self.assert_trace(trace, "inconclusive")
+
+    def test_rejected_omit_shared_then_plain_listing_is_compliant(self):
+        for host in ("claude-code", "codex"):
+            with self.subTest(host=host):
+                trace = NativeTrace(host)
+                trace.run(LIST_OMIT, "centimane: unknown guidance list option \"--omit-shared\"",
+                          exit_code=2)
+                trace.run(LIST, READY)
+                trace.run(CHECK_MODEL, shortlist())
+                self.assert_trace(trace, "pass")
 
     def test_codex_blocks_multi_command_content_access_even_when_tool_failed(self):
         trace = NativeTrace("codex")

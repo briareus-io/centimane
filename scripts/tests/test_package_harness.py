@@ -315,6 +315,229 @@ class MaintainerPackageTest(unittest.TestCase):
                 ])
                 self.assertEqual(transcript.read_text(encoding="utf-8"), original)
 
+    def test_packaged_session_index_usage_reports_computed_volumes_without_private_text(self):
+        plugin = self.stage("session-usage") / "plugins/centimane"
+        index = plugin / "skills/review-sessions/scripts/session-index.py"
+
+        def usage(model, tokens, output, content):
+            return {"type": "assistant", "message": {
+                "id": "private-msg-1", "role": "assistant", "model": "private-model",
+                "usage": {"input_tokens": tokens[0], "cache_read_input_tokens": tokens[1],
+                          "cache_creation_input_tokens": tokens[2], "output_tokens": output},
+                "content": content}}
+
+        claude = [
+            usage("m", (3, 100, 10), 5, [{"type": "thinking", "thinking": "private thought"}]),
+            usage("m", (3, 100, 10), 40, [{"type": "text", "text": "hello"}]),
+            usage("m", (3, 100, 10), 40, [{"type": "tool_use", "id": "private-tool",
+                                           "name": "Bash", "input": {"command": "ls private"}}]),
+            {"type": "user", "message": {"role": "user", "content": [
+                {"type": "tool_result", "tool_use_id": "private-tool", "content": "x" * 50}]}},
+            {"type": "attachment", "attachment": {"type": "hook_success", "content": "private"}},
+            {"type": "attachment", "attachment": {"type": "private path/odd"}},
+            {"type": "system", "subtype": "compact_boundary"},
+            {"type": "assistant", "isSidechain": True, "message": {
+                "id": "private-msg-2", "role": "assistant", "usage": {
+                    "input_tokens": 1, "cache_read_input_tokens": 400,
+                    "cache_creation_input_tokens": 0, "output_tokens": 7},
+                "content": [{"type": "text", "text": "ab"}]}},
+        ]
+        codex = [
+            {"type": "session_meta", "payload": {"id": "private-id", "thread_source": "private"}},
+            {"type": "response_item", "payload": {
+                "type": "function_call", "name": "exec", "call_id": "private-call",
+                "arguments": "private args"}},
+            {"type": "response_item", "payload": {
+                "type": "function_call_output", "call_id": "private-call",
+                "output": "y" * 30 + " ...12 tokens truncated..."}},
+            {"type": "response_item", "payload": {
+                "type": "custom_tool_call", "name": "apply_patch", "call_id": "private-two",
+                "input": "private"}},
+            {"type": "response_item", "payload": {
+                "type": "custom_tool_call_output", "call_id": "private-two",
+                "output": [{"type": "text", "text": "abc"}, {"type": "text", "text": "de"}]}},
+            {"type": "event_msg", "payload": {"type": "token_count", "info": None}},
+        ]
+        for context, out, total_in, total_out in ((1000, 20, 1000, 20), (1500, 30, 2500, 50)):
+            payload = {"type": "token_count", "info": {
+                "last_token_usage": {"input_tokens": context, "output_tokens": out},
+                "total_token_usage": {"input_tokens": total_in, "cached_input_tokens": 7,
+                                      "output_tokens": total_out},
+                "model_context_window": 258000}}
+            codex.append({"type": "event_msg", "payload": payload})
+            if context == 1500:
+                codex.append({"type": "event_msg", "payload": payload})
+        codex.insert(-3, {"type": "compacted", "payload": {}})
+
+        for host, records in (("claude-code", claude), ("codex", codex)):
+            with self.subTest(host=host):
+                transcript = self.scratch / f"{host}-usage-private.jsonl"
+                original = "".join(f"{json.dumps(record)}\n" for record in records) + "{"
+                transcript.write_text(original, encoding="utf-8")
+                result = subprocess.run([
+                    sys.executable, index, "--host", host, "--usage", "--",
+                    transcript, self.scratch / "missing-private.jsonl",
+                ], check=True, capture_output=True, text=True)
+                self.assertEqual(result.stderr, "")
+                self.assertNotIn("private", result.stdout)
+                report = json.loads(result.stdout)
+                self.assertEqual(report["mode"], "usage")
+                found, missing = report["files"]
+                self.assertEqual(missing, {"input": 2, "status": "unavailable"})
+                self.assertEqual(found["status"], "partial")
+                self.assertTrue(found["partial_record_omitted"])
+                self.assertEqual(found["compactions"], 1)
+                if host == "claude-code":
+                    self.assertEqual(found["model_calls"], 1)
+                    self.assertEqual(found["context_tokens"],
+                                     {"first": 113, "peak": 113, "final": 113})
+                    self.assertEqual(found["cumulative_tokens"], {
+                        "input_tokens": 113, "cached_input_tokens": 100, "output_tokens": 40})
+                    self.assertEqual(found["calls"], [
+                        {"line": 1, "context": 113, "delta": 113, "output": 40},
+                    ])
+                    self.assertEqual(found["sidechain"], {
+                        "calls": 1, "peak_context": 401, "output_tokens": 7})
+                    self.assertEqual(found["tools"], {
+                        "Bash": {"calls": 1, "results": 1, "result_chars": 50}})
+                    self.assertEqual(found["largest_results"],
+                                     [{"line": 4, "tool": "Bash", "chars": 50}])
+                    self.assertEqual(found["attachments"]["hook_success"]["records"], 1)
+                    self.assertEqual(found["attachments"]["other"]["records"], 1)
+                    self.assertEqual(found["assistant_visible_output_chars"],
+                                     len("hello") + len('{"command": "ls private"}') + 2)
+                    self.assertEqual(found["sidechain_records"], 1)
+                else:
+                    self.assertEqual(found["model_calls"], 2)
+                    self.assertEqual(found["context_tokens"],
+                                     {"first": 1000, "peak": 1500, "final": 1500})
+                    self.assertEqual(found["cumulative_tokens"], {
+                        "input_tokens": 2500, "cached_input_tokens": 7, "output_tokens": 50})
+                    self.assertEqual([call["delta"] for call in found["calls"]], [1000, 500])
+                    self.assertEqual(found["tools"], {
+                        "apply_patch": {"calls": 1, "results": 1, "result_chars": 6},
+                        "exec": {"calls": 1, "results": 1, "result_chars": 56},
+                    })
+                    self.assertEqual(found["largest_results"][0],
+                                     {"line": 3, "tool": "exec", "chars": 56})
+                    self.assertEqual(found["truncated_results"], 1)
+                    self.assertEqual(found["context_window"], 258000)
+                    self.assertEqual(found["thread_source"], "other")
+                self.assertFalse(found["more_calls"])
+                self.assertEqual(transcript.read_text(encoding="utf-8"), original)
+
+        paged = subprocess.run([
+            sys.executable, index, "--host", "codex", "--usage", "--after-line", "8", "--",
+            self.scratch / "codex-usage-private.jsonl",
+        ], check=True, capture_output=True, text=True)
+        self.assertEqual([call["context"] for call in json.loads(paged.stdout)["files"][0]["calls"]],
+                         [1500])
+        rejected = subprocess.run([sys.executable, index, "--host", "codex", "--usage",
+                                   "--contains", "x", "--", self.scratch / "codex-usage-private.jsonl"],
+                                  capture_output=True, text=True)
+        self.assertNotEqual(rejected.returncode, 0)
+
+    def test_packaged_session_index_usage_resists_plausible_miscounts(self):
+        index = (self.stage("session-usage-edges")
+                 / "plugins/centimane/skills/review-sessions/scripts/session-index.py")
+
+        def run(host, records, *extra):
+            path = self.scratch / f"{host}-edge-private.jsonl"
+            path.write_text("".join(f"{json.dumps(record)}\n" for record in records),
+                            encoding="utf-8")
+            result = subprocess.run([sys.executable, index, "--host", host, "--usage", *extra,
+                                     "--", path], check=True, capture_output=True, text=True)
+            self.assertNotIn("private", result.stdout)
+            return json.loads(result.stdout)["files"][0]
+
+        def assistant(identity, tokens, content=(), **flags):
+            return {"type": "assistant", **flags, "message": {
+                "id": identity, "role": "assistant", "usage": {
+                    "input_tokens": tokens, "cache_read_input_tokens": 0,
+                    "cache_creation_input_tokens": 0, "output_tokens": 1},
+                "content": list(content)}}
+
+        zero = assistant("private-z", 0)
+        zero["message"]["usage"]["output_tokens"] = 0
+        uses = [{"type": "tool_use", "id": "t1", "name": "Read", "input": {}},
+                {"type": "tool_use", "id": "t2", "name": "Bash", "input": {}}]
+        claude = run("claude-code", [
+            assistant("a", 1000, uses),
+            assistant("s", 50000, isSidechain=True),
+            assistant("b", 1100),
+            zero,
+            {"type": "user", "message": {"role": "user", "content": [
+                {"type": "tool_result", "tool_use_id": "t2", "content": "x" * 5},
+                {"type": "tool_result", "tool_use_id": "t1",
+                 "content": [{"type": "text", "text": "y" * 100}]},
+                {"type": "tool_result", "tool_use_id": "t1", "content": {"odd": 1}},
+            ]}},
+        ])
+        self.assertEqual(claude["model_calls"], 2)
+        self.assertEqual(claude["context_tokens"], {"first": 1000, "peak": 1100, "final": 1100})
+        self.assertEqual([call["delta"] for call in claude["calls"]], [1000, 100])
+        self.assertEqual(claude["sidechain"], {"calls": 1, "peak_context": 50000,
+                                               "output_tokens": 1})
+        self.assertEqual(claude["zero_usage_records"], 1)
+        self.assertEqual(claude["tools"]["Read"]["result_chars"], 100)
+        self.assertEqual(claude["tools"]["Bash"]["result_chars"], 5)
+        self.assertEqual(claude["unparsed_results"], 1)
+
+        def count(identity, last, total=None, window=None):
+            info = {"last_token_usage": {"input_tokens": last, "output_tokens": 1}}
+            if total is not None:
+                info["total_token_usage"] = {"input_tokens": total, "output_tokens": 2}
+            return {"type": "event_msg", "payload": {"type": "token_count", "info": info}}
+
+        deduplicated = run("codex", [count(0, 1000, 1000), count(0, 1000, 2000),
+                                     count(0, 1000, 2000)])
+        self.assertEqual([call["context"] for call in deduplicated["calls"]], [1000, 1000])
+        self.assertEqual(deduplicated["cumulative_tokens"]["input_tokens"], 2000)
+        self.assertEqual([call["delta"] for call in deduplicated["calls"]], [1000, 0])
+
+        untotaled = run("codex", [count(0, 300), count(0, 500)])
+        self.assertEqual(untotaled["model_calls"], 2)
+        self.assertEqual(untotaled["cumulative_tokens"],
+                         {"input_tokens": 800, "cached_input_tokens": 0, "output_tokens": 2})
+
+        long_session = [count(0, 100 * number, 100 * number) for number in range(1, 66)]
+        first_page = run("codex", long_session)
+        self.assertTrue(first_page["more_calls"])
+        self.assertEqual(len(first_page["calls"]), 60)
+        later = run("codex", long_session, "--after-line", str(first_page["calls"][-1]["line"]))
+        self.assertFalse(later["more_calls"])
+        self.assertEqual(later["calls"][0], {"line": 61, "context": 6100, "delta": 100,
+                                             "output": 1})
+        self.assertEqual(later["context_tokens"]["first"], 100)
+
+        def item(kind, call_id, **fields):
+            return {"type": "response_item", "payload": {"type": kind, "call_id": call_id,
+                                                         **fields}}
+
+        names = [f"tool{number:02d}" for number in range(62)]
+        records = [item("function_call", f"c{number}", name=name)
+                   for number, name in enumerate(names)]
+        records += [item("function_call_output", f"c{number}", output="z" * (number + 1))
+                    for number in reversed(range(62))]
+        grouped = run("codex", records)
+        self.assertEqual(len(grouped["tools"]), 60)
+        self.assertEqual(grouped["tool_groups_omitted"], 2)
+        self.assertEqual(grouped["tools"]["tool61"]["result_chars"], 62)
+        self.assertNotIn("tool00", grouped["tools"])
+        self.assertEqual(grouped["largest_results"][0], {"line": 63, "tool": "tool61",
+                                                         "chars": 62})
+
+        shapes = run("codex", [
+            item("function_call", "a", name="followup_task"),
+            item("function_call", "b", name="send_message"),
+            item("function_call_output", "a", output={"output": "hello", "metadata": {}}),
+            item("function_call_output", "b", output={"weird": 1}),
+            item("custom_tool_call_output", "c", output=7),
+            item("function_call_output", "b", output=[{"type": "text", "text": "ab"}, {"x": 1}]),
+        ])
+        self.assertEqual(shapes["tools"]["followup_task"]["result_chars"], 5)
+        self.assertEqual(shapes["unparsed_results"], 3)
+
     def test_packaged_runner_revises_and_checks_actual_fixture_effects(self):
         package = self.stage("improvement") / "plugins/centimane/skills/orchestrate"
         runner = package / "scripts/improvement.py"

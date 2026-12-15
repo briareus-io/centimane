@@ -6,7 +6,8 @@ Use the repository that owns the decision. Set `target` to its absolute root, `c
 consulting skill's canonical ID, and `decision` to the key named by that skill. Honor any
 [early lookup](project-guidance.md#look-up-project-decisions-early) required by your skill or handoff.
 Use that lookup before broad inspection if enrolled roots are unknown. Consult before the affected
-action. Repeat `--decision` to batch imminent keys for the same consumer.
+action. Run one `check` for the same consumer and repeat `--decision` for every imminent key. Do not
+run one call per key or loop over the keys in a shell.
 
 Confirmed absence of `$target/okf-catalog.yaml` establishes no enrollment without either CLI.
 When the catalog exists, use the installed checker even if the catalog appears to enroll no
@@ -34,6 +35,11 @@ bundle and ID separately, with the target's catalog, and confirm the checked roo
 ```sh
 (cd "$target" && okf --catalog "$target/okf-catalog.yaml" --bundle-id "$bundle" show "$id")
 ```
+
+Reuse a rule body and governing passages already read in this context under the conditions for
+[reusing a checked result](project-guidance.md#refresh-a-checked-decision). Reread them after
+context loss, a relevant edit, an unexplained change, a handoff with uncertain freshness or a
+changed check result.
 
 Resolve required references with a successful native read of the exact qualified owning concept or
 an already authorized fallback. For a required heading, pass its full JSON path from the document

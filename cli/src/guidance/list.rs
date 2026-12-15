@@ -10,7 +10,7 @@ use rules::{Consultation, SHARED_RESOURCE};
 use std::path::Component;
 
 pub(super) const HELP: &str = "Usage: centimane guidance list --target <absolute-root> [--consumer <skill>]... [--decision <key>]...
-                          [--expect-root <id=absolute-directory>...] [--json]
+                          [--omit-shared] [--expect-root <id=absolute-directory>...] [--json]
 
 Browse the consultations and enrolled guidance rules of a target repository without a decision
 key. Shared consultations come from the decision table in this Centimane installation's
@@ -23,6 +23,12 @@ Repeat --consumer or --decision to select any of their values. Give both flags t
 that satisfy both. A requested key or skill that no declaration defines is an invalid invocation
 when every enrolled bundle was examined, and a finding otherwise.
 
+--omit-shared leaves out only the shared consultation rows. They remain known from the shared
+procedure, and project consultations, candidates, bundles and findings are unaffected. The text
+form ends the consultation section with the line \"Shared consultations omitted\". --consumer and
+--decision still select rows and are validated against the full vocabulary before the shared rows
+are dropped.
+
 Exit 0 is unenrolled or ready. Exit 1 is partial: validated rows from readable bundles stay
 listed and the findings name each gap. Exit 2 is an invalid invocation.
 
@@ -34,6 +40,7 @@ run centimane guidance check with the consulting skill and imminent decision key
 
   centimane guidance list --target /path/to/project --decision acceptance-check --json
   centimane guidance list --target /path/to/project --consumer build --consumer verify
+  centimane guidance list --target /path/to/project --omit-shared
 ";
 
 struct ListRequest {
@@ -42,6 +49,7 @@ struct ListRequest {
     decisions: BTreeSet<String>,
     expected: BTreeMap<String, PathBuf>,
     json: bool,
+    omit_shared: bool,
 }
 
 impl ListRequest {
@@ -61,6 +69,7 @@ impl ListRequest {
             decisions: shared.decisions,
             expected: shared.expected,
             json: shared.json,
+            omit_shared: shared.omit_shared,
         })
     }
 }
@@ -187,6 +196,8 @@ struct ListedCandidate {
 struct Listing {
     status: ListStatus,
     target: PathBuf,
+    #[serde(skip)]
+    omit_shared: bool,
     bundles: Vec<ListedBundle>,
     consultations: Vec<ListedConsultation>,
     candidates: Vec<ListedCandidate>,
@@ -378,7 +389,9 @@ fn list(request: &ListRequest) -> Result<Listing> {
     let mut consultations: Vec<ListedConsultation> = vocab
         .table()
         .iter()
-        .filter(|row: &&Consultation| decision_ok(&row.decision) && consumer_ok(&row.skills))
+        .filter(|row: &&Consultation| {
+            !request.omit_shared && decision_ok(&row.decision) && consumer_ok(&row.skills)
+        })
         .map(|row| ListedConsultation {
             decision: row.decision.clone(),
             skills: row.skills.clone(),
@@ -429,6 +442,7 @@ fn list(request: &ListRequest) -> Result<Listing> {
     Ok(Listing {
         status,
         target: scan.target,
+        omit_shared: request.omit_shared,
         bundles: scan.bundles.into_values().collect(),
         consultations,
         candidates,
@@ -1138,7 +1152,7 @@ impl Listing {
                 bundle.version.as_deref().unwrap_or("version unknown")
             )?;
         }
-        if !self.consultations.is_empty() {
+        if !self.consultations.is_empty() || self.omit_shared {
             writeln!(output, "\nConsultations")?;
         }
         let mut decisions: Vec<&str> = Vec::new();
@@ -1172,6 +1186,9 @@ impl Listing {
                     writeln!(output, "    {when}")?;
                 }
             }
+        }
+        if self.omit_shared {
+            writeln!(output, "Shared consultations omitted")?;
         }
         if !self.candidates.is_empty() {
             writeln!(output, "\nCandidates")?;

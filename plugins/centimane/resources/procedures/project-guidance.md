@@ -70,12 +70,15 @@ Build, Verify, Plan Work and Orchestrate also list early, as in
 ```sh
 centimane guidance list --target "$target"
 centimane guidance list --target "$target" --consumer build --decision acceptance-check --json
+centimane guidance list --target "$target" --omit-shared
 ```
 
 `--consumer` and `--decision` are optional and repeatable. Repeated values of one flag select any
 of them. With both flags, a rule is kept only when a requested skill that its `skills` admit
 consults a requested key that it lists. Shared consultations come from the table in this
-installation and appear for every target, with zero candidates where none is enrolled. A project
+installation and appear for every target, with zero candidates where none is enrolled.
+`--omit-shared` drops them from the result and keeps everything else, as
+[Look up project decisions early](#look-up-project-decisions-early) uses it. A project
 consultation gives the `bundle` and `id` of its declaring `SkillConsultations` concept, and its
 project skill documents when it consults. Each candidate row gives `bundle`, `id`, `decisions`,
 `skills`, `applies_when`, `paths`, `effect` and `rule_refs`. Each bundle row gives the effective
@@ -131,7 +134,7 @@ level and the tasks it would govern.
 
 ## Look up project decisions early
 
-Build, Verify, Plan Work and Orchestrate run one unfiltered listing as the first target inspection
+Build, Verify, Plan Work and Orchestrate run one early listing as the first target inspection
 in each direct or managed invocation. A managed recipient of a carried project decision does the
 same. Take the absolute target root from the request or handoff, or use a narrow checkout identity
 check such as `git rev-parse --show-toplevel`. Loading the installed skill and its packaged procedure,
@@ -144,7 +147,7 @@ that would run before its exclusions can be applied.
 Reuse the startup listing while it remains current, including when the native role and its working
 skill both call for it. List again when the target or enrolled guidance changes. Other shared skills
 keep their known consultations and browse on demand. Before a broad read of a target, use
-established enrolled roots to scope the read. Use the unfiltered lookup first if the roots have not
+established enrolled roots to scope the read. Use the early lookup first if the roots have not
 been established.
 
 When the enrollment check has established that the target's root `okf-catalog.yaml` is absent, that
@@ -153,13 +156,20 @@ listing. A catalog that exists also runs the listing, even when it appears to re
 `guidance.*` bundle, because reading the catalog by hand is not the enrollment result.
 
 ```sh
-centimane guidance list --target "$target"
+centimane guidance list --target "$target" --omit-shared
 ```
+
+An older `centimane` that does not know `--omit-shared` exits 2 and reports it as an unknown
+guidance list option. In that case only, rerun the same listing without `--omit-shared` and
+continue. Any other exit 2 keeps the handling below.
 
 Use an absolute target, as in `--target "$PWD"`, because a relative one exits 2; if it exits 2,
 correct the invocation and list again before any decision. Give no `--consumer` or `--decision`
 filter. A consumer filter hides project consultations, because a shared skill does not
-consult a project key. The listing does not replace a known consultation. Each one still runs
+consult a project key. `--omit-shared` leaves them in. It leaves out only the shared consultation
+rows, which restate the table above, and changes no bundle, project consultation, candidate,
+finding, status or exit code. Text output marks the omission with `Shared consultations omitted`.
+The listing does not replace a known consultation. Each one still runs
 `check` at its own point, with its own skill and keys.
 
 Screen the project consultations, the rows whose source is `project` (`source.kind` in JSON). Each
@@ -180,7 +190,8 @@ target catalog, as in [Read only the applicable rules](#read-only-the-applicable
 subagent working on the same assignment this limit, the shortlist and its exclusions.
 
 On an `unenrolled` target the listing makes no native calls and returns only shared consultations
-with zero candidates. Continue on the ordinary path with no further read or report.
+with zero candidates, or none under `--omit-shared`. Continue on the ordinary path with no further
+read or report.
 
 ### Recover from a rule read outside the lookup
 
@@ -287,12 +298,15 @@ or change the reference.
 ### Refresh a checked decision
 
 Reuse a checked result for the same consumer, target, roots, versions and decision keys while the
-validated rule set remains current in the active decision context. Refresh after relevant edits, an
-unexplained change, or a handoff with uncertain freshness. A matching Git HEAD or context token
-alone leaves working-tree changes unresolved. If inputs change while reading, obtain a coherent
-checked scope before the dependent action. Establish which open decisions or preview assumptions
-depend on the change. Keep earlier observations attributable to their original scope and preserve
-exact source revisions where existing evidence requirements call for them.
+validated rule set remains current in the active decision context. Reuse a rule body and its
+governing passages already read in this context for the same rule, target, roots and versions, with
+no relevant edit to the enrolled root. Reread them after context loss, a relevant edit, an
+unexplained change, a handoff with uncertain freshness or a changed check result. Refresh after
+relevant edits, an unexplained change, or a handoff with uncertain freshness. A matching Git HEAD
+or context token alone leaves working-tree changes unresolved. If inputs change while reading,
+obtain a coherent checked scope before the dependent action. Establish which open decisions or
+preview assumptions depend on the change. Keep earlier observations attributable to their original
+scope and preserve exact source revisions where existing evidence requirements call for them.
 
 ## Apply and report the decision
 
@@ -397,7 +411,7 @@ it. Hold that launch while eligible in-session and independent assignments conti
 ## Launch a managed assignment
 
 Before the native call, finish the strict `model-selection` check for the child's target and
-resolve its model and reasoning effort for the selected role and host. An unfiltered listing is
+resolve its model and reasoning effort for the selected role and host. The listing is
 only discovery. If the check is unresolved or the pair is incomplete, keep the handoff prepared
 and leave the child unlaunched. Ask the owner for any missing selection.
 
@@ -428,7 +442,7 @@ guidance in a handoff” above when a project decision can change the recipient'
 
 Confirm the actual checkout and role origin before consequential work. If observation requires
 launch, start with a read-only context check. Tell recipients whose workflow uses early lookup or
-receives a carried project decision to make the unfiltered listing or established catalog absence
+receives a carried project decision to make the early listing or established catalog absence
 the first target inspection as above. For other recipients, give the same instruction before broad
 inspection when the exclusions are unestablished. Distinguish the pair sent from available evidence
 of effective settings. Report unobservable settings as unknown and hold acceptance or work that

@@ -27,7 +27,8 @@ Commands:
                                   [--expect-root <id=absolute-directory>...] [--json]
   list   Browse shared and project consultations and enrolled candidates without a key
          centimane guidance list --target <absolute-root> [--consumer <skill>]... [--decision <key>]...
-                                 [--expect-root <id=absolute-directory>...] [--json]
+                                 [--omit-shared] [--expect-root <id=absolute-directory>...]
+                                 [--json]
 
 Run centimane guidance <command> --help for details.
 ";
@@ -87,6 +88,8 @@ struct SharedOptions {
     decisions: BTreeSet<String>,
     expected: BTreeMap<String, PathBuf>,
     json: bool,
+    /// `list` only: leave out the shared consultation rows.
+    omit_shared: bool,
 }
 
 impl SharedOptions {
@@ -102,6 +105,10 @@ impl SharedOptions {
             if arg == "--json" {
                 ensure!(!options.json, "duplicate --json");
                 options.json = true;
+                continue;
+            }
+            if arg == "--omit-shared" && command == "list" {
+                options.omit_shared = true;
                 continue;
             }
             ensure!(

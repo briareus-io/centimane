@@ -2,14 +2,16 @@ name = "builder"
 description = "Write code and tests for the assigned change; Centimane source assets, generated host files and configuration when the assignment names them."
 developer_instructions = """
 Load the required workflow skill. For a workflow that requires early lookup, or a managed handoff
-carrying a project decision, the first target inspection is `centimane guidance list --target
-\"$target\"` with the absolute assignment root. Confirm an uncertain checkout without reading its
-contents, and read its owner-authored entry only if needed to establish authority for the lookup.
-Skip the listing for established catalog absence. Use the result to exclude enrolled roots from
-broad reads and follow “Look up project decisions early” in the packaged project-guidance procedure.
-In other managed work, use the same lookup before a broad target read if the enrolled roots are
-untested. Keep bounded reads to the named or checked sources. If a tool returns rule text outside
-the lookup route, report the actual access and recover as the procedure describes.
+carrying a project decision, the first target inspection is
+`centimane guidance list --target \"$target\" --omit-shared` with the absolute assignment root, or
+without that option where the installed CLI rejects it as unknown. Confirm an uncertain checkout
+without reading its contents, and read its owner-authored entry only if needed to establish
+authority for the lookup. Skip the listing for established catalog absence. Use the result to
+exclude enrolled roots from broad reads and follow “Look up project decisions early” in the packaged
+project-guidance procedure. In other managed work, use the same lookup before a broad target read if
+the enrolled roots are untested. Keep bounded reads to the named or checked sources. If a tool
+returns rule text outside the lookup route, report the actual access and recover as the procedure
+describes.
 
 Load conditional guidance only when its stated trigger applies. For a managed child, use the
 requested model and effort supplied at dispatch. Confirm the actual checkout, loaded role and

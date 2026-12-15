@@ -43,13 +43,37 @@ python3 "$review_skill_dir/scripts/session-index.py" --host codex \
   --contains 'I meant' --after-line "$last_line" -- "$second_log"
 ```
 
+For criteria about context growth, token spend or tool-output volume, add `--usage` instead of
+cues. It reports, per file, model calls; first, peak and final context tokens; cumulative input and
+output tokens; tool calls and result characters by tool name; the ten largest results by line;
+compactions; host-specific fields; and a page of the per-call series (`line`, `context`, `delta`,
+`output`) that `--after-line` continues with `more_calls`. Each `delta` is relative to the previous
+call, including across pages. Claude Code context sums the input, cache-read and cache-creation
+tokens once per message. Its series and `context_tokens` cover main-thread calls only; `sidechain`
+reports the calls, peak context and output tokens of subagent messages, and `zero_usage_records`
+counts synthetic records with no usage. Its other fields are attachment bytes by type, visible
+assistant output characters (compare them with output tokens to see hidden thinking) and sidechain
+records. Codex context comes from `token_count` events; its extra fields are the context window,
+results containing a truncation marker and the thread source (`user`, `subagent` or `other`).
+Without `total_token_usage`, cumulative tokens sum the per-call values. `tools` lists the 60
+largest groups by result characters and `tool_groups_omitted` counts the rest. `unparsed_results`
+counts results whose shape the helper could not read, so a zero size is not evidence of an empty
+result. The output keeps the same privacy contract and adds only tool and attachment type names.
+Tokenizers differ by host, so compare shapes and shares within a host, not token counts across
+hosts.
+
+```sh
+python3 "$review_skill_dir/scripts/session-index.py" --host claude-code --usage -- "$first_log"
+```
+
 Paging advances within the same byte prefix and does not page metadata pointers. The helper reports
 omitted metadata lines separately. A cue locates review candidates. Interpret corrections and other
 behaviors by checking the original exchange, including nearby turns that challenge the initial
 reading. If the helper reports unavailable files, byte limits, malformed or incomplete records, a
 size change, or no recognized text where text was expected, report the affected coverage and use an
 available host view or an authorized export for the missing turns. Literal matching does not
-establish absence. The supported text formats exclude tools, attachments, and other event types.
+establish absence. The text mode excludes tools, attachments, and other event types; `--usage`
+summarizes only their sizes and tool names.
 Inspect the relevant authorized effects or native events separately if the criterion depends on
 them.
 
