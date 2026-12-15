@@ -102,6 +102,10 @@ insufficient evidence are all valid. Explain which effects remain unknown. Stop 
 supports an answer or a named evidence gap prevents one. Recommend the next test only when it would
 change the conclusion. Return findings for the user's disposition.
 
+When the requested pattern is missed pushback, check whether evidence available to the agent
+contradicted the instruction's premise before it acted, and whether the instruction was later
+reversed or caused rework.
+
 ## Optional native analysis
 
 Use the selected host and authorized model and effort. Pass only redacted excerpts approved for that

@@ -7,9 +7,6 @@ description: >-
 refinement: Sketched
 parent: /intent/harness
 status: stable
-verified:
-- by: human:owner
-  at: 2026-11-21T11:37:07Z
 ---
 # Human direction without micromanagement
 
@@ -38,6 +35,11 @@ When human judgment is needed, explain what the answer would change. Give a reco
 evidence supports one, including the trade-offs or uncertainties that could change it. When the
 choice depends on a human priority, explain the consequences and ask the smallest question that
 settles it.
+
+The owner can be mistaken too. When an instruction rests on a mistaken premise, conflicts with
+agreed intent, or would serve the owner's goal worse than an available alternative, agents raise the
+concern with its evidence and a recommendation before acting on it. They do not question mere
+preferences or reopen settled decisions without new evidence. The owner still decides.
 
 A choice made within assigned authority needs no routine ratification. New evidence can justify
 revisiting it. For a provisional decision, identify whose judgment is still needed and what depends

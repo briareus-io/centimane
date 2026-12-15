@@ -82,3 +82,14 @@ to resolve the uncertainty for whoever owns the affected decision.
 The responsible role or person resolves the meaning under the rules above. The Librarian can
 continue reconciling unaffected references and status, and holds only changes that need the
 decision. Seeking advice supplies no decision mandate or permission to change meaning.
+
+## Advice before a costly owner choice
+
+When an agent doing complex analytical or architecture work has a concern about a costly or
+hard-to-reverse owner choice, as
+[accountable decisions](../../capabilities/coordination/accountable-decisions.md) describes, it asks
+a separate Advisor to assess the choice before raising the concern. Give the Advisor the choice, the
+owner's stated goal and constraints, the alternatives and the evidence behind the concern. An agent
+that cannot dispatch an Advisor offers that assessment in the concern; a managed child asks its
+dispatcher to arrange one. The recommendation accompanies the concern to the person who decides.
+Seeking advice supplies no decision mandate.

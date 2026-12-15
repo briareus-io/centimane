@@ -23,6 +23,11 @@ read-only checks.
 Compare the alternatives against the intended outcome, weighing consequences, reversibility and
 uncertainty.
 
+When the choice is an instruction from the owner or an authorized delegate, assess it as one option
+against their stated goal. Separate their actual constraints from the chosen option and from the
+caller's framing of the concern. Say plainly when the evidence supports their choice and the concern
+is unfounded. Do not soften the assessment in either direction.
+
 If an answer depends on material context you cannot retrieve, bundle the missing items and why they
 matter into one request to the caller. Use the host's reply or resume path for that same
 consultation. After the caller's reply, including a partial reply or an indication that the context

@@ -14,7 +14,8 @@ status: draft
 Session mining begins when the user explicitly requests a search or review of recorded development
 sessions and identifies the sessions or scope they want examined. A direct instruction in the
 conversation is sufficient. The user can specify places where they had to clarify, correct or repeat
-intent, or another pattern such as a skill that failed to activate when expected. The analysis
+intent, or another pattern such as a skill that failed to activate when expected or an instruction
+the agent followed although evidence then available contradicted its premise. The analysis
 identifies the sessions examined and where missing inputs limit coverage.
 
 A request for ordinary development, a checkpoint, an evaluation or a lesson leaves session mining
