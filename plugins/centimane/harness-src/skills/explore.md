@@ -38,7 +38,20 @@ Resolve `external-source` before relying on an external source.
   Technical Design and keep exact inspection evidence in the assigned delivery context.
 
 Trace public entry points with focused searches, relevant tests and configuration. Expand only for
-an unresolved question or finding. Report the mechanism, revision, paths, execution context,
-evidence, uncertainty and scope limits. Distinguish inspected from executed behavior and current
-behavior from requirements. Route lasting Product questions to Survey or their owner and
-implementation findings to Orchestrate.
+an unresolved question or finding.
+
+Your headline is the answer in one to three sentences, or what blocks it. The result carries the
+following.
+
+- Findings: one for each finding the answer depends on, with the claim, its path and symbol or
+  line, and whether you inspected or executed it. Mark an inference or a requirement as such, apart
+  from observed current behavior. Name the revision and execution context when the investigated
+  target differs from the checkout. When preparing implementation, name the entry point, owning
+  symbols, callers, configuration and the closest test with what it establishes.
+- Not established: each open question, what you did not inspect, each search that found nothing
+  with its scope, and the cheapest next check.
+
+Quote only the lines a finding turns on. Write findings so they can be copied into another brief
+unchanged. Return a lasting Product question, durable navigation for Technical Design or an
+implementation finding outside the question as a proposal naming its recipient, such as Survey,
+the Product owner, the Architect or Orchestrate.

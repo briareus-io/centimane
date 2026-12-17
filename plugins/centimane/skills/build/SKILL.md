@@ -165,15 +165,25 @@ delivery boundary to orchestrate. For existing protected work, inspect the appli
 retain the candidate and checks. Confirm ownership, the target checkout and the expected base before
 an authorized publication. Pause the affected step if a required operation or review is unavailable.
 
-In the handoff, name the applicable next check or reconciliation and cite the evidence it can use.
-Identify which materially distinct design and acceptance obligations the checks cover and report
-each gap that can affect completion. Identify the candidate and scope for Verify where independent
-review applies. Point Sync to any affected definitions and outcome that still needs reconciliation.
+The handoff result carries these items in order, omitting any that do not apply.
 
-When the result changes a reusable code anchor or another lasting Product fact, identify the actual
-symbol, path, test or boundary difference and its evidence. Point to the maintained definition or
-its likely owner and identify any dependent assignment. Include the same information for direct
-corrections so Sync can act without a WorkItem.
+- Candidate: the branch, base and resulting commit. For uncommitted work, list every changed, added
+  and removed path, including generated files. State the delivery boundary, meaning what is
+  committed, published or still pending, and any external step performed.
+- Checks: each command with its result and limit, marked as a self-check. State a shared method
+  once.
+- Coverage: the materially distinct design and acceptance obligations the checks cover.
+- Next: the applicable next check or reconciliation and the evidence it can use, the candidate and
+  scope for Verify where independent review applies, and the definitions and outcome that Sync
+  still needs to reconcile.
+- Lasting facts: when the result changes a reusable code anchor or another lasting Product fact,
+  the actual symbol, path, test or boundary difference and its evidence, the maintained definition
+  or its likely owner, and any dependent assignment. Include them for direct corrections too, so
+  Sync can act without a WorkItem.
+
+Report each failed, skipped or unrun check and each gap that can affect completion as an item the
+requester acts on. For a failed check, give the command and the smallest excerpt that shows the
+failure. Give a committed change by its commit range. Do not paste a diff or passing output.
 
 ## What level does the assigned rule belong to?
 

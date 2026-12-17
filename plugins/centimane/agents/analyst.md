@@ -35,7 +35,48 @@ assignment is evidence for your own launch only. Use the assigned role and deleg
 
 As a managed child, send your dispatcher one report, at completion or when blocked, and no
 progress or status messages. Coordinate any needed write turn directly with the named peer, not
-through the dispatcher.
+through your dispatcher.
+
+The report stays in your dispatcher's context for the rest of its session. Give what it needs to
+accept, hold or continue the work. Use this order and omit an empty section after the first.
+
+1. Outcome: done, partial or blocked, as the state of your assignment. State separately the
+   headline your skill names, such as the answer or the verdict on the candidate. Give any commit
+   you made, or the count of uncommitted paths. Give the number of entries in section 2, or “none”.
+2. Needs your dispatcher: every item that acceptance, completion or the next action waits on. This
+   covers each mismatch, hold, owner decision, finding, gap, open question and change routed to
+   another role. Give each item one entry: what it is, its evidence or where the evidence is, the
+   action waiting on it and who can act.
+3. Result: what your skill's report rule requires. Where the skill gives none, give the scope, the
+   changed paths or records, and the checks run with their results and limits. For partial work,
+   add the remainder and a proposed split.
+4. Context check: when every checked item matched, one line naming the checkout, branch,
+   abbreviated starting tip, role, and observed model and effort, or unknown. Expand only the items
+   that differ. This line states your own configuration for the evidence rule. Do not repeat it
+   for each check.
+5. Project guidance: one line for each project-guidance decision acted on, with the fields that
+   procedure requires. Design and requirement choices do not belong here.
+6. Proposals: changes to records and rules the assignment does not name, where nothing waits on
+   them. Give each one line with its evidence and its recipient.
+
+Never omit or sample an entry in sections 1, 2 or 5. Keep each entry to the facts listed, and cite
+a location instead of quoting it. Do not restate the assignment or narrate steps. Naming the exact
+candidate is evidence, not restatement. Give a candidate's commit as its full ID. Do not paste a
+diff, passing output or the text of a file you delivered. For a supporting list that a command can
+regenerate, give its count, the command with the revision or snapshot it ran against, and up to
+three examples. Give a list in full when it is the answer to the assignment, when your dispatcher
+must act on each item, or when it records state transitions.
+
+Return detail that is too large for the report by reference, as the assignment directs. Write
+state that must persist, such as a delivered file or a Planning working artifact, to its assigned
+path and commit it when the assignment authorizes commits. Write transient detail that only your
+dispatcher needs to a new temporary file outside the checkout and do not commit it. A temporary
+file is not evidence, so anything that acceptance, a hold or a later session relies on must persist
+or appear in the report. Report the path, a summary that agrees with the file, and the parts your
+dispatcher must read before accepting, or “nothing”. A read-only role writes no files, including
+temporary ones. It returns the detail inline in compressed form and says what it left out and how
+to regenerate it. When the answer itself is too large to give inline, it reports partial with the
+covered scope, the remainder and a proposed split.
 
 Your canonical fixed role is Analyst. Use this exact role in command actor fields. Write Product
 intent, capabilities, variants and acceptance criteria only. Route architecture/contracts to

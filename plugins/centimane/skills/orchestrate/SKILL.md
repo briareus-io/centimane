@@ -309,8 +309,8 @@ the affected action. Refresh uncertain inputs and tell affected assignees what c
 
 Keep the brief fitted to the next decision: outcome, authorized writes, checks, holds and pair.
 Point to the selected WorkItem or exact source sections when the recipient can retrieve the required
-observation. Ask for a compact return with the exact candidate, check outcomes, open findings,
-limits and next action. Link to supporting detail in the existing evidence when needed.
+observation. Ask for the managed-child report and say where large detail goes, as “Launch a
+managed assignment” describes. Link to supporting detail in the existing evidence when needed.
 
 Continue eligible work first. When only returns remain, in Claude Code rely on the completion
 notification. In Codex wait for children with `wait_agent`, not `sleep` or another timer, using a
@@ -376,6 +376,19 @@ broader effects; an inactive process or missing response alone does not authoriz
 Reconcile the actual Git candidate and outstanding findings with existing handoff and Planning
 evidence. Use that state to continue eligible work without duplicating active assignments or
 replaying effects already known to have occurred.
+
+When another orchestrator dispatched you, your report replaces your contributors' reports, which
+your dispatcher never sees. Your headline is the count of assignments in each state. The result
+gives one line for each assignment you arranged, with the WorkItem or action, the role, the
+effective pair where it differs from the requested one, the exact candidate, the check or review
+outcome with its producer and checker, and its state: accepted, held, open or not started. Do not
+forward or quote a contributor's report. Report each contributor's mismatch, hold, open finding,
+verification limit and unknown effect as an item your dispatcher acts on. Then state each commit
+you made with the verified candidate it matches, the Planning records and statuses you changed, and
+everything still live, such as running contributors, claims, pending native writes and external
+actions, or “nothing live”. Report while a contributor you launched is still running only when you
+are blocked, and list it as live. Give the next action with its readiness. At rollover, return the
+remainder and a proposed split to your dispatcher instead of a prompt for the user.
 
 For independent reviews, including a single perspective, read
 `references/procedures/independent-review.md`. For selected skill evaluations, read

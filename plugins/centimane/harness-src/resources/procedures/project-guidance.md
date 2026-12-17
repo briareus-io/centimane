@@ -259,14 +259,15 @@ the current role and assignment lack. Work that the decision cannot affect conti
 describe a rule's effect or an apparent conflict only as unvalidated information, and record no
 finding, fix request or verdict on its basis until the declaring skill's check is `ready`.
 
-In the final report, even a brief one, name for each project decision acted on its declaring
-skill, the declaration copied exactly as `<bundle> <ID>` from its project consultation row in the
-listing, its `source` bundle and ID, whether the decision was applied or held, the strict check
-status, each applied or held rule's bundle, ID, effect and governing passage, and the resulting or
-waiting action. For example: declaring skill `retention-review`, declaration `guidance.team
-/skills/retention-review`, check `ready`; rule `guidance.team` `/privacy/customers`, obligation,
-“Retention”, applied before the export edit. A listing with no candidate that could govern the
-work needs no announcement.
+In the final report, even a brief one, name for each project decision acted on its declaring skill,
+the declaration copied exactly as `<bundle> <ID>` from its project consultation row in the listing,
+its `source` bundle and ID, whether the decision was applied or held, the strict check status, each
+applied or held rule's bundle, ID, effect and governing passage, and the resulting or waiting
+action. Cite the passage by its heading or location without quoting it. Report a decision that
+governed several launches once, with every field, and name the assignments it covered. For example:
+declaring skill `retention-review`, declaration `guidance.team /skills/retention-review`, check
+`ready`; rule `guidance.team` `/privacy/customers`, obligation, “Retention”, applied before the
+export edit. A listing with no candidate that could govern the work needs no announcement.
 
 ### Act on a partial listing
 
@@ -468,8 +469,13 @@ stop at its last checked boundary when it cannot complete and check the remainin
 session, and to return the delivered scope, the remainder and a proposed split. Tell it to return
 changes to other Planning records, and any rule the assignment does not name, as proposals with
 evidence instead of writing them. Ask the child to report once, at completion or when blocked, and
-to include its initial context check in that report unless a mismatch blocks the work. Use “Carry
-guidance in a handoff” above when a project decision can change the recipient's action.
+to include its initial context check in that report unless a mismatch blocks the work. When the
+work can produce detail too large for the report, state where it goes. Name an assigned path, and
+whether to commit it, for state that must persist. Otherwise allow a temporary file outside the
+checkout, or ask for the detail inline. A read-only role always reports inline. When a verification
+feeds completion, name the persistent path for its evidence. When a proposal will await owner
+approval, name where it persists. Use “Carry guidance in a handoff” above when a project decision
+can change the recipient's action.
 
 Confirm the actual checkout and role origin before consequential work. If observation requires
 launch, start with a read-only context check. Except for Advisor, tell recipients whose workflow

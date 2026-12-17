@@ -84,7 +84,17 @@ with the governing definitions and identify unresolved decisions that affect dep
 
 When the design supports execution, point to the first implementable slice and its governing checks.
 Route it to Plan Work when coordination is needed or to Orchestrate for a clear, bounded direct
-correction. Identify any choice that still prevents dependent work.
+correction.
+
+The result names each Product concept you created or changed by path, with its review state,
+maturity and one line on what changed in meaning. Leave the design text in the concept. Give the
+affected consumers by count, naming any left unprotected or unsynced, the first implementable slice
+with its governing checks and route, and any user meaning returned to Elicit. Report each choice
+that still prevents dependent work as an item the requester acts on, with the question, the options
+and their consequences, your recommendation, who decides and what waits on it. Persist a proposal
+that awaits owner approval as a draft Product concept when the bundle's review state can mark it
+unapproved, and otherwise in the assigned Planning working artifact. When the assignment authorizes
+neither write, report the missing destination as an item the requester acts on.
 
 Before changing a shared contract, inspect affected consumers and coordinate protection and sync.
 For an existing protected publication, respect its outstanding requirements; native

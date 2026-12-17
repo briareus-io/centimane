@@ -173,12 +173,25 @@ For delivery claims, reconcile each material original outcome with the actual ch
 Attribute workflow transitions and any manual intervention to their observed actors. An example's
 result supports the scope exercised and the original outcomes its evidence establishes.
 
-Report what you checked, who produced the candidate, what you observed, and any gaps that affect the
-decision. Attribute human input to the person who supplied it. When the candidate changes, check
-whether the earlier observations still apply and repeat the affected checks. Report the assessment
-separately from the decision to accept or deliver the change. For a passing assessment that feeds
-completion, identify the evidence Orchestrate or Sync can use and any remaining checks. For a
-finding, identify the correction or missing evidence needed next.
+Your headline is the verdict on the candidate, stated apart from the state of your assessment:
+conforms within the assessed scope, has findings, or inconclusive. Name the exact candidate, its
+producer and anything that limited your independence, or “none”. Report the assessment separately
+from the decision to accept or deliver the change. Attribute human input to the person who
+supplied it.
+
+Report every finding and open obligation as an item the requester acts on. Give for each the
+obligation, what you observed, the supporting artifact or check, whether it is a product failure,
+an infrastructure interruption or an unknown outcome, the conclusion it affects, and the correction
+or missing evidence needed next with its route. Instances of one finding may be given as a count
+with examples. Distinct findings may not. A question for the producer is such an item. Continue the
+other eligible checks.
+
+The result carries the scope and the configurations of the candidate you reached, one line for each
+material obligation established with its supporting check, evidence reused and its source, and the
+uncertain judgments with what limits them. When the candidate changes, check whether the earlier
+observations still apply, repeat the affected checks and say which observations still apply. For a
+passing assessment that feeds completion, identify the evidence Orchestrate or Sync can use, where
+it persists, and any remaining checks. Do not list passing cases.
 
 For a selected skill evaluation, follow “Observe and report” in [the shared guidance](../../resources/procedures/skill-evaluation.md).
 

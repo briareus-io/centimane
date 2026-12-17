@@ -153,9 +153,18 @@ editions, contracts or saved queries and when explaining coverage.
 
 ## Answer and hand off
 
-Cite the exact bundle and concept or file and heading, with the revision or package when it affects
-the answer. Distinguish agreed intent, recorded implementation status and observations. State
-material limits and keep the work read-only. Route deeper code investigation to Explore,
+Your headline is the answer. Cite the exact bundle and concept or file and heading, with the
+revision or package when it affects the answer. Distinguish agreed intent, recorded implementation
+status and observations. The result carries the following, by route.
+
+- Lookup: the citation and the kind of claim it supports.
+- Population: the count, the examined scope and snapshot, whether the scan and paging were
+  complete, any unavailable bundle, and the query.
+- Readiness: what can proceed, what needs a decision or check first, and who can resolve it.
+- Audit: as the audit procedure's report section states.
+
+Always state coverage limits and the scope of any absence claim. Give the query and scope as the
+method. Keep the work read-only. Route deeper code investigation to Explore,
 requirements to Elicit, architecture to Refine, execution changes to Plan Work and broad
 reconciliation to Sync. For an optional example, consult
 [the shared guidance](../../resources/procedures/handoffs.md). Reuse it while current.

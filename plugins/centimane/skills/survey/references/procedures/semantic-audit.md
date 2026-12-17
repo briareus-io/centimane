@@ -73,10 +73,11 @@ exception as unconfirmed.
 
 ## Report and handoff
 
-Report the questions, selected bundles and snapshots, methods, examined scope and coverage gaps. For
-each material finding, give the classification, claim locations and sources, applicability,
-consequence, uncertainty and specific evidence or decision needed. Include compatible distinctions
-that matter to the request. Identify who can make any correction and request Explorer investigation
-when actual code behavior needs evidence. Return findings read-only to the requester. Record
-changes, holds, approvals, host evaluation and independent verification remain with their authorized
-roles and procedures.
+Report the selected bundles and snapshots, the examined scope and the coverage gaps. State a
+question only where you narrowed or interpreted it. Report every contradiction and unknown in full,
+with its classification, claim locations and sources, applicability, consequence, uncertainty and
+the specific evidence or decision needed. Give each compatible distinction that matters to the
+request one line, and comparisons that agreed as a count with their scope. Identify who can make any
+correction and request Explorer investigation when actual code behavior needs evidence. Return
+findings read-only to the requester. Record changes, holds, approvals, host evaluation and
+independent verification remain with their authorized roles and procedures.

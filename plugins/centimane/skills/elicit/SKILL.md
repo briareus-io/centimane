@@ -143,6 +143,17 @@ plausible wrong outcome the criterion should reject.
 Preserve draft/review state and distinguish agreed target from implementation evidence. When the
 outcome and criteria are settled, identify the technical decision Refine can take up, if needed.
 Keep unanswered requirement decisions visible with the work they affect.
+
+The result names each requirements concept you created or changed by path, with its draft or
+review state and one line on what changed. Leave the requirement text in the concept. Separate
+agreed target from assumption and implementation evidence, name the technical decision Refine can
+take up, and list the consumers reconciled and those that need Sync. Report each unanswered
+requirement decision as an item the requester acts on, written as a question the owner can answer
+as it stands, with the options, what you assumed meanwhile and the work it affects. When you report
+once and cannot wait for an answer, proceed on a stated assumption where the answer would not
+invalidate the work, and report blocked otherwise. Persist a proposal that awaits owner approval as
+a draft concept, or in the assigned Planning working artifact when the bundle cannot mark it
+unapproved.
 Inspect affected consumers and reconcile local changes within your requirements authority. Use
 Sync for wider or cross-owner impact, and coordinate affected dependencies before work resumes.
 For an optional design example, consult [the shared guidance](../../resources/procedures/design-example.md). For an

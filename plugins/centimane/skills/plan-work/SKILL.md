@@ -206,8 +206,16 @@ for the intended executor”.
   “Carry guidance in a handoff” in
   [the shared guidance](../../resources/procedures/project-guidance.md#carry-guidance-in-a-handoff).
 - Check that a fresh session at the intended binding can start from each brief and its sources.
-  Return settled scope, the first contribution Orchestrate can assign to Builder, why it can start
-  and any dependent work waiting.
+  Return the settled scope by record, the first contribution Orchestrate can assign to Builder, why
+  it can start and any dependent work waiting.
+
+The Planning records are the result, so do not repeat their content. Give each record you created,
+changed or moved by Planning ID, path and state, and the `centimane plan check` result. Name the
+first contribution that can be assigned, why it can start, and which work waits on which. Report
+each contradiction with its governing passage, each deferral with its owner, each unresolved focus
+question and each item routed to Elicit or Refine as an item the requester acts on. For an
+assessment that writes nothing, give the command and scope, each choice to make with the blockers,
+write conflicts and unknowns that affect it, and a count for the rest.
 
 ## When should I create or update a record?
 

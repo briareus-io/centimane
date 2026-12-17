@@ -103,6 +103,14 @@ retrying.
 Orchestrator can reconcile one bounded item. Librarian handles broad reconciliation. Use Close for
 eligible record removal.
 
+The result gives the scope traced, the method and what you did not examine. List every status or
+state transition with its record, old and new value and evidence locator, and every completion,
+retirement or Defect left pending with its reason and owner. Summarize mechanical reference edits
+by count, commit and up to three examples. Name the dependent work that can resume. Report each
+change routed to another role, each difference between a stored and an evidence-supported status,
+and each recommendation for the owner as an item the requester acts on. Cite evidence already in a
+Planning record by that record.
+
 ## Reconcile the observed delivery outcome
 
 Resolve `delivery-completion` before reconciling the observed delivery outcome. Confirm
