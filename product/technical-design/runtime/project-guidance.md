@@ -631,6 +631,11 @@ item would fail that check.
 
 ### Early lookup in shared workflows
 
+For an [Advisor consultation](../../architecture/coordination/role-authority.md#advisor-requests),
+the caller performs the recipient checks below, including any early listing, on Advisor's behalf.
+The caller preserves the Advise consumer and explicit recipients when selecting rules, supplies
+the applicable passages and identifies unresolved guidance. Advisor does no target inspection.
+
 Build, Verify, Plan Work and Orchestrate each run one early listing, with no consumer or decision
 filter, as the first target inspection in every direct or managed invocation. A managed recipient of
 a carried project decision does the same. The request, handoff or narrow checkout identity check

@@ -23,6 +23,14 @@ unpublished renderer. The Python packager derives the maintained marketplace out
 [Distribution](harness-distribution.md) ·
 [Historical renderer](../../architecture/assets/render-command.md)
 
+## Advisor consultations
+
+Both role definitions restrict [Advisor](../../architecture/coordination/role-authority.md#advisor-requests)
+to the supplied brief. Prefer inline content and preload Advise or include its text in the handoff.
+Claude exposes only Read for a designated brief file. Codex relies on instructions for tool limits.
+The single-file boundary relies on instructions on both hosts. The caller handles project lookups
+and returns any clarification in the same exchange.
+
 ## Development and distribution boundary
 
 Maintain the Centimane checkout's own repository entry in Git. It names the local marketplace catalogs

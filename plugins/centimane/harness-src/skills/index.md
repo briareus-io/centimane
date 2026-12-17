@@ -2,7 +2,7 @@
 
 * [Adopt](adopt.md) - Inventory and adopt a marketplace harness with conservative setup and
   actual host checks. Orchestrator or bootstrap caller coordinates.
-* [Advise](advise.md) - Assess a material choice through read-only evidence gathering and return one response, with at most one request for missing context.
+* [Advise](advise.md) - Assess a supplied choice and return one response with at most one clarification request.
 * [Build](build.md) - Implement assigned code/tests or Centimane assets, self-check and submit; prepare skill-evaluation fixtures and separately prepare or publish integration candidates.
 * [Calibrate](calibrate.md) - Compare model and effort bindings or judge alternative solutions to one task at the owner's request.
 * [Close](close.md) - Reconcile live references and recoverable final Git evidence before eligible record removal under Librarian authority.

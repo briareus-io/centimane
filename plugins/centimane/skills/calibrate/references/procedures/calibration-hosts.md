@@ -45,6 +45,14 @@ reconcile the prior execution and its effects before any replacement. Preserve c
 use a fresh fixture and label for a replacement. If a permitted launch remains unavailable, report
 the affected case as unexecuted or partial according to what occurred.
 
+## Shared host steps
+
+Before a launch, check that the controller's host discovers the selected package's roles and that
+its installed copy matches that package, as in “Check discovery and parity” in the cross-host
+consultation procedure linked from Calibrate. Its “Confirm origin and binding” section lists the
+basic records each host keeps for a dispatched role. The host sections below add the fixture launch
+and the attribution that a calibration claim needs.
+
 ## Codex
 
 Use the selected package's discovered role.

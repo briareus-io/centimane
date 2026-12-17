@@ -16,6 +16,8 @@ resources:
   shared: true
 - source: resources/procedures/large-ingestion.md
   shared: true
+- source: resources/procedures/product-decision-review.md
+  shared: true
 sources:
 - id: workflow
   resource: okf://product.main/architecture/coordination/workflow.md
@@ -25,6 +27,8 @@ sources:
   id: procedure-skill-evaluation
 - resource: okf://harness.assets/resources/procedures/project-guidance.md
   id: procedure-project-guidance
+- resource: okf://harness.assets/resources/procedures/product-decision-review.md
+  id: procedure-product-decision-review
 ---
 ## Establish independent scope
 
@@ -63,6 +67,11 @@ measurements, use {{resource:resources/procedures/validation.md}}. Reuse shared 
 already loaded and still current. Reuse evidence only after resolving its exact source, integrity
 and current applicability; perform missing authorized observations. Distinguish infrastructure
 interruption, product failure and unknown outcome. Return implementation fixes to Build.
+
+For a substantial Product consolidation, architecture decision review, reconciliation of inherited
+decisions or consequential change across areas, follow “Challenge each material choice” in
+{{resource:resources/procedures/product-decision-review.md#challenge-each-material-choice}}.
+Derive your own distinguishing cases and check how readers would apply unchanged guidance.
 
 For a large ingestion, follow “Whole-outcome checkpoint” in
 {{resource:resources/procedures/large-ingestion.md}}. Assess the exact receiving Product against

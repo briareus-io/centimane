@@ -20,6 +20,8 @@ resources:
   shared: true
 - source: resources/procedures/handoffs.md
   shared: true
+- source: resources/procedures/product-decision-review.md
+  shared: true
 sources:
 - id: product-model
   resource: okf://product.main/architecture/knowledge-model/product-model.md
@@ -45,6 +47,8 @@ sources:
   id: planning-cancellation
 - resource: okf://harness.assets/resources/procedures/project-guidance.md
   id: procedure-project-guidance
+- resource: okf://harness.assets/resources/procedures/product-decision-review.md
+  id: procedure-product-decision-review
 ---
 ## Trace the effect
 
@@ -52,6 +56,10 @@ Use {{resource:resources/procedures/project-guidance.md}} as consumer `sync`. Re
 `change-reconciliation` before identifying which decisions depend on a changed source,
 definition, record or observed outcome. Preserve earlier observations and identify newly
 required checks. Resolve `external-source` before relying on external evidence.
+
+When reconciling inherited Product decisions, a substantial consolidation or a consequential
+change across areas, use {{resource:resources/procedures/product-decision-review.md}}. Check how
+each decision affects unchanged guidance and where readers will find deferred obligations.
 
 Read the changed sources, actual outcomes, affected consumers, current baselines and unresolved
 impacts. Follow references and inspect why each consumer may change; search public names and
@@ -72,12 +80,13 @@ A zero-drift result covers the sources that were checked.
 ## Consult on conflicting evidence
 
 When a material ambiguity or conflict affects reconciliation, the Librarian may ask a separate
-Advisor instance for a read-only recommendation. For example, the same code may satisfy one Product
-concept and diverge from another. Send the affected concepts, evidence, competing interpretations
-and the question that needs judgment in one request. Use the ordinary managed-launch procedure and
-resolve the Advisor's pair for its assignment before dispatch. If the Advisor requests material
-context, reply once in the same consultation with what is available. If the host cannot dispatch an
-Advisor, ask the Orchestrator to arrange it.
+Advisor for a recommendation from a self-contained brief. Follow “Prepare an Advisor consultation”
+in the project-guidance procedure. For example, the same code may satisfy one Product concept and
+diverge from another. Send the affected concepts, evidence, competing interpretations and the
+question that needs judgment in one request. Use the ordinary managed-launch procedure and resolve
+the Advisor's pair for its assignment before dispatch. If the Advisor requests material context,
+reply once in the same consultation with what is available. If the host cannot dispatch an Advisor,
+ask the Orchestrator to arrange it.
 
 Pass the recommendation to the authorized decision-maker or writer. Pause reconciliation that
 depends on their decision and continue independent work within the Librarian's write scope.

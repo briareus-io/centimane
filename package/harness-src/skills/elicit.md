@@ -15,6 +15,8 @@ resources:
   shared: true
 - source: resources/procedures/project-guidance.md
   shared: true
+- source: resources/procedures/product-decision-review.md
+  shared: true
 sources:
 - id: product-model
   resource: okf://product.main/architecture/knowledge-model/product-model.md
@@ -28,6 +30,8 @@ sources:
   id: procedures-design-example
 - resource: okf://harness.assets/resources/procedures/project-guidance.md
   id: procedure-project-guidance
+- resource: okf://harness.assets/resources/procedures/product-decision-review.md
+  id: procedure-product-decision-review
 ---
 ## Discover the intended outcome
 
@@ -40,6 +44,11 @@ Use {{resource:resources/procedures/project-guidance.md}} as consumer `elicit`. 
 questions, setting scope or defining acceptance. Resolve `acceptance-evidence` before specifying
 what a future reader needs to establish, and `decision-routing` before routing an open question.
 Resolve `external-source` before relying on external requirements or evidence.
+
+When consolidating substantial requirements, reconciling inherited decisions or making a
+consequential change across capabilities, use
+{{resource:resources/procedures/product-decision-review.md}} to prioritize choices, group owner
+questions and carry answers into requirements and criteria.
 
 Before looking up concepts to review, read the selected Product bundle guidance with
 `okf --bundle-id <product-id> bundle context --operation search --format agent`. Follow the

@@ -20,6 +20,10 @@ resources:
   destination: scripts/improvement.py
 - source: resources/session/optimization-checkpoint.py
   destination: scripts/optimization-checkpoint.py
+- source: resources/procedures/product-decision-review.md
+  shared: true
+- source: resources/procedures/cross-host-consultation.md
+  shared: true
 sources:
 - id: workflow
   resource: okf://product.main/architecture/coordination/workflow.md
@@ -37,6 +41,10 @@ sources:
   id: procedure-project-guidance
 - resource: okf://harness.assets/resources/procedures/independent-review.md
   id: procedure-independent-review
+- resource: okf://harness.assets/resources/procedures/product-decision-review.md
+  id: procedure-product-decision-review
+- resource: okf://harness.assets/resources/procedures/cross-host-consultation.md
+  id: procedure-cross-host-consultation
 ---
 ## Establish the assignment
 
@@ -76,9 +84,18 @@ resolve `delivery-completion` before assigning work subject to a delivery milest
 handoff” when a project decision can change the recipient's action. To browse consultations or
 rules on request, use “Browse consultations and candidates”.
 
+For substantial Product consolidation, architecture decision review, reconciliation of inherited
+decisions or consequential changes across areas, use
+{{resource:resources/procedures/product-decision-review.md}}. Pass the relevant section to each
+contributor. Group related owner choices and ask any independent reviewers to derive their own
+cases, including checks of unchanged consumers.
+
 For an explicit request to calibrate project model bindings, compare independently produced
 solutions, or continue either workflow, load Calibrate from the selected deployment. Use ordinary
 dispatch for requests to select a model and effort for an assignment.
+
+To consult a read-only role on the other host, such as a Codex Advisor from Claude Code, use
+{{resource:resources/procedures/cross-host-consultation.md}}.
 
 Report the next action and its readiness or dependency. Carry out authorized next actions and offer
 the next action when the request ends at the current stage.
@@ -160,7 +177,9 @@ attributable starts and finishes, not scheduling intent alone.
 
 Bound session and child lifetime. A batch here is the unit the user releases with one instruction to
 proceed, not a parallel dispatch batch; it covers one or more whole WorkItems. Give each batch or
-WorkItem a fresh child, and reuse a child only to correct its own candidate. When completed batches
+WorkItem a fresh child, and reuse a child only to correct its own candidate. For advice within
+that work, follow the separate consultation limits in “Prepare an Advisor consultation” in the
+project-guidance procedure. When completed batches
 or coordinator context reach the rollover point the target sets under `work-planning`, or two
 completed batches when it sets none, or when a decision the user asked for has been delivered,
 finish the current handoff and give the user a prompt to continue in a fresh session instead of

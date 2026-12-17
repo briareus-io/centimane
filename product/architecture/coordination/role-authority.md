@@ -61,8 +61,15 @@ scope. The role with write authority records the decision and whose judgment is 
 
 ## Advisor requests
 
-The Advisor works read-only. It may inspect available evidence and use native OKF when the operation
-has no write effects. Changes to records, files or external state belong to authorized actors.
+Start each consultation with fresh context. Reuse an Advisor across requests only when the caller
+explains why a complex decision depends on prior reasoning that would be costly to reconstruct. A
+clarification continues the same consultation.
+
+The caller checks applicable guidance and supplies a self-contained question with the outcome,
+constraints, options, evidence, strongest counterevidence, uncertainties and any mandate. When
+selection bias could change a consequential decision, the caller can ask an independent reader to
+check coverage. The Advisor reasons only from the supplied material. The caller or an authorized
+actor handles retrieval, verification, execution and recording.
 
 Each request gets one final response. When missing context could materially change that response,
 the Advisor may ask the caller once, grouping the needed details in a single message. After that

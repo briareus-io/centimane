@@ -370,11 +370,12 @@ def lf(text):
     return text.replace("\r\n", "\n").replace("\r", "\n")
 
 
-def instructions(asset, assets, body, skip=()):
+def instructions(asset, assets, body, skip=(), *, supplied=False):
     parts = [assets[slot].body for slot in asset.includes if slot not in skip]
     text = "\n\n".join(lf(part).strip("\n") for part in [*parts, body])
     if asset.skills:
-        text += "\n\n## Required skills\n\nLoad these skills for this assignment.\n"
+        action = "Use these skills as supplied" if supplied else "Load these skills"
+        text += f"\n\n## Required skills\n\n{action} for this assignment.\n"
         text += "".join(f"\n- `{slug(skill, 'skills')}`" for skill in asset.skills)
     if asset.conditional:
         text += "\n\n## Conditional skills\n\nLoad each skill only when its stated condition applies.\n"
@@ -582,18 +583,19 @@ def compose_roles(assets, native, plugin):
     for slot, asset in roles.items():
         name = slug(slot, "roles")
         codex = {"name": name, "description": asset.description}
-        codex_body = instructions(asset, assets, asset.body)
+        advisor = name == "advisor"
+        codex_body = instructions(asset, assets, asset.body, supplied=advisor)
         native.add(Path(f"project-roles/{name}.toml"), codex_toml(codex, codex_body))
         claude = dict(codex)
         if asset.read_only:
-            claude["tools"] = "Read, Glob, Grep, Bash"
+            claude["tools"] = "Read" if advisor else "Read, Glob, Grep, Bash"
         if len(asset.skills) > 32:
             raise ValueError(f"Claude role {name} exceeds the 32-skill preload limit")
         if asset.skills:
             claude["skills"] = [f"{plugin}:{slug(skill, 'skills')}" for skill in asset.skills]
         skip = {fragment for skill in asset.skills for fragment in assets[skill].includes}
         native.add(Path(f"agents/{name}.md"), markdown(claude,
-                   instructions(asset, assets, asset.body, skip)))
+                   instructions(asset, assets, asset.body, skip, supplied=advisor)))
 
 
 def markdown_links(parser, text):

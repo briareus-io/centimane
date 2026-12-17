@@ -77,7 +77,13 @@ authorized scope. If the source was declined or unavailable, stop its dependent 
 report the missing input. When the host exposes a package locator, use the locator for the
 selected installation. Otherwise use its owner-confirmed explicit path.
 
-For Codex packaged roles, run the executable `scripts/adopt-codex.py` relative to this skill's
+Before registering Codex roles, ask the user where to make them available unless they have
+already chosen a scope. Offer “This project only” (`--project`, the trusted checkout) and
+“User scope” (`--codex-home`, across projects using that Codex home). Show both destination
+paths and wait for the choice before writing. Register only in the selected scope. On refresh,
+keep the existing scope unless the user requests a change.
+
+Run the executable `scripts/adopt-codex.py` relative to this skill's
 discovered directory. Pass `--plugin`, `--version`, `--package-root` and either `--codex-home` or
 `--project` as shown in the guide. Use the same registration for a version refresh, even if the
 old cache is missing. Require an explicit source switch before specifying `--replace-source`.

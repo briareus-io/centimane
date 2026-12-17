@@ -16,6 +16,8 @@ resources:
   shared: true
 - source: resources/procedures/project-guidance.md
   shared: true
+- source: resources/procedures/product-decision-review.md
+  shared: true
 sources:
 - id: product-model
   resource: okf://product.main/architecture/knowledge-model/product-model.md
@@ -31,6 +33,8 @@ sources:
   id: procedures-design-example
 - resource: okf://harness.assets/resources/procedures/project-guidance.md
   id: procedure-project-guidance
+- resource: okf://harness.assets/resources/procedures/product-decision-review.md
+  id: procedure-product-decision-review
 ---
 ## Resolve the technical target
 
@@ -41,6 +45,11 @@ check to shortlist rules, then use exact native OKF reads for applicable rules a
 Resolve `architecture-design` before authoring principles or patterns, choosing constraints or
 weighing design trade-offs. Resolve `decision-routing` before routing an open design question.
 Resolve `external-source` before relying on an external contract or other external source.
+
+For architecture decision reviews, substantial design consolidation, reconciliation of inherited
+decisions or consequential changes across areas, use
+{{resource:resources/procedures/product-decision-review.md}}. Find implicit choices, resolve
+foundational questions first and check each decision against its consumers.
 
 Read the user outcome, selected Product requirements, principles, invariants and actual interfaces
 before choosing a mechanism. Use `references/procedures/refine.md` for semantic contracts, state and

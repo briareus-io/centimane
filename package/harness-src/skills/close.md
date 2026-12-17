@@ -10,6 +10,8 @@ includes:
 resources:
 - source: resources/procedures/project-guidance.md
   shared: true
+- source: resources/procedures/product-decision-review.md
+  shared: true
 sources:
 - id: planning-model
   resource: okf://product.main/architecture/knowledge-model/planning-model.md
@@ -19,6 +21,8 @@ sources:
   id: git-history
 - resource: okf://harness.assets/resources/procedures/project-guidance.md
   id: procedure-project-guidance
+- resource: okf://harness.assets/resources/procedures/product-decision-review.md
+  id: procedure-product-decision-review
 ---
 ## Remove records that have served their purpose
 
@@ -34,6 +38,9 @@ Use {{resource:resources/procedures/project-guidance.md}} as consumer `close`. R
 `change-reconciliation` before choosing what to retain or retiring a record whose evidence
 survives. Confirm that surviving consumers can recover earlier evidence under the existing
 retention rules. Resolve `external-source` before relying on an external source for those checks.
+
+When retiring material superseded by a Product decision review, follow “Hand off remaining work”
+in {{resource:resources/procedures/product-decision-review.md#hand-off-remaining-work}}.
 
 Run preflight in the consumer checkout for each selected record. Resolve WorkItems and Increments
 by issued Planning ID or exact concept path. Use an exact concept path beginning with `/` for a

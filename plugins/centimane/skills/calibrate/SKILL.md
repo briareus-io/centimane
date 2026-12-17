@@ -87,8 +87,10 @@ read boundary, choose a case that does not rely on secrecy, or leave the case un
 ## Run and assess attempts
 
 Use `references/procedures/calibration-hosts.md` for scoped overrides, native launch and applied
-settings. An unknown setting leaves attribution open. A known mismatch stops the affected binding
-comparison. Preserve valid artifact findings and continue eligible work.
+settings. Its shared host steps use [the shared guidance](../../resources/procedures/cross-host-consultation.md)
+for role discovery, package parity and host records. An unknown setting leaves attribution open.
+A known mismatch stops the affected binding comparison. Preserve valid artifact findings and
+continue eligible work.
 
 Run attempts sequentially in fresh fixture-rooted sessions. Give the controller its dispatch
 instruction and the named fresh child only the ordinary brief, fixture and permitted scope. Keep the

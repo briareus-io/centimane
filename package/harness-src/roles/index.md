@@ -1,6 +1,6 @@
 # Role
 
-* [Advisor](advisor.md) - Assess choices against principles and evidence in a read-only consultation.
+* [Advisor](advisor.md) - Assess a self-contained brief without investigating or executing work.
 * [Analyst](analyst.md) - Write Product intent, capabilities, variants and acceptance criteria.
 * [Architect](architect.md) - Own Product architecture, contracts, technical designs and Specifications, and bundle ontologies and schemas.
 * [Builder](builder.md) - Write code and tests for the assigned change; Centimane source assets, generated host files and configuration when the assignment names them.

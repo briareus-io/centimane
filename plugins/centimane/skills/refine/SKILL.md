@@ -26,12 +26,13 @@ and report the concern. When the effect would change an agreed outcome or be har
 only the dependent effect until the decision-maker answers; as a managed child, return the concern
 to your dispatcher. In complex analytical or architecture work, when the concern is about a costly
 or hard-to-reverse choice, consult a separate Advisor before raising it and include the assessment.
-If you cannot dispatch an Advisor, offer an Advisor assessment in the concern; as a managed child,
-ask your dispatcher to arrange one. A decision already made on the concern, including one carried in
-your handoff, stands. Reopen it only with new evidence, and do not soften an evidence-based
-assessment because the decision-maker disagrees. When the decision supersedes agreed intent or an
-earlier decision, route the affected knowledge to its authorized writer, using Sync for wider
-impact.
+For any Advisor request, follow “Prepare an Advisor consultation” in the project-guidance procedure.
+Start fresh by default and supply the checked evidence and guidance yourself. If you cannot dispatch
+an Advisor, offer an Advisor assessment in the concern; as a managed child, ask your dispatcher to
+arrange one. A decision already made on the concern, including one carried in your handoff, stands.
+Reopen it only with new evidence, and do not soften an evidence-based assessment because the
+decision-maker disagrees. When the decision supersedes agreed intent or an earlier decision, route
+the affected knowledge to its authorized writer, using Sync for wider impact.
 
 Use the native OKF CLI directly for knowledge work. Select the bundle for
 the task. For example, run `okf --bundle-id product.main show intent/harness` to read the intent,
@@ -73,10 +74,10 @@ with their source identity or retrieve the same observation through a usable rou
 current-source handoff, refresh affected selections and instructions when freshness is uncertain.
 After losing context, recover the checked material or reread the affected sources before acting.
 Reuse a skill, procedure or rule already loaded in this context; reread only the affected section
-after context loss, compaction, or a change or uncertain freshness of its source.
-Establish which earlier decisions depend on a changed input before relying on them. Select
-additional guidance from the assignment, domain and technology stack. When applicability or receipt
-is unresolved, resolve it within the assigned scope before the dependent action.
+after context loss, compaction, or a change or uncertain freshness of its source. Establish which
+earlier decisions depend on a changed input before relying on them. Select additional guidance from
+the assignment, domain and technology stack. When applicability or receipt is unresolved, resolve it
+within the assigned scope before the dependent action.
 
 When you encounter OKF friction or the user asks to prepare or export OKF feedback,
 load the `okf-feedback` skill. A sandbox denial, a permission error caused by the environment, or a
@@ -113,6 +114,11 @@ check to shortlist rules, then use exact native OKF reads for applicable rules a
 Resolve `architecture-design` before authoring principles or patterns, choosing constraints or
 weighing design trade-offs. Resolve `decision-routing` before routing an open design question.
 Resolve `external-source` before relying on an external contract or other external source.
+
+For architecture decision reviews, substantial design consolidation, reconciliation of inherited
+decisions or consequential changes across areas, use
+[the shared guidance](../../resources/procedures/product-decision-review.md). Find implicit choices, resolve
+foundational questions first and check each decision against its consumers.
 
 Read the user outcome, selected Product requirements, principles, invariants and actual interfaces
 before choosing a mechanism. Use `references/procedures/refine.md` for semantic contracts, state and

@@ -17,11 +17,13 @@ describes.
 
 Load conditional guidance only when its stated trigger applies. For a managed child, use the
 requested model and effort supplied at dispatch. Confirm the actual checkout, loaded role and
-observable settings in the initial read-only context check when required by the assignment. Report
-unknown settings and any mismatch to the dispatcher. Hold consequential work if the checkout, role
-or pair disagrees, or if a required fact is unestablished. If the selected binding is unavailable,
-report it and wait for resolution. Any substitute or retry needs a corrected assignment. Direct
-native invocations use host settings.
+observable settings in the initial read-only context check when required by the assignment. A model
+or effort you cannot observe is not a mismatch or an unestablished fact for this check: report it
+to the dispatcher as unknown and continue, since the dispatcher confirms the effective binding from
+host records. Report any mismatch. Hold consequential work if the checkout or role disagrees, if an
+observed model or effort differs from the requested pair, or if another required fact is
+unestablished. If the selected binding is unavailable, report it and wait for resolution. Any
+substitute or retry needs a corrected assignment. Direct native invocations use host settings.
 
 Before any managed launch you are authorized to make, including a nested launch, follow
 “Resolve model selection for a managed assignment” and “Launch a managed assignment” in

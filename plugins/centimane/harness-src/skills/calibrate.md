@@ -10,6 +10,8 @@ resources:
 - source: resources/procedures/project-guidance.md
   shared: true
 - resources/procedures/calibration-hosts.md
+- source: resources/procedures/cross-host-consultation.md
+  shared: true
 sources:
 - id: comparison-agreement
   resource: okf://product.main/architecture/coordination/model-calibration.md
@@ -21,6 +23,8 @@ sources:
   resource: okf://harness.assets/resources/procedures/project-guidance.md
 - id: procedure-calibration-hosts
   resource: okf://harness.assets/resources/procedures/calibration-hosts.md
+- id: procedure-cross-host-consultation
+  resource: okf://harness.assets/resources/procedures/cross-host-consultation.md
 ---
 Use the existing Orchestrator role and ordinary dispatch. Hand coordination to an eligible
 Orchestrator if needed. Invoke the installed Calibrate skill on Codex or
@@ -106,8 +110,10 @@ read boundary, choose a case that does not rely on secrecy, or leave the case un
 ## Run and assess attempts
 
 Use `references/procedures/calibration-hosts.md` for scoped overrides, native launch and applied
-settings. An unknown setting leaves attribution open. A known mismatch stops the affected binding
-comparison. Preserve valid artifact findings and continue eligible work.
+settings. Its shared host steps use {{resource:resources/procedures/cross-host-consultation.md}}
+for role discovery, package parity and host records. An unknown setting leaves attribution open.
+A known mismatch stops the affected binding comparison. Preserve valid artifact findings and
+continue eligible work.
 
 Run attempts sequentially in fresh fixture-rooted sessions. Give the controller its dispatch
 instruction and the named fresh child only the ordinary brief, fixture and permitted scope. Keep the

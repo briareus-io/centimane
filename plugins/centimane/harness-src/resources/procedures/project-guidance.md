@@ -157,8 +157,8 @@ that would run before its exclusions can be applied.
 Reuse the startup listing while it remains current, including when the native role and its working
 skill both call for it. List again when the target or enrolled guidance changes. Other shared skills
 keep their known consultations and browse on demand. Before a broad read of a target, use
-established enrolled roots to scope the read. Use the early lookup first if the roots have not
-been established.
+established enrolled roots to scope the read. Use the early lookup first if the roots have not been
+established.
 
 When the enrollment check has established that the target's root `okf-catalog.yaml` is absent, that
 check satisfies the lookup and no listing runs. An unreadable or unestablished catalog keeps the
@@ -312,11 +312,11 @@ validated rule set remains current in the active decision context. Reuse a rule 
 governing passages already read in this context for the same rule, target, roots and versions, with
 no relevant edit to the enrolled root. Reread them after context loss, a relevant edit, an
 unexplained change, a handoff with uncertain freshness or a changed check result. Refresh after
-relevant edits, an unexplained change, or a handoff with uncertain freshness. A matching Git HEAD
-or context token alone leaves working-tree changes unresolved. If inputs change while reading,
-obtain a coherent checked scope before the dependent action. Establish which open decisions or
-preview assumptions depend on the change. Keep earlier observations attributable to their original
-scope and preserve exact source revisions where existing evidence requirements call for them.
+relevant edits, an unexplained change, or a handoff with uncertain freshness. A matching Git HEAD or
+context token alone leaves working-tree changes unresolved. If inputs change while reading, obtain a
+coherent checked scope before the dependent action. Establish which open decisions or preview
+assumptions depend on the change. Keep earlier observations attributable to their original scope and
+preserve exact source revisions where existing evidence requirements call for them.
 
 ## Apply and report the decision
 
@@ -331,6 +331,27 @@ action that waits. For a conflict, identify both owning passages and who can res
 declaring skill and declaration fields for a project consultation (`source.kind: project`).
 Describe a candidate's effect as unvalidated. Record a finding, fix request or verdict on its basis
 only after a ready check and the required source reads.
+
+## Prepare an Advisor consultation
+
+The caller performs all target inspections for Advisor. Throughout this procedure, including
+managed launch and carried decisions, the caller handles recipient lookups and freshness checks
+on Advisor's behalf. Check as `advise` for the relevant built-in key such as `architecture-design`
+or `review-scope`, and `external-source` when applicable. Respect explicit recipients and use
+the declaring skill for project decisions. Supply checked passages, sources and unresolved gaps.
+
+Start a fresh Advisor. Reuse across requests only when you explain which prior reasoning a complex
+decision needs and why it would be costly to reconstruct. Never reuse where independence requires a
+separate perspective. Provide Advise inline if the host does not preload it. Give the question,
+goal, constraints, plausible alternatives, evidence, strongest contrary evidence, unknowns and any
+mandate in one prompt or attached brief. If necessary, designate a single directly readable brief
+file. Include the material itself wherever a reference alone would require investigation. When
+omissions could reverse a consequential choice, consider an independent reader to check coverage
+before dispatch.
+
+Answer one bundled clarification in the same consultation, including any unavailable facts. The
+caller arranges any further research, execution and recording within existing authority. Leave
+decisions that depend on missing required guidance open.
 
 ## Carry guidance in a handoff
 
@@ -451,11 +472,11 @@ to include its initial context check in that report unless a mismatch blocks the
 guidance in a handoff” above when a project decision can change the recipient's action.
 
 Confirm the actual checkout and role origin before consequential work. If observation requires
-launch, start with a read-only context check. Tell recipients whose workflow uses early lookup or
-receives a carried project decision to make the early listing or established catalog absence
-the first target inspection as above. For other recipients, give the same instruction before broad
-inspection when the exclusions are unestablished. Distinguish the pair sent from available evidence
-of effective settings. Report unobservable settings as unknown and hold acceptance or work that
-requires them. If checkout, origin or binding differs, hold affected work and acceptance. Establish
-any effects and reconcile them within existing authority before retrying with a corrected
-assignment. Continue eligible independent work.
+launch, start with a read-only context check. Except for Advisor, tell recipients whose workflow
+uses early lookup or receives a carried project decision to make the early listing or established
+catalog absence the first target inspection as above. For other recipients, give the same
+instruction before broad inspection when the exclusions are unestablished. Distinguish the pair sent
+from available evidence of effective settings. Report unobservable settings as unknown and hold
+acceptance or work that requires them. If checkout, origin or binding differs, hold affected work
+and acceptance. Establish any effects and reconcile them within existing authority before retrying
+with a corrected assignment. Continue eligible independent work.

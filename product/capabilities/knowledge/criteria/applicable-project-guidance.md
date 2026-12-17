@@ -49,9 +49,9 @@ zero candidates. A decision that could depend on the missing guidance stays open
 work can continue. When both sources are readable, an existing rule for an established decision
 still governs the same ordinary work request using its existing enrollment.
 
-Inspect the same target in a read-only role such as Advisor. The Advisor can cite the rule in an
-in-scope recommendation. Compare the before and after state to check that discovery and consultation
-leave the repository and Planning records untouched.
+Have the caller check the same target for Advise and supply the rule and its source. The Advisor can
+cite it without inspecting the target. Compare the before and after state to check that discovery
+and consultation leave the repository and Planning records untouched.
 
 In a fresh session, an agent gets only an ordinary request that a decision declared by a project
 skill governs. The shared workflow does not consult that decision, and the rule lives in a shared

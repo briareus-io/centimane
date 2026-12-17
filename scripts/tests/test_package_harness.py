@@ -186,6 +186,28 @@ class MaintainerPackageTest(unittest.TestCase):
                 self.assertEqual((entry["name"], entry["source"]), ("centimane", source))
         self.assertEqual(read_json(plugin / ".codex-plugin/plugin.json")["skills"], "./skills/")
 
+        # The two hosts share one runtime procedure from discovery through verification.
+        review = plugin / "resources/procedures/product-decision-review.md"
+        for name in ("orchestrate", "elicit", "refine", "verify"):
+            with self.subTest(skill=name):
+                skill = plugin / "skills" / name / "SKILL.md"
+                links = re.findall(r"\]\(([^)#]+product-decision-review\.md)(?:#[^)]*)?\)",
+                                   skill.read_text(encoding="utf-8"))
+                self.assertTrue(links)
+                for link in links:
+                    self.assertEqual((skill.parent / link).resolve(strict=True), review)
+
+        # Caller skills and Calibrate reach the shared cross-host consultation procedure.
+        consult = plugin / "resources/procedures/cross-host-consultation.md"
+        for name in ("orchestrate", "advise", "calibrate"):
+            with self.subTest(skill=name):
+                skill = plugin / "skills" / name / "SKILL.md"
+                links = re.findall(r"\]\(([^)#]+cross-host-consultation\.md)(?:#[^)]*)?\)",
+                                   skill.read_text(encoding="utf-8"))
+                self.assertTrue(links)
+                for link in links:
+                    self.assertEqual((skill.parent / link).resolve(strict=True), consult)
+
         codex, claude = self.native_roles(plugin)
         self.assertEqual(set(codex), ROLES)
         self.assertEqual(set(claude), ROLES)
@@ -217,11 +239,29 @@ class MaintainerPackageTest(unittest.TestCase):
                         self.assertNotIn(fragment, codex_body)
                         self.assertNotIn(fragment, body)
                     for instructions in (codex_body, body):
-                        self.assertIn("Report unknown settings and any mismatch to the dispatcher.",
+                        # An unobservable setting is reported, not a reason to hold.
+                        self.assertIn("A model or effort you cannot observe is not a mismatch",
                                       " ".join(instructions.split()))
         advisor, _ = claude["advisor"]
-        self.assertEqual(advisor["tools"], "Read, Glob, Grep, Bash")
+        self.assertEqual(advisor["tools"], "Read")
+        for role in ("explorer", "surveyor"):
+            self.assertEqual(claude[role][0]["tools"], "Read, Glob, Grep, Bash")
+        for body in (codex["advisor"]["developer_instructions"], claude["advisor"][1]):
+            self.assertIn("Use these skills as supplied", body)
+            self.assertIn("ask the caller once", body)
+            self.assertIn("A setting you cannot observe is not a mismatch", " ".join(body.split()))
+            self.assertNotIn("centimane guidance list", body)
         self.assertNotIn("permissionMode", advisor)
+        advice = (plugin / "skills/advise/SKILL.md").read_text(encoding="utf-8")
+        _, assessment = advice.split("## Assessing the brief as Advisor")
+        self.assertNotIn("okf --", assessment)
+        self.assertIn("Ask for no further context", assessment)
+        guide = (plugin / "resources/procedures/project-guidance.md").read_text(encoding="utf-8")
+        heading = "Prepare an Advisor consultation"
+        self.assertIn(f"## {heading}", guide)
+        self.assertIn("Start a fresh Advisor", guide)
+        for caller in ("orchestrate", "sync"):
+            self.assertIn(heading, (plugin / f"skills/{caller}/SKILL.md").read_text(encoding="utf-8"))
         config = self.yaml.safe_load((plugin / "harness.yaml").read_text(encoding="utf-8"))
         self.assertEqual(set(config), {"format", "source", "hosts"})
         self.assertEqual(set(config["hosts"]), {"codex", "claude"})

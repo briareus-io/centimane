@@ -5,6 +5,8 @@ recipes; Centimane development specifications remain in Product rather than skil
 
 * [Refinement](refine.md): technical design, Specification authoring and contract lifecycle changes.
 * [Elicitation](elicit.md): contrasting cases, concept placement and observable acceptance criteria.
+* [Product decision review and consolidation](product-decision-review.md) for substantial reviews,
+  inherited decisions and consequential changes across Product areas.
 * [Worked definition](design-example.md): a hypothetical request developed into a contract, design
   and bounded Specification.
 * [Plan work](plan-work.md): breakdown, readiness, replanning and triage.
@@ -13,6 +15,8 @@ recipes; Centimane development specifications remain in Product rather than skil
 * [Investigation](investigation.md): competing causal explanations and discriminating observations.
 * [Validation](validation.md): selecting checks and assessing what their observations establish.
 * [Native calibration launches](calibration-hosts.md) for fixture dispatch and applied binding evidence.
+* [Consult a role on the other host](cross-host-consultation.md) for read-only consultations
+  launched across Codex and Claude Code.
 * [Project guidance](project-guidance.md) for target-scoped workflow decisions.
 * [Resolve known project guidance](known-project-guidance.md) for the decision keys a skill names.
 * [Semantic consistency audit](semantic-audit.md): read-only scoped comparison of claims,

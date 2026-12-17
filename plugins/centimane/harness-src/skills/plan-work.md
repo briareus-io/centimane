@@ -17,6 +17,8 @@ resources:
   shared: true
 - source: resources/procedures/handoffs.md
   shared: true
+- source: resources/procedures/product-decision-review.md
+  shared: true
 sources:
 - id: skill-composition
   resource: okf://product.main/architecture/coordination/skill-composition.md
@@ -34,6 +36,8 @@ sources:
   id: split-repository-example
 - resource: okf://harness.assets/resources/procedures/project-guidance.md
   id: procedure-project-guidance
+- resource: okf://harness.assets/resources/procedures/product-decision-review.md
+  id: procedure-product-decision-review
 ---
 ## Which project guidance applies?
 
@@ -119,6 +123,10 @@ priorities into a plan”. Ask the invoking agent or user about unclear focus th
 or sequence before settling it.
 
 ## What belongs in the plan and handoff?
+
+When a Product decision review leaves a question or obligation for later work, follow
+“Hand off remaining work” in
+{{resource:resources/procedures/product-decision-review.md#hand-off-remaining-work}}.
 
 Name the outcome, contributions, resources, dependencies and observable checks. Link Product
 concepts and leave ordinary coding choices with Builder. See “Decompose and prepare” and “Prepare
