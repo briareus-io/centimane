@@ -39,6 +39,11 @@ not proof that a behavior has executed. If sources conflict, identify their clai
 context and dates, and route unresolved meaning to the responsible owner. Do not choose the newest
 source automatically or silently rewrite agreed intent to match behavior.
 
+Give each rule, grammar or representation one authoritative home. Ask which concept would change if
+the decision changed. Link other readers there and explain their local consequences. Repeat only the
+detail needed to use the receiving concept. Preserve distinct obligations even when they occur in
+one narrative.
+
 Each source kind establishes different things. Documentation establishes what was stated or
 proposed. Code establishes implemented structure and mechanism, never intent. A recorded test
 establishes what was exercised, and a release record what was delivered; call something shipped only

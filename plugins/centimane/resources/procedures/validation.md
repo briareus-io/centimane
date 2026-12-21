@@ -13,6 +13,22 @@ not solely in the implementation under test. Reuse applicable checks when their 
 adequate; add focused checks where needed. Cost and scope follow the behavior and consequences, not
 a fixed count, mandatory mutation testing or a blanket full-suite rule.
 
+For compatibility with another implementation, compare representative inputs with that
+implementation when available and authorized. Include a case where the two interpretations differ.
+Keep the comparison scoped to the versions, settings and cases exercised.
+
+Before an extended stress test, load generation, fuzzing campaign or repeated broad run, name the
+unresolved decision, why a smaller check cannot settle it and what result will end the run. Set time
+and resource bounds up front. Stop at the deciding observation or the bound and report remaining
+uncertainty. For example, one reproducible deadline overrun can establish a regression. Mapping the
+entire performance curve needs its own reason. For intermittent failures, prefer a controlled
+trigger over repeated full suites when it exercises the same condition.
+
+Use an isolated fixture for load and a separate snapshot for baseline comparisons. Leave the shared
+working tree intact. Obtain explicit owner authorization before saturating a development machine.
+Track the processes and temporary paths the run creates and clean up only those, including on
+interruption. Never terminate processes by name across the host.
+
 When reviewing changed workflow integration, choose a plausible wrong result from the governing
 capability or criterion independently of the candidate's worked example. Identify the latest point
 at which a consultation can still prevent it. For example, if a tracker item requires a merged pull

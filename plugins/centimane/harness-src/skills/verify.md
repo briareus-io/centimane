@@ -58,6 +58,17 @@ reassessing evidence under revised scope and `decision-routing` before concludin
 depends on a downstream disposition. Batch imminent keys for the same target. Use “Apply and report
 the decision” for unresolved consultations. Continue other eligible checks.
 
+Size discretionary checks to the consequences and reversibility of failure. A focused interaction
+check may settle a reversible UI change. Potential data loss can warrant repeated interruption and
+recovery tests. Distinguish what a representative workload demonstrates from what the product must
+guarantee before expanding the review to the workload's internals.
+
+Once a reproducer establishes a defect, send blocking findings promptly to the dispatcher. Stop
+exploring that failure unless another observation could change the verdict, remedy or required
+coverage. Continue independent obligations and identify anything left unchecked. On recheck,
+exercise the correction and affected consumers. Reuse applicable evidence for the rest. Follow the
+validation procedure below before costly experiments or repeated broad runs.
+
 Inspect the requirements, implementation and coverage. Check which materially distinct obligations
 in the applicable designs and criteria the observations establish for the candidate and configuration
 under review. A narrower delivered slice can leave a design obligation open. When a scope decision
@@ -86,6 +97,43 @@ When judging candidates against several dimensions, cite the artifact or check r
 each judgment. Distinguish observations from your interpretation. Identify which judgments are
 uncertain, what limits the evidence and how that affects any overall conclusion.
 
+Check completeness separately from the accuracy of individual examples. For a claim that all, none
+or only certain items qualify, compare actual coverage with the claimed scope. Look for an
+independent counterexample, including in an omitted source. Report what remains unknown when the
+search was limited.
+
+For an external integration, check whether fixtures cover relevant observed response variants,
+including optional fields and combinations that must survive replay. Distinguish local contract
+evidence from a successful exchange with the actual external service.
+
+Check what a completion signal proves at the layer that emits it. If an underlying effect could
+persist and change acceptance, observe that effect directly or leave the claim open. For example, a
+worker can exit while an operating system call still holds a runtime thread.
+
+Check whether each scenario can reach the condition it claims to verify. A normal success may never
+trigger a fallback or a limit. Exercise that path with controlled inputs and distinguish the
+resulting evidence from live behavior. If the trigger never occurred, report that gap instead of
+repeating a successful journey without changing its conditions.
+
+Use a supported configuration and reuse an established harness where possible. Check that the
+producer started and the observation channel can see the expected event. End a wait promptly if
+either fails or the producer exits without the event. Distinguish a failed setup from a missing
+product effect.
+
+When a scenario combines capabilities, check a plausible independent use against the agreed
+behavior. For example, can a caller omit the template used in the demonstration? Distinguish an
+intentionally deferred workflow from an interface that rules it out. A design check can expose that
+constraint before implementation.
+
+For a changed protocol or stored format, check the promised combinations of readers and writers.
+Include reopening prior data, reading newly written data and refusing unsupported versions where
+applicable. Check that a staged feature remains unavailable until its readers can use it.
+
+When replacing a field, exercise the old and new representations through each affected reader.
+Compare them with legitimate omission and, where possible, a payload carrying both names. Check the
+interpreted result. A successful parse can silently discard an old value and apply a default.
+Distinguish intentional compatibility from required refusal.
+
 For a shared boundary in scope, compare the interacting contributions against the agreed example and
 expected result, including the case that should fail. Record which producer, consumers and
 configurations the check reached and where coverage relies only on local tests.
@@ -101,15 +149,15 @@ result supports the scope exercised and the original outcomes its evidence estab
 Your headline is the verdict on the candidate, stated apart from the state of your assessment:
 conforms within the assessed scope, has findings, or inconclusive. Name the exact candidate, its
 producer and anything that limited your independence, or “none”. Report the assessment separately
-from the decision to accept or deliver the change. Attribute human input to the person who
-supplied it.
+from the decision to accept or deliver the change. Attribute human input to the person who supplied
+it.
 
 Report every finding and open obligation as an item the requester acts on. Give for each the
-obligation, what you observed, the supporting artifact or check, whether it is a product failure,
-an infrastructure interruption or an unknown outcome, the conclusion it affects, and the correction
-or missing evidence needed next with its route. Instances of one finding may be given as a count
-with examples. Distinct findings may not. A question for the producer is such an item. Continue the
-other eligible checks.
+obligation, what you observed, the supporting artifact or check, whether it is a product failure, an
+infrastructure interruption or an unknown outcome, the conclusion it affects, and the correction or
+missing evidence needed next with its route. Instances of one finding may be given as a count with
+examples. Distinct findings may not. A question for the producer is such an item. Continue the other
+eligible checks.
 
 The result carries the scope and the configurations of the candidate you reached, one line for each
 material obligation established with its supporting check, evidence reused and its source, and the

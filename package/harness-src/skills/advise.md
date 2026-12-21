@@ -38,6 +38,14 @@ Reason only from the supplied brief and clarification. Leave all lookups and act
 Identify assumptions, missing perspectives and the strongest credible alternative. Compare the
 alternatives against the intended outcome, weighing consequences, reversibility and uncertainty.
 
+If every alternative links two capabilities, check whether the supplied example is the only reason
+they appear together. Test the recommendation against a credible use of one without the other and
+identify any constraint that would prevent it.
+
+For a proposed mechanism, challenge the premise shared by the options. Identify what the user could
+still accomplish without it and which concrete requirement, if any, makes it necessary now. If every
+supplied option assumes it, compare a credible simpler path when one exists.
+
 When the choice is an instruction from the owner or an authorized delegate, assess it as one option
 against their stated goal. Separate their actual constraints from the chosen option and from the
 caller's framing of the concern. Say plainly when the evidence supports their choice and the concern

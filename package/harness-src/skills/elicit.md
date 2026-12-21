@@ -45,6 +45,15 @@ questions, setting scope or defining acceptance. Resolve `acceptance-evidence` b
 what a future reader needs to establish, and `decision-routing` before routing an open question.
 Resolve `external-source` before relying on external requirements or evidence.
 
+When an example combines capabilities, identify what each contributes. Consider an alternative that
+varies or omits one. If this changes what users can do, establish whether the relationship is
+required or just part of the example before framing the choices.
+
+Separate the user's goal from the proposed mechanism when framing options. Include keeping familiar
+behavior, omitting the mechanism or deferring it when viable. Explain what the user would lose with
+each option. For example, deciding who can start a task leaves open whether the usual submit action
+already suffices.
+
 When consolidating substantial requirements, reconciling inherited decisions or making a
 consequential change across capabilities, use
 {{resource:resources/procedures/product-decision-review.md}} to prioritize choices, group owner

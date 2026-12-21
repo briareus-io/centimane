@@ -209,6 +209,27 @@ independent judgment. Respect the user's direction, actual host permissions, ava
 permitted delegation depth. Contributors working under separately arranged assignments retain them
 and can coordinate through handoffs.
 
+When delegating decomposition, give the outcome, established constraints and relevant existing
+capabilities. Label your proposed split as a hypothesis and invite the Planner to challenge it.
+Distinguish owner decisions from your suggestions, especially when an example uses several
+capabilities together.
+
+When a new prerequisite blocks progress, ask which part of the user's outcome depends on it. Compare
+clearing the blocker with delivering useful behavior that avoids the dependency. Keep holds and
+safeguards on the work they cover. Route any change of scope to its decision owner before
+proceeding. If a consequential choice needs advice, seek it while the alternatives are still open
+and before assigning work that assumes the choice.
+
+When a worker flags a delay or a new failure, use the last confirmed result to decide what still
+needs checking. If progress is unclear, request that result and the obstacle before reassigning work
+or reporting progress. Distinguish observed progress from the assignment. Before widening a
+correction, identify the obligation that requires the extra work and whether a focused fix satisfies
+it. Preserve mandatory checks. Keep unrelated failures separate and let unaffected work proceed.
+
+Before requesting a broad rerun, identify what earlier evidence leaves open and why a focused check
+cannot settle it. When dispatching a costly experiment, pass the stopping condition and resource
+limits. Require explicit owner authorization for saturating a development machine.
+
 Choose the simplest eligible arrangement for the action:
 
 - Keep it in the current session when its fixed role, assignment and available checks suffice and a
@@ -309,8 +330,8 @@ the affected action. Refresh uncertain inputs and tell affected assignees what c
 
 Keep the brief fitted to the next decision: outcome, authorized writes, checks, holds and pair.
 Point to the selected WorkItem or exact source sections when the recipient can retrieve the required
-observation. Ask for the managed-child report and say where large detail goes, as “Launch a
-managed assignment” describes. Link to supporting detail in the existing evidence when needed.
+observation. Ask for the managed-child report and say where large detail goes, as “Launch a managed
+assignment” describes. Link to supporting detail in the existing evidence when needed.
 
 Continue eligible work first. When only returns remain, in Claude Code rely on the completion
 notification. In Codex wait for children with `wait_agent`, not `sleep` or another timer, using a
@@ -383,8 +404,8 @@ gives one line for each assignment you arranged, with the WorkItem or action, th
 effective pair where it differs from the requested one, the exact candidate, the check or review
 outcome with its producer and checker, and its state: accepted, held, open or not started. Do not
 forward or quote a contributor's report. Report each contributor's mismatch, hold, open finding,
-verification limit and unknown effect as an item your dispatcher acts on. Then state each commit
-you made with the verified candidate it matches, the Planning records and statuses you changed, and
+verification limit and unknown effect as an item your dispatcher acts on. Then state each commit you
+made with the verified candidate it matches, the Planning records and statuses you changed, and
 everything still live, such as running contributors, claims, pending native writes and external
 actions, or “nothing live”. Report while a contributor you launched is still running only when you
 are blocked, and list it as live. Give the next action with its readiness. At rollover, return the

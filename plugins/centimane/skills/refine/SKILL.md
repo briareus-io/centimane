@@ -139,6 +139,38 @@ the observed outcome before marking a concept Specified.
 
 ## Specify the next useful change
 
+Before making one capability mandatory for another, identify the requirement that links them. Check
+whether their inputs, lifetimes, owners or authority can vary independently. Walk through a
+permitted use of one without the other. Preserve that option without building every variant.
+
+Before designing a new mechanism for familiar behavior, consult an available, authorized working
+implementation or predecessor. Check how it behaves and where its assumptions differ. Reuse the
+approach where it meets current guarantees. Explain which unmet need warrants a departure. If access
+is unavailable, keep assumptions about prior behavior explicit.
+
+Observing behavior and adapting source carry different obligations. Before selecting a port or other
+source reuse, establish the origin, version, applicable terms and compatibility with the intended
+distribution. Identify required notices and route unresolved obligations before dependent work
+relies on that choice.
+
+For claims of completeness, absence or exclusivity, identify the population and the coverage needed
+to support the claim. Specify how consumers can see known gaps. When the application already
+observes a limitation, carry it directly to the decision point. Model instructions can guide
+interpretation but cannot guarantee truthful reporting.
+
+When completion depends on another layer's signal, state what the signal establishes and what could
+still be running or held. Identify the observation that distinguishes those states if the difference
+affects acceptance.
+
+Distinguish the demonstrated failure from a proposed stronger guarantee. Compare the focused
+correction with protections already in effect. Identify any remaining required case before adding a
+general mechanism. A planned safeguard cannot establish current coverage.
+
+Keep the exact decision in its owning concept. For example, a client may need to describe how it
+handles refusal without repeating the protocol's field definitions. Link to the contract. For each
+acceptance case, identify the condition that produces the expected observation. Separate normal
+completion from exceptional behavior that needs a controlled trigger.
+
 Describe the enduring technical target. Write a bounded Specification only when the next change
 needs a distinct scope or acceptance criteria. Reference the enduring obligations and identify the
 actual change, its observable completion and any applicable compatibility, migration or cleanup.

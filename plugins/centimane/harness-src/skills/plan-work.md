@@ -81,6 +81,29 @@ Use the sections named below in `references/procedures/plan-work.md`. Run plan c
 consumer checkout with the registered Planning bundle. Add `--increment <planning-id>` to scope
 `available` to that Increment or `check` to that Increment and its affected dependencies.
 
+When slicing delivery, start with the smallest outcome the user can exercise. Test proposed
+prerequisites against that outcome before splitting them into tasks. For example, an agent could
+locate relevant tests by reading files while permission to run commands remains open. Defer
+independent work until a consumer needs it.
+
+Link to the authoritative rule and include only the detail needed to execute the assignment. For
+each expected observation, check that the planned inputs and conditions can trigger it. Give
+exceptional paths a separate check when an ordinary journey can finish without them.
+
+When splitting an integration scenario, identify the useful outcome of each capability. Require a
+dependency only where an agreed outcome or guarantee needs it. Keep optional inputs optional outside
+the slice that requires them. State when to revisit a temporary restriction in the existing brief or
+handoff.
+
+For a protocol, stored format or shared interface change, identify active readers, writers, fixtures
+and compatibility checks before dispatch. Include the coordinated edits in the assigned writes. For
+staged delivery, state which workflows must keep working and which new entry points stay unavailable
+until their consumers are ready.
+
+Keep an unrelated baseline failure out of a new assignment unless its repair is authorized and
+belongs there. If it blocks a required check, name the affected outcome and who can resolve it.
+Shared file ownership alone does not make the repair a prerequisite.
+
 ## What can start now?
 
 Run `centimane plan available --bundle-id <bundle>`. Check scope, prerequisite chains and follow-up

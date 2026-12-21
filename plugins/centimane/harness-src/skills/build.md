@@ -66,6 +66,38 @@ authorized fallback. Resolve `acceptance-evidence` before producing and recordin
 Batch imminent keys and retain the attributable result and limitations for handoff. Resolve
 `delivery-completion` before preparing a governed deliverable.
 
+Prefer exercising the actual user path in the smallest safe implementation. Use a separate probe
+when it resolves a specific uncertainty more safely or cheaply. Identify the decision its result
+could change before asking anyone to run it. Keep conclusions within what the probe exercised.
+
+Use application observations for facts the system can establish directly. Preserve known limits when
+passing model output to another consumer. Keep those facts distinguishable from the model's
+conclusions.
+
+For external integrations, compare fixtures with authorized examples of actual responses. Include
+relevant optional fields and combinations in sanitized regression cases. Preserve ordering and
+replay requirements without retaining sensitive content.
+
+Prefer an existing fixture or harness that supports the target environment. Before waiting for an
+event, confirm the producer started and the observation channel works. Stop waiting when startup
+fails, the producer exits without the event or the channel becomes unavailable. Check the failure
+before retrying.
+
+Before copying, translating or adapting external code, confirm its source and version, applicable
+terms and permitted use for the intended distribution. Preserve required notices and attribution.
+Report unresolved obligations before incorporating that material. A behavioral comparison alone does
+not settle permission to reuse source.
+
+For a shared interface change, check both sides against the assigned scope, including fixtures and
+readers of saved data. Flag missing write authority before editing an additional consumer. Exercise
+the workflows promised at this checkpoint.
+
+Reproduce a failure with the smallest distinguishing case. If attribution matters, compare
+that case on an isolated baseline under the same conditions. Report a pre-existing failure
+separately, including whether it blocks delivery or the change makes it worse. Keep its repair
+within the authorized scope. For expensive checks or baseline comparisons, follow the safeguards
+in {{resource:resources/procedures/validation.md}}.
+
 If the WorkItem proves larger than one session, stop at the last checked, committable boundary.
 Return the delivered scope with its evidence, the remainder and a proposed split instead of
 continuing. Return any change you would make to another Planning record, such as added context or a

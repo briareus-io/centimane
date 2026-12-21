@@ -458,14 +458,16 @@ the task, writes, checks, holds and limits. For a WorkItem, whatever the role, t
 stop at its last checked boundary when it cannot complete and check the remaining work in this
 session, and to return the delivered scope, the remainder and a proposed split. Tell it to return
 changes to other Planning records, and any rule the assignment does not name, as proposals with
-evidence instead of writing them. Ask the child to report once, at completion or when blocked, and
-to include its initial context check in that report unless a mismatch blocks the work. When the
-work can produce detail too large for the report, state where it goes. Name an assigned path, and
-whether to commit it, for state that must persist. Otherwise allow a temporary file outside the
-checkout, or ask for the detail inline. A read-only role always reports inline. When a verification
-feeds completion, name the persistent path for its evidence. When a proposal will await owner
-approval, name where it persists. Use “Carry guidance in a handoff” above when a project decision
-can change the recipient's action.
+evidence instead of writing them. Request one final report including the initial context check.
+Except for Advisor, ask for an earlier alert on a blocking finding, unexpected delay or material
+change in scope or cost. Name the result that ends an investigation and where to return for a
+decision. A context mismatch that blocks work is reported immediately. When the work can produce
+detail too large for the report, state where it goes. Name an assigned path, and whether to commit
+it, for state that must persist. Otherwise allow a temporary file outside the checkout, or ask for
+the detail inline. A read-only role always reports inline. When a verification feeds completion,
+name the persistent path for its evidence. When a proposal will await owner approval, name where it
+persists. Use “Carry guidance in a handoff” above when a project decision can change the recipient's
+action.
 
 Confirm the actual checkout and role origin before consequential work. If observation requires
 launch, start with a read-only context check. Except for Advisor, tell recipients whose workflow
