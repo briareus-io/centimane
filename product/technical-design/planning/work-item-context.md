@@ -9,7 +9,7 @@ status: draft
 ---
 # Compile WorkItem context
 
-Compile the authored WorkItem brief and selected Product text once per request. Use the adopted
+Compile the authored WorkItem brief and selected knowledge text once per request. Use the adopted
 standalone `plan context` to read any current WorkItem regardless of state, including work paused
 on a dependency. The adopted `plan prepare-dispatch` command reuses the result for each
 otherwise-ready WorkItem and reports individual readiness separately from batch compatibility.
@@ -33,8 +33,8 @@ The flags `--bundle-id` and `--record` are required once in the flag form. Use
 `--bundle-id=--invoice.planning`. The JSON request uses the exact registered ID as the
 `bundle` value in both the scope and record selector. `--request` accepts a file or standard
 input with `-` and replaces both input flags. Both forms accept `--json`.
-[Common exchange and failures](../../architecture/coordination/cli-assessments.md#proposed-command-interface) ·
-[Planning selection](planning-workflow.md#resolve-record-selectors)
+[Common exchange and failures](../../architecture/coordination/cli-assessments.md#planning-command-interface) ·
+[Planning selection](./graph.md#resolve-record-selectors)
 
 Resolve the Planning selector only in the declared Planning bundle and load the authored WorkItem,
 including its reading field, using the existing Planning acquisition path. Resolve each declared
@@ -45,6 +45,12 @@ observed payload for repeated identical source and heading selectors within the 
 separate output rows if the declaration lists the source twice. Catalog and native process access
 determine what the command can read. The caller decides whether the declared reads and any
 forwarding are within the assignment. The command request contains no recipient access policy.
+Reading locators can name governing Product passages, the owning Increment's `Method`, or other
+authorized registered knowledge. Target guidance follows the applicable project-guidance lookup
+procedure. A declared locator never supplies authority to consult or disclose a rule.
+The multi-item preparation report can resolve each declared reading while containing a different
+set of material than any recipient may receive. The caller checks the recipient's allowed
+disclosure and delivery of the needed passages, including deferred ones.
 
 Determine the selected external reader's capability before the first passage acquisition. Use
 version 0.7.0 or later. Confirm the native exact-read contract, then choose the per-selection
@@ -80,7 +86,7 @@ representations outside the adapter contract. Accept an exact section's coverage
 selected section is present. Reject incompatible, incomplete or contradictory evidence before
 consuming affected rows. Read prerequisite outcomes through the existing brief path and preserve
 their evidence limits.
-[Native acquisition](planning-workflow.md#planning-graph-for-assessments)
+[Native acquisition](./graph.md#planning-graph-for-assessments)
 
 ### Handle native acquisition limits
 
@@ -152,11 +158,6 @@ the source and check native snapshot evidence. Preserve current working-tree sel
 bundle even if it also has a Git commit. Pinning a native comparison to a commit does not verify the
 contents currently selected from the working tree.
 
-Native OKF 0.6.11 accepted one selection token for `show` and `changeset digest` in an
-isolated catalog. A section read preserved the digest, a working-tree edit changed it, and
-retargeting the registered bundle invalidated the selection. A native read of the original Git
-revision delivered the original section after its working-tree version changed.
-
 For an immutable source under the exact-read design, distinguish its registered source root from a
 native materialized snapshot directory. Require native evidence of the requested and resolved
 immutable revision and the relationship of the snapshot to the verified source. Validate unchanged
@@ -219,7 +220,7 @@ Exit `0` when a report was delivered, including a report with a missing WorkItem
 declared reading. Exit `2` on malformed invocation or request. Exit `1` if execution or delivery
 cannot produce the report. An unresolved WorkItem selector has no `context`. Dispatch exposes the
 same value as `result.items[].context` for an item for which it compiled the context.
-[Dispatch output](planning-commands.md#prepare-dispatch)
+[Dispatch output](./dispatch-commands.md#prepare-dispatch)
 
 ### Present the text report
 
@@ -253,22 +254,13 @@ the report never truncates any part. Never cut, excerpt or summarize a passage; 
 omit a governing qualification while appearing delivered. Define the passage limit and the report
 target as named constants in `cli/src/plan_context.rs`.
 
-The defaults come from a consumer report whose 21 readings ranged from 588 to 123076 bytes. Its two
-Method sections and three project guidance rules were each at most 7678 bytes, while fourteen of its
-sixteen whole-body Product concepts exceeded 12 KB. The text report had 7129 lines and 608 KB. In
-twelve observed Claude Code runs, recipients read only the first 200 to 440 lines, one 200-line cut
-dropped two governing rules, and recipients fetched the Product sections they needed separately. An
-earlier design limited only the passages to 24576 bytes in total. The briareus3 report then reached
-about 39 KB, because the index, brief, prerequisites and deferred entries sat outside that total.
-That is above the display limit of about 30,000 characters observed in Claude Code, so recipients
-still received a stored file and a preview. The report target therefore counts the whole text
-report. The passage limit stays in bytes because it bounds one passage, and the report target counts
-characters because host output limits count characters and one footnote line can exceed 500 bytes.
-Measured on the briareus3 consumer report after the change, the default text report is 22,252
-characters and 245 lines, against 7129 lines and 608 KB before. Two short readings appear inline and
-19 are deferred, and the brief itself is about 12.4K characters. Treat the values as defaults to
-recalibrate from recipient observations. Changing them changes only the presentation. No target
-option is offered. A Planner narrows a large reading with a heading selection, and `--full` serves a
+Large whole-body readings and long briefs can make a report exceed the host's readable output
+limit, leaving a recipient with a preview that omits governing text. The report target counts
+the complete text because the brief, index, prerequisites and deferred entries also consume that
+budget. The passage limit counts bytes to bound each selected passage, while the report target
+counts characters for host presentation. Treat the limits as defaults to recalibrate from
+recipient observations. Choosing different defaults affects only presentation. No target option
+is offered. A Planner narrows a large reading with a heading selection, and `--full` serves a
 recipient that needs every passage in the text.
 
 The summary line is `Reading <status> for <WorkItem>` with the declared, resolved and unavailable
@@ -401,15 +393,13 @@ and failure fixtures, `cli/src/plan_context/tests.rs` for the adapter-to-report 
 The public-path tests in `cli/tests/plan_prepare.rs` exercise the minimum reader version and
 exact-read contract for both commands before any passage acquisition.
 [CLI entry and exchange](../runtime/cli.md#planning-request-and-report-implementation) ·
-[Shared reader and identity](planning-workflow.md#native-reader-and-identity-ownership)
+[Shared reader and identity](./graph.md#native-reader-and-identity-ownership)
 
 Batching can reduce passage-acquisition calls when distinct eligible passages share a source.
-In the historical OKF 0.7.0 comparison on Apple Silicon macOS, Context and Prepare Dispatch each
-used two passage calls where the earlier path used three. The singleton kept one passage call.
-Public reports matched. Across the narrow and deep/wide fixtures, the selected passages stayed
-fixed, and reader checks added native calls, transfer and median elapsed time. Use these measures
-when considering an acquisition change. Count capability and metadata-only selection calls and
-native transfer separately from the material a recipient receives.
+Reader verification adds acquisition overhead. When comparing acquisition approaches, check report
+equivalence, native calls, transfer and elapsed time, including a singleton selection. Count
+capability and metadata-only selection calls and native transfer separately from the material a
+recipient receives.
 The acquisition change preserves the checks for Planning census, graph traversal, catalog
 resolution and source digests. Compare complete outcomes at fixed reading text while varying selected
 root size, active owners, registered inactive roots, and shared writer contention. Investigate a
@@ -417,7 +407,7 @@ narrower graph or census separately and compare retained-owner coverage against 
 Any incremental source verification needs equivalent evidence after additions, removals, edits,
 and retargeting. A multi-bundle native request would need equivalent per-source bindings and
 isolation of partial results before replacing checked per-source batches.
-[Dispatch guard](planning-commands.md#prepare-dispatch)
+[Dispatch guard](./dispatch-commands.md#prepare-dispatch)
 
 The compilation seams use validated `serde_json::Value` objects so the initial units can compile
 and test independently. Each producer owns its input decoding and may use typed records within
@@ -446,7 +436,7 @@ Use the recorded state rules for these dispositions. A missing dependency, unsup
 or unconfirmed disposition for a Cancelled prerequisite remains unknown. Pass unresolved
 acquisition details in the brief's findings and scope. Compilation leaves readiness to the
 operation that requested it.
-[Recorded prerequisite rules](planning-workflow.md#assess-available-work)
+[Recorded prerequisite rules](./availability.md#assess-available-work)
 
 The acquired `reading` value is absent when undeclared. A list is an ordered array with one object
 per declaration, including duplicate locators. Each object has `declared`, the original
@@ -504,7 +494,7 @@ guarded base is absent. Before launching an independently eligible item, use a f
 with complete applicable scope and a checked base, and pass that base to Start after observing the
 launch. Exercise a missing declared reading separately and ensure that an independently ready
 context stays usable.
-[Lifecycle regression checks](planning-commands.md#lifecycle-regression-checks)
+[Lifecycle regression checks](./commands.md#lifecycle-regression-checks)
 
 For reader changes check mixed exact and preselected compatible routes. Exercise the native
 retained-passage, source and encoded-result limits independently with large or highly escaped
@@ -526,11 +516,8 @@ is gone. Check the decision against the delivered text and require the affected 
 pending when the exception is unavailable.
 [Release qualification](../runtime/harness-distribution.md#release-qualification)
 
-Historical qualification exercised the extracted Apple Silicon macOS release with OKF 0.7.0.
-Repository-local recipients in Codex and Claude Code used the supplied exception, applied a fresh
-source change, and held when the required heading was absent. The same replay held launch when the
-guarded base was absent. Marketplace activation, production access controls, network performance and
-rollout require evidence from their own deployment.
+Marketplace activation, production access controls, network performance and rollout require evidence
+from their own deployment.
 
 ### Check the text presentation
 
@@ -578,12 +565,11 @@ missing or miscounted end line and JSON that omits text or requires a new field.
 declaration's index line and row; a check of output length alone would accept a renderer that drops
 rows.
 
-After the change, replay a large consumer report read-only. Expect the report to stay within the
-target or carry the overflow note, and every declaration to appear in the index with its outcome.
-Governing passages that do not fit are deferred with an exact Read command and never cut; short
-passages are inline when room remains. On the measured report only two short readings are inline,
-because the 12.4K brief and 19 deferred entries leave about 1.7K; a brief planned with heading
-selections leaves more room. A formatter check does not establish what a host recipient read.
+Replay a large representative report read-only. Expect the report to stay within the target or carry
+the overflow note, and every declaration to appear in the index with its outcome. Governing passages
+that do not fit are deferred with an exact Read command and never cut. Short passages are inline
+when room remains. A brief planned with heading selections can leave more room. Observe host
+recipient receipt separately from formatter checks.
 
 ## Invoice export example
 
@@ -599,7 +585,7 @@ check even if the writer returns success. When comparing assignment delivery pat
 executor the same brief and governing passages and check whether it identifies that edit and
 rejects empty output. Compare source correctness, retrieval turns, input tokens including delivered
 text, and time to identify the first edit. Count native calls separately from model-mediated turns.
-[Standalone adoption comparison](planning-workflow.md#adopt-a-centimane-planning-operation)
+[Standalone adoption comparison](./workflow.md#adopt-a-centimane-planning-operation)
 
 ```yaml
 reading:

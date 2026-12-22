@@ -39,7 +39,7 @@ can find the source even when several bundles use the same local ID.
 
 The [common discovery design](../../technical-design/runtime/project-guidance.md#common-discovery-design)
 describes this intended entry point. The shipped
-[structural checker](../../technical-design/runtime/project-guidance.md#invoke-the-structural-checker)
+[structural checker](../../technical-design/runtime/project-guidance-cli.md#invoke-the-structural-checker)
 uses `centimane guidance check --target "$PWD"` for an authoring check.
 
 A reader can narrow discovery by decision or skill. A bundle can offer additional filters over the

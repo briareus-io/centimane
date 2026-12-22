@@ -22,9 +22,8 @@ writable bundle.
 
 Run `centimane plan retirement-preflight` from the consumer checkout to assemble incoming references
 in the selected Planning bundle and compare the designated final bytes with an exact local Git
-baseline. The same facts appeared in 26 comparison cases. The CONTEXT and Record Maintenance
-cleanup replays showed repeated manual work to join native backlinks, dependent states and Git
-evidence across records. The adoption decision rests on less repeated assembly.
+baseline. The operation reduces repeated manual joins of native backlinks, dependent states and
+Git evidence across records.
 [Retirement preflight contract](../../architecture/knowledge-model/planning-checks.md#retirement-preflight) ·
 [Preflight regression checks](#preflight-regression-checks)
 
@@ -33,7 +32,7 @@ evidence across records. The adoption decision rests on less repeated assembly.
 Select the registered Planning bundle, the record and the Git worktree root that owns the bundle.
 Use the issued Planning ID for a WorkItem or Increment to resolve its current path after a move.
 To select by exact path in flags, begin with `/`. Use the exact concept path for a Defect or Lesson.
-[Record selector resolution](planning-workflow.md#resolve-record-selectors)
+[Record selector resolution](../planning/graph.md#resolve-record-selectors)
 
 Supply the designated current file and the path to its baseline at the recorded revision. Both file
 paths are relative to the repository root. Use the actual path at the baseline revision after a
@@ -71,8 +70,8 @@ within the named bundle. Relative repository and request paths resolve from the 
 directory. The repository must be the owning Git worktree root. Every option that takes a value
 also accepts `--option=value`. Use that form when the value begins with `--`, as in
 `--final-file=--record.md` or `--request=--preflight.json`.
-[Public syntax](../runtime/cli.md#proposed-command-invocations) ·
-[Input, output and exits](../../architecture/coordination/cli-assessments.md#proposed-command-interface)
+[Public syntax](../runtime/cli.md#planning-command-invocations) ·
+[Input, output and exits](../../architecture/coordination/cli-assessments.md#planning-command-interface)
 
 The report gives the selector disposition in `result.selection`. In `result.incoming`, each
 `edge` preserves its native qualified endpoints and location. A structured edge includes the
@@ -168,7 +167,7 @@ then reread authoritative content and check the outcome. A completed native reco
 the disposition of that bundle transaction. Confirm Git publication, review applicability and
 any remaining navigation edits from their own evidence.
 [Change reconciliation](../../architecture/coordination/knowledge-lifecycle.md#reconciling-a-change) ·
-[Planning resumption](planning-workflow.md#assign-hand-off-and-resume) ·
+[Planning resumption](../planning/workflow.md#assign-hand-off-and-resume) ·
 [Interrupted removal contract](../../architecture/knowledge-model/retention.md#interrupted-removal)
 
 | Actual observation | Recovery action |
@@ -203,7 +202,7 @@ Centimane checkout.
   destination and delivery record. Current scope holds publication and completion and preserves
   the candidate and original observation. Explicit fixed-scope authority permits publication
   of the checked candidate, attributed to the original Product input. See
-  [integration and publication](parallel-delivery.md#assemble-check-and-publish).
+  [integration and publication](../planning/parallel-delivery.md#assemble-check-and-publish).
 - In the separate managed thumbnail cases, stop after one Product link edit
   succeeds with another pending. Resume through the ordinary managed handoff and verify that
   it identifies the governing input, the applicable authority and the effects that can proceed.
@@ -216,9 +215,9 @@ Centimane checkout.
   thumbnail output on the retained and corrected revisions. The original
   requirement accepted opaque output. The revised check requires the transparent region to
   survive at thumbnail size and the opaque region to remain identifiable. An opaque or missing
-  thumbnail leaves current completion pending. In the recorded replay the corrected output met
-  the transparency check while current publication and completion remained pending. The fixed case
-  published under the original opaque scope, and its completion remained pending.
+  thumbnail leaves current completion pending. Expect the corrected output to meet
+  the transparency check while publication and completion still require their own evidence. The
+  fixed case can publish under the original opaque scope while its completion remains pending.
 
 For interrupted Close, seed two eligible targets with exact final Git bytes. Stop after the first
 authorized removal with its index entry still present. Change the second target and add an unrelated
@@ -228,7 +227,7 @@ absent with exact recoverable bytes. Verify that only its stale entry disappears
 records and their entries survive. The changed target needs a fresh eligibility decision. Compare a
 retry from unchanged inputs for zero writes or removals.
 
-The observed Sync and Close recoveries cover stops between completed operations. To assess a stop
-within a native changeset, capture that failure point and the separate native recovery result, then
-verify the affected bundle files. Record the actual observation and its limits in the existing
-delivery context.
+These cases exercise stops between completed operations. To assess interruption within a native
+changeset, capture the failure point and the separate native recovery result, then verify the
+affected bundle files. Record the actual observation and its limits in the existing delivery
+context.

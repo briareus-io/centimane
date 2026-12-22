@@ -89,33 +89,35 @@ Size each WorkItem so that one assignee starting from a fresh session can comple
 and its local check in that session. A coordinating session may run several WorkItems in sequence.
 The size applies to each executing assignment, not to the coordinator.
 
-The target states its unit of size in its `work-planning` guidance, for example a number of
-source rows, one topic cluster or one receiving concept family. A target whose work draws on a
-corpus, ledger or other queue sets that unit before planning work from it. Without a target unit,
-the Planner estimates the reading, changes and check the item needs and confirms that they fit
-one session at the intended model and effort. A scope defined as a whole group, corpus or open
-queue, or one that ends only when a queue is empty, is oversized whatever its reading list, write
-scope and check.
+A target may define a unit of size in its `work-planning` guidance, such as a number of source
+rows or one topic cluster. The Planner assesses the bounded reading, changes and local check for the
+actual contribution at the intended model and effort. A small group whose full scope is known may
+fit. An open queue, a completion condition that depends on exhausting an unbounded queue, or a
+scope whose size cannot be assessed is insufficiently bounded for dispatch.
 
-A WorkItem is oversized when finishing it needs another executing session, other than a resume
-after an external interruption, such as a host failure, that left the remaining work unchanged.
-Running out of context is not an interruption. The executor stops when it judges
-that it cannot complete and check the remaining work within its session, or when it reaches a
-context limit the target sets for executing sessions. A coordinator that reaches its own rollover
-point with a WorkItem still open treats that WorkItem as oversized. Split or convert an oversized
-WorkItem under [replan in place](#replan-in-place) rather than continuing it in another session.
+A WorkItem is oversized when finishing and checking it needs another executing session, other
+than a resume after an external interruption, such as a host failure, that left the remaining work
+unchanged. Running out of context is not an external interruption. The executor stops at a checked
+boundary when it judges that it cannot complete and check the remaining work within its session,
+or when it reaches a context limit the target sets for executing sessions. A coordinator reaching
+its own rollover point reassesses open WorkItems from actual execution progress and remaining work.
+A WorkItem that still fits its executing session remains eligible under the normal readiness rules.
+Split or convert an oversized WorkItem under [replan in place](#replan-in-place) before assigning
+its remaining work to a new executing session.
 
-Detail the next few WorkItems the plan will dispatch. State the undetailed remainder of an Increment
-in its checkpoint and body. For known future work that will be detailed later, create a placeholder:
-a `Planned` child Increment with an outcome and integration check and no `Planned` or `Active`
-WorkItems yet. Its only open members, if any, are nested placeholders. Dependents can depend on it
-from the start, and detailing it adds members without changing its ID or their dependencies. Record
-the placeholder's own ordering in its `depends_on`. The members it gains inherit it. Do not use a
-placeholder WorkItem, because work that will be planned later rarely fits one session and would
-need converting. The Planner details a placeholder as its own session-sized planning step
-before it becomes next. When a ledger kept as a [working artifact](#working-artifacts) tracks
-per-source progress, a WorkItem names the rows or selector it covers and leaves row status in the
-ledger.
+Detail the WorkItems needed for upcoming execution. State the undetailed remainder of an Increment
+in its checkpoint and body. When a known future outcome needs an identity for ordering but will be
+detailed later, create a placeholder, a `Planned` child Increment with an outcome and integration
+check and no `Planned` or `Active` WorkItems yet. Its only open members, if any, are nested
+placeholders. Dependents can depend on it from the start, and detailing it adds members without
+changing its ID or their dependencies. Record the placeholder's own ordering in its `depends_on`.
+The members it gains inherit it. A WorkItem must already describe a bounded contribution, so use
+an Increment for undetailed future work. The Planner details a placeholder when doing so serves
+upcoming work and the necessary planning inputs are available. Planning may proceed while earlier
+work is still pending, provided the Planner can establish the inputs needed for the detailed scope.
+The new members remain subject to inherited execution prerequisites. When a ledger kept as a
+[working artifact](#working-artifacts) tracks per-source progress, a WorkItem names the rows or
+selector it covers and leaves row status in the ledger.
 
 ## Execution dependencies and waves
 
@@ -188,8 +190,9 @@ known. A private implementation choice stays with the assignee.
 [Decisions used by parallel work](../coordination/knowledge-lifecycle.md#decisions-used-by-parallel-work) ·
 [Record baselines](retention.md#exact-revisions)
 
-Use the optional `reading` list to select specific Product text for context compilation. Keep the
-list as locators and purposes. The owning Product concepts carry the text.
+Use the optional `reading` list to select specific governing passages for context compilation. Keep
+the list as locators and purposes. The corresponding Product, Planning, guidance or other eligible
+knowledge owners carry the text under the reading declaration and consultation rules.
 [WorkItem context](work-item-context.md#reading-declaration)
 
 ### Increment technical detail
@@ -318,21 +321,13 @@ from evidence at the time of inspection. The assessment is read-only.
   blocked, including integration or verification work when applicable. If any required action can proceed, the
   Increment has actionable work. If the remaining evidence is incomplete, show what is unknown.
 - A placeholder Increment needs planning. Its dependents are `Planned` WorkItems whose own or
-  inherited prerequisites include it and `Planned` or `Active` Increments that declare it. Its own
-  effective prerequisites set the timing:
-  - While any of them has not started, planning can wait. That includes a `Planned` record,
-    another placeholder, an unresolved prerequisite and a `Cancelled` one without a confirmed
-    disposition.
-  - When all of them are `Done`, or it has none, planning is due when a dependent's other
-    effective prerequisites are all `Done`, or when no `Planned` WorkItem elsewhere under its
-    parent has its prerequisites met.
-  - When none is unstarted and some are still `Active`, planning is due only when no `Planned`
-    WorkItem elsewhere under its parent has its prerequisites met. The Planner then details it
-    while the earlier stage finishes. A dependent still waits on the active stage through the
-    placeholder.
-
-  A placeholder nested in another placeholder is due when the outer one is, subject to its own
-  prerequisites. The timing does not depend on which Increment the reader selected. Otherwise it
-  can be detailed later.
+  inherited prerequisites include it and `Planned` or `Active` Increments that declare it. Assess
+  whether detailing it would advance upcoming work and whether its planning inputs are available.
+  Its dependents' effective prerequisites and the placeholder's own effective prerequisites help
+  identify upcoming need. A dependent must still wait on the placeholder's delivered outcome as
+  required by the dependency graph, including prerequisites inherited when members are detailed.
+  A read-only assessment may flag a placeholder based on recorded prerequisites and nearby ready
+  work, but this signal does not settle planning readiness or urgency. The Planner and Orchestrator
+  use current inputs and coordination needs to decide when to detail it.
 
 Waves group planned parallel work. Readiness and compatible write scopes govern dispatch.

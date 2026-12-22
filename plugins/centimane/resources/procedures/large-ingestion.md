@@ -64,8 +64,9 @@ archive and is removed with it.
 
 ## Plan the work
 
-Use `plan-work` for sizing, placeholder Increments and the Increment `Method`. Size WorkItems in
-the target's unit, each naming the rows it covers. Give parallel authors disjoint write scopes.
+Use `plan-work` for sizing, placeholder Increments and the Increment `Method`. Size WorkItems to fit
+one executor session and any applicable target size unit, each naming the rows it covers.
+Give parallel authors disjoint write scopes.
 Route intent and behavior to the Analyst through `elicit`, architecture and technical design to
 the Architect through `refine`, and code questions to the Explorer.
 

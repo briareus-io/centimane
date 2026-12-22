@@ -11,9 +11,13 @@ status: draft
 ---
 # Codex host integration
 
-When a configuration selects Codex, Centimane generates role and skill files in the format Codex
-reads. It also generates a repository entry file in that format if the configuration selects one.
+The shared marketplace supplies Codex-discoverable skills and native role TOMLs. Adopt registers
+the selected package's role directory in the approved native scope. Codex uses the canonical role
+slug for managed dispatch and the host's inherited skill discovery and permissions.
+The dispatcher supplies model and effort from target guidance. Role instructions govern authority
+and read-only limits under the inherited sandbox.
+[Marketplace installation](../../../technical-design/runtime/harness-distribution.md#marketplace-installation) ·
+[Native host serialization](../../../technical-design/runtime/assets-and-hosts.md#serialize-native-outputs)
 
-A configuration can select Codex alone or with [Claude Code](claude.md). The shared rules for every
-host, including what Centimane generates for each, are in
-[host integration](../../dimensions/host-integration.md).
+The shared [host integration](../../dimensions/host-integration.md) obligations also apply to
+[Claude Code](claude.md).

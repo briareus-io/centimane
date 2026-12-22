@@ -29,7 +29,7 @@ A likely fix reports strongly connected components and one shortest witness per 
 the current witness format.
 
 The structural check design is in
-[Check plan structure](okf://product.main/technical-design/knowledge/planning-workflow.md#check-plan-structure).
+[Check plan structure](okf://product.main/technical-design/planning/structure.md#check-plan-structure).
 
 ## Resolution
 
@@ -42,7 +42,7 @@ path format, rotation and sorting are unchanged. `plan add` reports the same pat
 `planning-cycle` findings and `plan depend` in its `existing-cycle` warnings, so both can list a
 cycle the earlier search missed. `plan depend` refusals still use the return path from each added
 step. The rule is in
-[Check plan structure](okf://product.main/technical-design/knowledge/planning-workflow.md#check-plan-structure).
+[Check plan structure](okf://product.main/technical-design/planning/structure.md#check-plan-structure).
 
 The public tests in `cli/tests/plan_check_cycles.rs` cover the D/E shape above, a three-record
 cycle with a chord, two disjoint cycles and overlapping cycles through membership and inherited

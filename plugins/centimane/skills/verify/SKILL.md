@@ -239,12 +239,17 @@ missing evidence needed next with its route. Instances of one finding may be giv
 examples. Distinct findings may not. A question for the producer is such an item. Continue the other
 eligible checks.
 
+When named checks pass but an additional case defeats a broader governing guarantee, report the
+passing checks and the counterexample together. State the consequence for that guarantee and whether
+dependent work can proceed under the governing criteria.
+
 The result carries the scope and the configurations of the candidate you reached, one line for each
 material obligation established with its supporting check, evidence reused and its source, and the
 uncertain judgments with what limits them. When the candidate changes, check whether the earlier
 observations still apply, repeat the affected checks and say which observations still apply. For a
 passing assessment that feeds completion, identify the evidence Orchestrate or Sync can use, where
-it persists, and any remaining checks. Do not list passing cases.
+it persists, and any remaining checks. Omit routine passing cases except those needed to explain a
+finding.
 
 For a selected skill evaluation, follow “Observe and report” in [the shared guidance](../../resources/procedures/skill-evaluation.md).
 

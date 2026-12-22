@@ -225,8 +225,8 @@ for the intended executor”.
   assign remaining obligations to follow-up contributions or record each authorized deferral and
   owner. Cite the governing passage for each contradiction and resolve it with the responsible
   owner before the affected handoff.
-- Carry project guidance that can change a decision in the brief and `reading` entries. Follow
-  “Carry guidance in a handoff” in
+- Carry project guidance that can change a decision in the brief and applicable `reading`
+  entries. Follow “Carry guidance in a handoff” in
   [the shared guidance](../../resources/procedures/project-guidance.md#carry-guidance-in-a-handoff).
 - Check that a fresh session at the intended binding can start from each brief and its sources.
   Return the settled scope by record, the first contribution Orchestrate can assign to Builder, why

@@ -30,7 +30,7 @@ Start with the decisions the next change depends on. Centimane describes this pr
 Suppose one contributor owns the worker and another owns the caller. Record the assignments in
 Planning and point them to the Product design for cancellation. The caller's contributor can
 recover the agreed interface in a fresh session. Both contributors can find the same behavior
-when deciding what to test. See [Assign, hand off and resume](../product/technical-design/knowledge/planning-workflow.md#assign-hand-off-and-resume).
+when deciding what to test. See [Assign, hand off and resume](../product/technical-design/planning/workflow.md#assign-hand-off-and-resume).
 
 If the project uses Guidance, the agent coordinating the work can consult the repository's rules
 when choosing a model for each assignment. Centimane's own checkout has examples for

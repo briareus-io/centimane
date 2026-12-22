@@ -139,12 +139,13 @@ wait conditions in prose.
 
 ## Consumer
 
-A **consumer** is anyone or anything that uses a capability: a human user, an API caller, an integrating system, another agent. "User" is a subclass of consumer.
+A **consumer** is anyone or anything that uses a capability, including a human user, an API
+caller or an integrating system. A user is a kind of consumer.
 
 ## Intent
 
-Intents nest: one product intent, with sub-intents per major area (e.g. the platform vs the coding
-agent).
+Intents nest. A fictional library system might have a product Intent with separate child Intents for
+lending services and collection stewardship.
 
 An intent contains:
 
@@ -162,30 +163,41 @@ An intent contains:
 ## Capabilities
 
 - **Capability** — the single term; capabilities nest. A sub-capability is a capability with a parent. "Feature" is not used.
-- **Capability variant** — a behavioural alternative a consumer could observe, e.g. synchronous vs asynchronous sub-agents, foreground vs background tool calls.
-- **Acceptance criterion** — a condition a variant must meet to count as implemented. Each criterion has exactly one owning capability and explicit applicability to one or more variants/configurations. Reuse across variants is by reference, not copied definitions.
-- **Dependency** — a true product fact: "asynchronous sub-agents require messaging". Build order is not recorded here.
+- **Capability variant** — an alternative in consumer-facing behavior, such as borrowing a
+  reserved book for pickup or delivery.
+- **Acceptance criterion** — an observable success or failure condition the scoped behavior must
+  meet to count as implemented. Each criterion has exactly one owning Capability and explicit
+  applicability to one or more variants or configurations. Reuse across variants is by reference.
+- **Dependency** — a product fact, such as loan renewal requiring the lending capability. Build
+  order belongs in Planning.
 
-The variant test: if a consumer could observe the difference, it is a capability variant; otherwise
-it belongs to the architecture.
+A Variant defines a distinct consumer-facing behavior or outcome. An Option defines a design choice,
+which may itself be observable through configuration, deployment or another interface. For example,
+a library may use local or hosted catalog storage. If the choice also changes promised behavior,
+describe that behavior in the Capability and its applicable Variants and Criteria, and record the
+design choice in the owning Dimension and Option.
 
 ### Criterion properties
 
 - **Classification tags** — optional tags such as integration or hardening can help find criteria. Check all applicable obligations, including untagged ones.
-- **Manual flag** — for criteria that cannot be automated (e.g. "the TUI feels responsive").
-  A person observes them; a manual flag alone is not evidence.
+- **Manual flag** — for criteria requiring a human judgment, such as the legibility of a printed
+  shelf map at its intended size. A person observes them; a manual flag alone is not evidence.
 - **Accepted deviations** — a known, accepted failure recorded on the criterion with a short reason,
-  e.g. a TUI flicker. [Product assurance](product-assurance.md#accepted-deviations-and-completion)
-  owns when one may be accepted and removed.
+  for example, a label wraps at a supported screen width.
+  [Product assurance](product-assurance.md#accepted-deviations-and-completion) owns when one may
+  be accepted and removed.
 
 ## Architecture
 
 - **Subsystem / component** — structural units. Components state which capabilities they realise.
 - **Interface** — an entry point exposed by a subsystem or component. A system may have several.
 - **Contract** — an agreement on behaviour and data between parties. An interface may implement more than one contract. Contributors agree on a shared contract before work that relies on it.
-- **Dimension** — a family of architectural choices, e.g. messaging, topology and placement.
-- **Option** — a specific choice within a dimension, e.g. topology option: tree, DAG, graph with cycles; placement option: local, remote.
-- **Invariant** — a hard, checkable rule. Scoped globally ("every component is an actor", "everything runs in a sandbox") or per dimension (message delivery and ordering guarantees). An option may add guarantees but never weaken an invariant.
+- **Dimension** — a family of architectural choices, such as catalog storage or search indexing.
+- **Option** — a specific choice within a dimension, such as a single catalog store or
+  replicated storage.
+- **Invariant** — a hard, checkable rule. Scoped globally (every loan has a unique identifier)
+  or per Dimension (every catalog storage Option preserves recorded loans during recovery). An
+  Option may add guarantees but never weaken an invariant.
 - **Architecture principle** — a technical priority, e.g. "prefer immutability".
 
 ### Principle placement
@@ -201,9 +213,13 @@ priorities in the prose of their owning definition.
 
 No separate element; placed by scope:
 
-- The **concern** ("responsiveness over throughput") is a principle.
-- A system-wide **guarantee** ("no message is lost", "every call has a timeout") is an invariant. Invariants stay true or false.
-- A measurable **target** ("a tool call starts within 200 ms") is an acceptance criterion. Consumer-facing targets belong in criteria. Protocol constants and contractual bounds belong in contracts, which may reference the applicable criterion without copying its promise.
+- The **concern** (prioritize accurate availability over faster search results) is a principle.
+- A system-wide **guarantee** (a confirmed loan remains recorded after recovery) is an invariant.
+  Invariants stay true or false.
+- A measurable **target** (catalog search returns results within 200 ms under the stated workload)
+  is an acceptance criterion. Consumer-facing targets belong in criteria. Protocol constants and
+  contractual bounds belong in contracts, which may reference the applicable criterion without
+  copying its promise.
 
 ## Technical design
 

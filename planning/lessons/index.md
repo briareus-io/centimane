@@ -103,7 +103,7 @@ for the ordinary handoff and current Add interface.
   comparisons.
 - **Role migration.** The [migration guide](../../package/harness-src/resources/distribution/README.md#migrate-builder-and-surveyor-callers)
   directs callers to the canonical selectors. The
-  [role identity and migration design](../../product/technical-design/runtime/guidance-selected-model-selection.md#native-role-identity-and-migration)
+  [role identity and migration design](../../product/technical-design/runtime/guidance-selected-model-selection.md#native-role-identity)
   describes caller migration and post-upgrade discovery. The
   [marketplace checkpoint](../increments/index.md#marketplace-builds-and-model-selection)
   and archived `verify-role-identity-across-model-tiers.md` preserve the original investigation.

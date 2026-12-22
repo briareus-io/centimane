@@ -7,7 +7,6 @@ realizes:
 - /architecture/knowledge-model/bundle-setup
 status: draft
 ---
-
 # Initialize and check consumer bundles
 
 Adopt uses native OKF and the packaged starter files to prepare the selected consumer bundle.
@@ -60,13 +59,15 @@ working directory and effective OKF settings can still change the resolved roots
 override affecting the selected sources. Select the registered identity with `--bundle-id`
 when reading a dependency directly. Use qualified references across bundles.
 
-An isolated two-checkout check with OKF 0.6.12 exercised this arrangement. The first checkout
-registered its own Product bundle. The second registered its own Product and the first checkout's
-bundle under the same identity used at its owning checkout. An unqualified read from each
-checkout read its own default. A dependency read from the second checkout selected the first
-Product by ID, and a qualified reference resolved when both were in scope. The first catalog
-reported the second bundle ID as unknown. An explicit selection of the second catalog from the
-first checkout used the second catalog's default in that fixture. A separate lookup with
-competing launch-local OKF configuration resolved a different bundle root.
-[Effective target lookup](../runtime/project-guidance.md#native-lookup-and-bounded-reads)
+Exercise this arrangement with two isolated consumer checkouts. Register a Product bundle in
+each and also register the first checkout's bundle in the second catalog, using its owning
+identity. Check that an unqualified read from each checkout selects its own default. From the
+second checkout, read the first Product by ID and resolve a qualified reference with both bundles
+in scope. The first catalog should report the unregistered second bundle ID as unknown. Select the
+second catalog explicitly from the first checkout and check its default under the tested settings.
+Repeat with competing launch-local OKF configuration. Verify the effective root and report a
+divergence from the intended root before relying on the read. These checks establish native
+catalog and source selection in the exercised settings; managed host lookup requires its own
+qualification.
+[Effective target lookup](../runtime/project-guidance-cli.md#native-lookup-and-bounded-reads)
 [Repository catalog arrangement](../../architecture/knowledge-model/bundle-setup.md#repository-catalogs-and-cross-repository-assignments)

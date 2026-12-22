@@ -433,10 +433,11 @@ pub(crate) fn assess_selected(
 /// Reports placeholder Increments: `Planned` Increments whose only open members are other
 /// placeholders. A placeholder holds the place of future work in the dependency graph until the
 /// Planner details it. Its own effective prerequisites, which it declares or inherits from its
-/// owners, gate the timing:
+/// owners, inform an advisory estimate of planning timing. Actual need and readiness determine
+/// when to detail it.
 ///
-/// - While any of them has not started, planning can wait.
-/// - When all of them are `Done`, or there are none, planning is due when a dependent waits on
+/// - While any of them has not started, the estimate is later.
+/// - When all of them are `Done`, or there are none, the estimate is due when a dependent waits on
 ///   nothing else that is not `Done`, or when no `Planned` WorkItem elsewhere under its parent
 ///   has its prerequisites met.
 /// - When the rest are `Done` and some are `Active`, only the second trigger applies, because a
@@ -475,9 +476,9 @@ fn placeholders(
             &mut ready,
         );
         let reason = if due {
-            "Placeholder Increment without Planned or Active WorkItems; detail it before it becomes next."
+            "Placeholder Increment without Planned or Active WorkItems; advisory estimate suggests planning now if needed and ready."
         } else {
-            "Placeholder Increment without Planned or Active WorkItems; detail it before it is needed."
+            "Placeholder Increment without Planned or Active WorkItems; advisory estimate suggests planning later unless needed and ready sooner."
         };
         rows.push(json!({
             "increment": identity, "planning_id": planning_id, "due": due,

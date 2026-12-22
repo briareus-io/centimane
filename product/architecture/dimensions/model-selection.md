@@ -5,7 +5,6 @@ description: How Centimane selects and reports model and effort for a role insta
 refinement: Sketched
 status: draft
 ---
-
 # Model selection
 
 A model binding specifies one model and one effort setting for a host. A model tier names a set of
@@ -14,8 +13,6 @@ assess task complexity, then use its model selection policy to map the assessed 
 tier and resolve the pair for the host. A policy can also supply an applicable pair directly.
 
 The marketplace uses [guidance-selected bindings](../options/model-selection/guidance-selected-bindings.md).
-The former renderer used [configured tiers](../options/model-selection/configured-bindings.md)
-when generating native roles.
 
 [Dispatch](../coordination/workflow.md#select-an-agent-for-dispatch) selects an eligible fixed
 role for the target. Model selection supplies its model and effort. An owner or authorized delegate may select a different model or effort

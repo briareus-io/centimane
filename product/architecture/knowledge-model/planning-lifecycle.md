@@ -140,4 +140,4 @@ information that the native operation still needs.
 Interrupted writes use native recovery. The resulting Planning record establishes what was
 recorded. Host and repository evidence establish what occurred outside Planning. Product edits,
 Git publication, and host actions each retain their own authority and failure boundary.
-[Planning command technical design](../../technical-design/knowledge/planning-commands.md)
+[Planning command technical design](../../technical-design/planning/commands.md)

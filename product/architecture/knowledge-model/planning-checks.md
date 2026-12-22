@@ -116,7 +116,7 @@ competition for resources. A result applies to its inspected evidence. The respo
 rechecks live conditions before dispatch and exercises assignment authority through the normal
 handoff.
 [Availability](planning-model.md#inferred-blockers-and-next-available-work) ·
-[Parallel listing design](../../technical-design/knowledge/planning-workflow.md#list-parallel-work)
+[Parallel listing design](../../technical-design/planning/parallel-assessment.md#list-parallel-work)
 
 ### Current execution evidence
 
@@ -135,8 +135,8 @@ Recorded state and Git status alone supply no complete inventory of writers or r
 
 Report a known blocker even when another required fact is unknown. Recheck applicability before
 handoff and preserve findings for independent assignments when an observation no longer applies.
-[Execution inputs](../../technical-design/knowledge/planning-workflow.md#compare-current-execution-evidence) ·
-[Assignment preparation](../../technical-design/knowledge/planning-commands.md#prepare-dispatch)
+[Execution inputs](../../technical-design/planning/parallel-assessment.md#compare-current-execution-evidence) ·
+[Assignment preparation](../../technical-design/planning/dispatch-commands.md#prepare-dispatch)
 
 ## Attributed scope
 

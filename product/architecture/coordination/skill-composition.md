@@ -157,7 +157,7 @@ outside scope and unresolved. Continue eligible independent work. Routine use of
 default needs no separate guidance announcement. When guidance affects a result or leaves it
 pending, make the target, governing source or gap, and consequence recoverable in the report or
 handoff. Apply any evidence requirements already in scope.
-[Consultation results](../../technical-design/runtime/project-guidance.md#consultation-results)
+[Consultation results](../../technical-design/runtime/project-guidance-cli.md#consultation-results)
 
 Managed dispatch from the marketplace package requires an explicit owner-authorized pair before managed launch.
 The assignment target can enroll shared team defaults or authorize a pair directly. Dispatch
@@ -183,8 +183,9 @@ depends on them.
 A project selection can name a supporting skill and when its use matters. The host supplies the
 skill's actual identity and availability. Where guidance permits a fallback, apply it and explain
 the resulting scope. If a required skill or source is unavailable, identify which result remains
-pending. Use [source composition](../assets/composition.md#selection) for deliberate replacement
-of a shared procedure. Guidance can inform a role's decision or identify an owning definition for
+pending. A project can supply its own discoverable skill and enroll guidance that declares when to
+consult it. Changes to shared procedures use the maintained package source and
+[composition agreement](../assets/composition.md#shared-deployment-and-source-ownership). Guidance can inform a role's decision or identify an owning definition for
 a Planning handoff. Writes and external actions follow the assignment, host permissions and
 [role authority](role-authority.md). Planning owns its records and may link to governing Product
 concepts under the [knowledge ownership invariant](../invariants/knowledge-ownership.md).

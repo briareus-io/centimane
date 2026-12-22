@@ -64,7 +64,7 @@ const AVAILABLE_HELP: &str =
 Options:
   --bundle-id <bundle>   Registered Planning bundle (use --bundle-id=<id> if it starts with --)
   --increment <record>   Increment Planning ID or exact concept path beginning with /
-  --compact             Report prerequisite dispositions and placeholder Increments
+  --compact             Report prerequisite dispositions and advisory planning estimates for placeholders
   --record <work-item>   Explain one Planned WorkItem selected by Planning ID or exact concept path
   --request <file|->     Read a JSON request from a file or standard input
   --json                Write the report as JSON

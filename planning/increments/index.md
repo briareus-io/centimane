@@ -29,7 +29,7 @@ both orders of owner release and contract reconciliation, then checked completio
 normal command. The fixture interruptions occurred between completed operations.
 
 The [interrupted Sync and Close](../../product/technical-design/knowledge/git-history.md#replay-interrupted-sync-and-close)
-and [contract drift](../../product/technical-design/knowledge/planning-workflow.md#replay-resumption-after-contract-drift)
+and [contract drift](../../product/technical-design/planning/workflow.md#replay-resumption-after-contract-drift)
 designs describe the replay cases.
 
 ### GUIDANCE-DISCOVERY
@@ -195,7 +195,7 @@ scope.
 ### PARALLEL-DELIVERY
 
 Use the [dispatch checks](../../product/technical-design/runtime/assessment-workflows.md#evaluate-dispatch-choices)
-and [reconciliation checks](../../product/technical-design/knowledge/parallel-delivery.md#check-parallel-reconciliation)
+and [reconciliation checks](../../product/technical-design/planning/parallel-delivery.md#check-parallel-reconciliation)
 to qualify a selected candidate. The original pilot Specification has been
 [retired](../index.md#retired-product-specifications).
 

@@ -31,8 +31,8 @@ ownership.
 When the WorkItem already records an observed start by another actor, establish before dispatch
 whether that writer has stopped or released its claim and which effects it left. State in the brief
 whether the recipient replaces or continues that start, and give the observed state to continue
-from. If ownership cannot be established, hold the dispatch and report the open condition.
-Assign parallel OKF writers disjoint bundles or sequence their writes.
+from. If ownership cannot be established, hold the dispatch and report the open condition. Assign
+parallel OKF writers disjoint bundles or sequence their writes.
 
 ### Recorded WorkItem handoff
 
@@ -74,6 +74,10 @@ observing. Put available assignment, hold and scope facts on the selected WorkIt
 facts omitted, obtain the missing observations, then rerun preparation with the updated file.
 Use the same file for Parallel while its observations still apply.
 
+Before preparing dispatch, follow “Check declared readings before retrieving them” in the shared
+project guidance procedure for all selected WorkItems. Prepare only the items whose full declared
+reading set can be retrieved within the checked source scope.
+
 ```sh
 centimane plan parallel --bundle-id invoice.planning --increment EXPORT --builders 2 \
   --execution-file execution.json
@@ -108,6 +112,14 @@ route to retrieve the same observation is sufficient when the recipient can use 
 current-source work, refresh affected facts, scope and passages when currentness is uncertain. Carry
 applicable instructions and unresolved findings through a route the recipient can use. The
 Orchestrator launches and records confirmed starts.
+
+For a WorkItem's declared Increment `Method`, carry the checked heading and its source in the
+owning Planning bundle. Read it within the assignment's scope. For a declared project guidance
+reading, follow “Carry guidance in a handoff” in the shared project guidance procedure. Establish
+the applicable decision, strict check and source scope before relying on the passage. A same-source
+recipient can reuse the checked observation under that procedure; a current-source recipient
+refreshes it as required. A carried reading neither expands write authority nor replaces the
+recipient's required early listing.
 
 For detached passages, preserve relative links as authored and retain the containing concept's
 qualified source. Resolve a governing link from that concept in the checked source state. Confirm
@@ -212,7 +224,8 @@ okf --bundle-id invoice.planning changeset apply --require-ontology-gate \
 ### Reread a brief
 
 For a standalone reread, or as a fallback after checking readiness and compatibility when
-preparation is unavailable, retrieve each relevant brief with `plan context`.
+preparation is unavailable, follow “Check declared readings before retrieving them” in the shared
+project guidance procedure before retrieving each relevant brief with `plan context`.
 
 ```sh
 centimane plan context --bundle-id invoice.planning --record EXPORT-2
@@ -222,8 +235,11 @@ Use the report's record identity, authored brief, prerequisite findings, write r
 declared passages for the assignment. Read the text report to its `End of WorkItem context` line;
 without that line you have not seen the whole report. The text shows passages in full while they fit
 its size target and defers the rest with an exact `Read:` command; check the index for deferred
-readings, including governing rules. A deferred row is resolved, not unavailable. Fetch each deferred passage
-your decision needs with the row's `Read:` command, and hold the dependent action if you cannot.
+readings, including governing rules. A deferred row is resolved, not unavailable. Fetch each
+deferred passage your decision needs with its `Read:` command within the assigned and checked
+source scope, and hold the dependent action if you cannot. Apply the project guidance procedure
+before fetching or relying on a rule passage. If the report unexpectedly returns rule text outside
+the lookup route, follow its recovery procedure.
 `Read:` reads a working-tree source as it is when you run it. To forward the same examined text to
 a recipient, use `--json` or `--full`. In JSON, check `scope` and `result.context.reading_status`
 and review each row in `result.context.reading`. Use the delivery and relative link checks above.
@@ -233,9 +249,11 @@ Recheck the role, binding and required checks. For a shared checkout, reread the
 condition and protected inputs, then [check the actual checkout](#check-the-shared-implementation-checkout).
 Prepare a managed launch with a fresh Planning guard.
 
-If `plan context` is unavailable, use native OKF to locate the WorkItem in the selected plan and
-read its authored brief. Follow the declared locators in order and restrict each read to the
-registered bundle and exact concept. A whole-body selection uses `show` without `--section`.
+If `plan context` is unavailable or a reading declaration prevents safe compilation, use native
+OKF to locate the WorkItem in the selected plan and read its authored brief. Follow the permitted
+declared locators in order and restrict each read to the
+registered bundle and exact concept, subject to the same project-guidance lookup and checked
+handoff requirements above. A whole-body selection uses `show` without `--section`.
 For a heading selection, supply its full JSON path. For example:
 
 ```sh
@@ -273,8 +291,8 @@ remaining outcomes and their next action.
 Keep the return compact. Give the exact candidate and current delivery state and destination, the
 actual contributors and check configuration, and the observed outcomes. List open findings or
 unexecuted checks with their effect and next action. Mention retained ownership or friction when it
-affects the handoff. Link to existing evidence for the check details. List proposed changes to
-other Planning records separately, each with its target record and the evidence that prompted it.
+affects the handoff. Link to existing evidence for the check details. List proposed changes to other
+Planning records separately, each with its target record and the evidence that prompted it.
 
 For reproducible fixtures, use repository-relative references or setup with placeholders for the
 checkout and scratch root. Keep actual scratch paths in the private handoff, outside Planning, and

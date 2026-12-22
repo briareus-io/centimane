@@ -36,7 +36,7 @@ Inheritance makes such plans easy to write, so the cost matters before plans gro
 records. A likely direction is memoizing per-prerequisite outcomes and chains across rows.
 
 The availability design is in
-[Assess available work](okf://product.main/technical-design/knowledge/planning-workflow.md#assess-available-work).
+[Assess available work](okf://product.main/technical-design/planning/availability.md#assess-available-work).
 
 ## Resolution
 
@@ -55,7 +55,7 @@ WorkItem's own declared and inherited prerequisites keep their findings, and eac
 with supplied observations is reported at least once; another path to it through an
 already-followed record is dropped. A row carries its paths once, in `findings`, or in `chains`
 when it has no findings. Row dispositions, reasons and reads are unchanged. The rule is in
-[Availability request and result](okf://product.main/technical-design/knowledge/planning-workflow.md#availability-request-and-result).
+[Availability request and result](okf://product.main/technical-design/planning/availability.md#availability-request-and-result).
 
 Release builds ran one process at a time under a 4 GiB and 60 s cap on generated single-bundle
 plans. The plans had flat work, WorkItem chains, chained and branching Increment prerequisites,

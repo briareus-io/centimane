@@ -697,10 +697,19 @@ fn availability_reports_placeholder_increments_until_they_are_detailed() {
             "increment": {"bundle": AVAILABLE_BUNDLE, "id": placeholder},
             "planning_id": "EXPORT-ARCHIVE",
             "due": false,
-            "reason": "Placeholder Increment without Planned or Active WorkItems; detail it before it is needed.",
+            "reason": "Placeholder Increment without Planned or Active WorkItems; advisory estimate suggests planning later unless needed and ready sooner.",
             "needed_by": [],
         }])
     );
+
+    let later_text = delivered(
+        availability(&fixture, &["--bundle-id", AVAILABLE_BUNDLE, "--compact"])
+            .output()
+            .unwrap(),
+    );
+    assert!(later_text.contains("Needs planning EXPORT-ARCHIVE  later"));
+    assert!(later_text.contains("advisory estimate suggests planning later"));
+    assert!(later_text.contains("unless needed and ready sooner"));
 
     set_availability_record(
         &fixture,
@@ -728,6 +737,10 @@ fn availability_reports_placeholder_increments_until_they_are_detailed() {
     let row = &due["result"]["needs_planning"][0];
     assert_eq!(row["due"], true);
     assert_eq!(
+        row["reason"],
+        "Placeholder Increment without Planned or Active WorkItems; advisory estimate suggests planning now if needed and ready."
+    );
+    assert_eq!(
         row["needed_by"],
         json!([{
             "work_item": {"bundle": AVAILABLE_BUNDLE, "id": INVOICE},
@@ -747,6 +760,8 @@ fn availability_reports_placeholder_increments_until_they_are_detailed() {
         text.contains("Needs planning EXPORT-ARCHIVE  due"),
         "{text}"
     );
+    assert!(text.contains("advisory estimate suggests planning now"));
+    assert!(text.contains("if needed and ready"));
     assert!(text.contains("Needed by EXPORT-2 (waits only on this placeholder)"));
 
     fixture.okf(

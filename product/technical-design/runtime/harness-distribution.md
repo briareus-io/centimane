@@ -9,7 +9,6 @@ realizes:
 - /architecture/assets/composition
 status: draft
 ---
-
 # Centimane distribution and installation
 
 Centimane delivers a shared marketplace package for Codex and Claude Code and distributes the user
@@ -23,13 +22,13 @@ supplies model and effort at dispatch.
 
 For ordinary adoption, a project selects a shared Centimane distribution through the host, completes
 the applicable discovery setup, and supplies any local guidance in its own repository or bundles.
-It can use the shared defaults and add that guidance when a concrete decision needs a project rule.
-This path requires no Centimane source checkout. The executable can be acquired independently from a
-versioned release archive. Use the selected distribution channel's normal upgrade flow for shared
-assets. For a marketplace installation, refresh any host-specific registration that the package
-upgrade requires. Check discovery in a fresh host session for changed or retired roles.
-When delivering plural project guidance, publish its reader, authoring assets and examples
-together. The project guidance design defines its delivery compatibility.
+It can use applicable shared defaults and add guidance when a concrete decision needs a project
+rule. This path requires no Centimane source checkout. The executable can be acquired independently
+from a versioned release archive. Use the selected distribution channel's normal upgrade flow for
+shared assets. For a marketplace installation, refresh any host-specific registration that the
+package upgrade requires. Check discovery in a fresh host session for changed or retired roles. When
+delivering plural project guidance, publish its reader, authoring assets and examples together. The
+project guidance design defines its delivery compatibility.
 [Project guidance compatibility](project-guidance.md#compatibility-and-verification) ·
 [Marketplace installation](#marketplace-installation)
 
@@ -115,7 +114,7 @@ tree. Use `plugins/centimane/.codex-plugin/plugin.json` and
 `plugins/centimane/.claude-plugin/plugin.json` as the native manifests for version 1. The plugin root
 also includes `skills/<skill>/SKILL.md` with that skill's resources, `agents/<role>.md` for
 Claude, and `project-roles/<role>.toml` for Codex. A generated skill resource keeps the
-path its rendered skill uses. Both hosts use the same rendered skill tree. Compare the package
+path its delivered skill uses. Both hosts use the same skill tree. Compare the package
 paths, bytes, and executable modes against the local build. Codex's optional
 `skills/<skill>/agents/openai.yaml` configures that skill's metadata. The role adapter consumes
 only the packaged role TOMLs.
@@ -132,8 +131,8 @@ The Centimane plugin root carries the following package inputs and the shared sk
 
 Keep the package inputs portable and self-contained. Resolve selected asset bundle and
 package-supplied file references within those inputs. The package may carry regular files
-within `harness-src/` to support those references. Existing consumer registrations and
-overrides keep their original project-relative meaning.
+within `harness-src/` to support those references. Existing consumer bundle registrations and
+project guidance keep their original project-relative meaning.
 
 A Centimane release provides `centimane-<version>-<target-triple>.tar.gz` for each selected
 target and `SHA256SUMS`. A binary archive has an executable `centimane`, `LICENSE` and `README.md` at
@@ -161,7 +160,7 @@ Check published archives and integrity information for each claimed target. Veri
 through the target's enrolled rules on each claimed fresh host and deployment route. Record the
 selected package and binary, actual reader and host versions, and exact checks performed.
 
-[WorkItem context](../knowledge/work-item-context.md#request-and-retrieval)
+[WorkItem context](../planning/work-item-context.md#request-and-retrieval)
 
 ## Marketplace installation
 
@@ -179,7 +178,7 @@ hosts, check the selected origin and complete native role inventory in a fresh s
 separately owned definitions require owner reconciliation. Move active callers off the retired
 names and preserve old evidence at its original scope. Verify policies still resolve the intended
 pair after a selector migration.
-[Native role migration](guidance-selected-model-selection.md#native-role-identity-and-migration) ·
+[Native role identity](guidance-selected-model-selection.md#native-role-identity) ·
 [Dispatch selection](../../architecture/coordination/workflow.md#select-an-agent-for-dispatch)
 
 Adopt's owner-approved setup adds `.okf-transaction.lock` to the `.gitignore` at the target's Git
@@ -189,7 +188,7 @@ clean after guidance discovery and other native reads. Add the entry once and pr
 existing entries. Report an existing pattern that already covers the file instead of adding
 another. A bundle root in another repository follows that repository owner's choice. If the
 owner declines the change, leave `.gitignore` unchanged and report the recommendation.
-[Discovery repository state](project-guidance.md#repository-state)
+[Discovery repository state](project-guidance-cli.md#repository-state)
 
 ### Package and role discovery paths
 
@@ -213,12 +212,9 @@ Claude Code's dispatch adapter hands the discovered qualified ID to the native A
 Resolve the package's skill preloads and nested skill references using the installed plugin
 identity. For a fork, use that plugin's identity. For unmodified role IDs and skills in a
 repository install, keep repository routing and preload names. For Codex, the native
-`spawn_agent` path should use the registered role ID. In codex-cli 0.173.0 on darwin, one trusted
-main checkout with a project-scope role link exposed an optional `agent_type` listing the
-registered roles, and a `surveyor` child reported that role. Two untrusted temporary fixtures
-with fixture-scoped project registration exposed no `agent_type`, and their children reported no
-role. Trust or registration state as the cause is not isolated, so native role binding remains
-unqualified for untrusted or differently registered projects. A skill's metadata directory
+`spawn_agent` path should use the registered role ID. Verify that the selected role is discoverable
+through the host's actual dispatch interface. Trust and registration can affect Codex discovery. A
+fixture without the native role selector cannot establish role binding. A skill's metadata directory
 `skills/<name>/agents/` carries no role in this design. Use the existing role and skill
 source declarations, so default and customization paths agree about the selected
 instructions, references, and binding.
@@ -245,15 +241,9 @@ Disabling a Codex plugin does not remove a separately registered role link. Chec
 discovery layer for same-name roles and confirm the source the fresh session uses.
 [Local marketplace build](local-marketplace-build.md#development-and-distribution-boundary)
 
-In the former Git-owned renderer workflow, a host could disable the installed plugin and still
-discover a checkout's rendered definitions. The following probes describe that workflow and its role
-precedence. A fresh Claude Code 2.1.331 fixture loaded a user-enabled plugin and repository
-definitions. Either project settings file could disable the plugin's qualified skill and agent while
-leaving their local equivalents available. A Codex CLI 0.172.0 fixture with a seeded plugin and an
-isolated personal role link suppressed the plugin skill through project configuration. The linked
-role stayed discoverable and spawned with its personal fixture instructions. A separate Codex probe
-observed same-ID project precedence. These fixtures exercise local discovery and dispatch. Verify
-the full workflow with a native marketplace installation before claiming release acceptance.
+Check that the role registration and skill cache both identify the selected origin. A same-name role
+in another discovery layer needs reconciliation when its presence would change which definition
+runs. Check the effective role in a fresh session.
 
 ## Repository-local setup
 
@@ -284,15 +274,8 @@ actually install. Use later pilot repositories that the owner selects and author
 | Ambiguous or retired marketplace package location | Two marketplaces provide the same plugin name. Adopt the chosen identity and preserve any unrelated link or role. Remove the previously selected version's package directory, validate a replacement for that identity, and verify refresh in a fresh host process. |
 | Interrupted release publication | Fail an upload after the tag and draft exist. Re-run the failed jobs on the same commit and verify that the draft completes, the tag stays at that commit and the published release serves every archive. |
 
-Before the public CLI was integrated, exploratory component probes used Claude Code 2.1.331, Codex
-CLI 0.172.0, and native OKF 0.6.11. Local provider stubs captured native child requests with the
-selected instructions, model, and effort. Separate native CLI startups observed changed package
-directories. Tests also rendered from external bundle paths and compared repository-local sources
-and generated outputs after an archive change.
-
-Use the combined candidate checks below to assess native marketplace installation and host-managed
-upgrade alongside the extracted release binary. Pilot acceptance and public publication have their
-own checkpoints.
+Qualify native marketplace installation and host-managed upgrade alongside the extracted release
+binary. Pilot acceptance and public publication have separate evidence.
 
 ### Reproducible candidate checks
 

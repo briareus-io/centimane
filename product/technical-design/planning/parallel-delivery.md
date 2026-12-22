@@ -26,7 +26,7 @@ owns the observable outcome.
 ## Use the available assignment and peer context
 
 Start with the request or assigned WorkItem. Read its expected outcome, prerequisites, checks
-and Product references. Use the [WorkItem handoff](planning-workflow.md#assign-hand-off-and-resume)
+and Product references. Use the [WorkItem handoff](./workflow.md#assign-hand-off-and-resume)
 for a recorded assignment and native OKF for the exact governing passages, owners and affected
 relationships. Resolve a Planning ID in its registered bundle even when the record has moved.
 When the planned work needs a combined check, read the owning Increment's checkpoint and the
@@ -42,7 +42,7 @@ can use a separate handoff once its scope, ownership, holds and actual resource 
 sequence are established. Refresh its preparation
 and use the checked Planning baseline for any recorded start. Name the producer of a shared
 check in the existing brief or handoff when others will rely on it.
-[Execution evidence](planning-workflow.md#compare-current-execution-evidence)
+[Execution evidence](./parallel-assessment.md#compare-current-execution-evidence)
 
 With partial peer context, continue within the authority and prerequisites established for the local
 contribution. A fresh contributor can inspect recoverable revisions or a bounded shared diff. Each
@@ -69,7 +69,7 @@ current governing input or writer unresolved. Recheck before the dependent actio
 observation can have changed. Report and reconcile an unexpected branch, non-descendant, protected
 change or unresolved ownership with the responsible contributor.
 
-The [checked Planning base](planning-commands.md#prepare-dispatch) protects native record
+The [checked Planning base](./dispatch-commands.md#prepare-dispatch) protects native record
 publication after the host confirms actual starts. Preserve and use it under the Start contract.
 The implementation revision check applies to the recipient's assignment. A permitted Git
 advance gives no permission to submit a stale Planning write.
@@ -93,7 +93,7 @@ Retain the exact revision when later evidence depends on it.
 
 Trace from changed paths and behavior to the owning Product definitions, then to known consumers
 through native OKF relationships and the [Planning scope
-reads](planning-workflow.md#trace-the-intermediate-relationships).
+reads](./reads.md#trace-the-intermediate-relationships).
 An unchanged file or branch can depend on a changed definition. If the interaction affects an
 assignment, check its actual brief as well as its typed references. Use observed history, the
 available handoff or the maintained work assignment to locate the responsible person. Follow
@@ -161,12 +161,12 @@ The Builder returns what the candidate actually delivers, its destination or pen
 applicable observations and gaps. Identify which Product definitions and active assignments need
 reconciliation. When delivery or an Increment checkpoint depends on the combined evidence, report
 that outcome separately from each WorkItem's local evidence.
-[Record the outcome](planning-workflow.md#record-the-outcome-and-inspect-the-change)
+[Record the outcome](./workflow.md#record-the-outcome-and-inspect-the-change)
 
 If canonical Planning is unavailable, return recoverable delivery evidence and any pending
 record action. On reconnection, the authorized writer reconciles it against current records
 and ownership, including applicable identity reservations. Use the
-[guarded native boundary](planning-commands.md#guarded-publication-ownership) and its recovery
+[guarded native boundary](./commands.md#guarded-publication-ownership) and its recovery
 path. Retain evidence under the [Planning retention
 agreement](../../architecture/knowledge-model/retention.md).
 

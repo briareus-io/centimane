@@ -51,6 +51,10 @@ For an assigned WorkItem, use qualified Specification IDs such as
 that the actual typed relationships traverse with complete scope. Catalog lookup alone does not
 check whether the Planning ontology permits a reference.
 
+Before the context command, follow “Check declared readings before retrieving them” in the shared
+project guidance procedure. Confirm its Planning catalog resolves the selected source passages to
+the intended bundles.
+
 ```sh
 okf --bundle-id product.formats show specifications/csv-interchange
 okf --bundle-id planning.main validate --profile bundle
@@ -76,8 +80,9 @@ Git repository that owns Planning when it can determine one. A structural Check 
 selection supplies no comparison namespace. Use the Plan Work compound request for selected
 WorkItem pairs or explicit resource classifications.
 
-For a selected handoff, preserve the same repository namespace and execution observations in the
-`prepare-dispatch` compound request. Confirm the reported scope before using the prepared context.
+For a selected handoff, check declared readings as above and preserve the same repository namespace
+and execution observations in the `prepare-dispatch` compound request. Confirm the reported scope
+before using the prepared context.
 
 When an Increment also changes a second code repository, compare the relevant assignments and
 writers separately in each repository. Use repository-specific child Increments when that fits the

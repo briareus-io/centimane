@@ -111,4 +111,4 @@ scope, prerequisites and authority can continue. A disconnected copy can supply 
 evidence. The authority to publish a Planning change stays with the authorized actor using the
 canonical bundle and its checked current state.
 [Planning publication and retry](../knowledge-model/planning-lifecycle.md#publication-and-retry) ·
-[Parallel delivery with Git and OKF](../../technical-design/knowledge/parallel-delivery.md)
+[Parallel delivery with Git and OKF](../../technical-design/planning/parallel-delivery.md)

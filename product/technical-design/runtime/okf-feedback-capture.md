@@ -10,9 +10,9 @@ status: draft
 # Private OKF feedback capture and export
 
 The common authority fragment directs agents to the `okf-feedback` skill when they encounter
-OKF friction or receive a request to prepare or export feedback. The renderer includes that skill
-in each selected host's effective skill set. The skill uses the installed `okf:feedback` plugin skill
-when available, with native `okf learn` commands as the fallback.
+OKF friction or receive a request to prepare or export feedback. The shared marketplace includes
+that skill for both supported hosts. The skill uses the installed `okf:feedback` plugin skill when
+available, with native `okf learn` commands as the fallback.
 [Role and skill composition](../../architecture/coordination/skill-composition.md#role-dependencies-and-loading) ·
 [Feedback skill](../../../package/harness-src/skills/okf-feedback.md)
 

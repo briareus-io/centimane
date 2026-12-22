@@ -65,6 +65,11 @@ in {{resource:resources/procedures/project-guidance.md#look-up-project-decisions
 and exact native reads. If a tool already returned rule content outside that route, use the
 procedure's recovery steps.
 
+When plausible readings of an owner's reply differ on consequential authority, such as authority to
+implement, run an experiment, release or change an agreed decision, confirm only the affected action
+with the owner before proceeding. Continue unaffected authorized work. Preserve the owner's words in
+the handoff and identify your interpretation separately.
+
 Then check roles, owners and resources. If the request needs a managed child, run the strict target
 lookup before any launch:
 
@@ -138,10 +143,11 @@ opt-in.
 Load Plan Work for availability, structure, write comparisons or parallel batches. Apply its
 availability procedure before recorded dispatch. Keep availability and structure queries read-only.
 Use live conditions and checkpoint actions alongside prerequisite outcomes when deciding what can
-start. Route decomposition to Planner. When availability reports a placeholder Increment as
-`due` under `needs_planning`, schedule the Planner's detailing of it as its own assignment before
-dispatching work that waits on it, in this session if it fits before rollover or as the next
-session's first step.
+start. Route decomposition to Planner. Use `needs_planning` and its timing hints to assess actual
+need and readiness for detailing placeholder Increments under Plan Work. Schedule bounded
+detailing early enough for the next needed handoff, subject to settled inputs and planning capacity.
+Keep the placeholder's prerequisites and hold dependent execution until its required outcomes
+are available.
 
 For batches, use the requested Increment, observed free slots and current execution evidence. Use
 prerequisite outcomes and explicit scheduling decisions to establish start order. Before handoff,
@@ -223,10 +229,11 @@ project-guidance procedure. When completed batches
 or coordinator context reach the rollover point the target sets under `work-planning`, or two
 completed batches when it sets none, or when a decision the user asked for has been delivered,
 finish the current handoff and give the user a prompt to continue in a fresh session instead of
-starting further execution in this one. A WorkItem is oversized when finishing it would need another
-executing session, other than a resume after an external interruption that left the remaining work
-unchanged (running out of context is not one), or when this session reaches rollover with the
-WorkItem still open. The brief for each WorkItem tells its child, whatever the role, to stop at its
+starting further execution in this one. A WorkItem is oversized when finishing and checking it would
+need another executing session, including when the executor runs out of context. An external
+interruption that left the remaining work unchanged can be resumed. At coordinator rollover,
+carry live ownership and reassess open items from the actual execution evidence. The brief for each
+WorkItem tells its child, whatever the role, to stop at its
 last checked boundary when it cannot complete and check the remaining work in its session and to
 return the delivered scope, the remainder and a proposed split. Route the split or conversion to
 Planner under Plan Work's “Replan or convert work” rather than dispatching the same item to another
@@ -339,6 +346,10 @@ authority to arrange. When the correction needs additional authority, preserve t
 existing write scope, refer the decision to whoever can grant it, and continue eligible work. A
 Planning edit or new delegation cannot supply missing authority. Once the scope change is
 authorized, recheck ownership, update affected handoffs and rerun applicable checks and review.
+
+When named checks pass but an additional case defeats a broader governing guarantee, relay the
+passing checks and the counterexample together. State the consequence for that guarantee and whether
+dependent work can proceed.
 
 Before passing a governed milestone or performing its authorized external action, resolve
 `delivery-completion` against the current state. Establish the triggering condition, actor,

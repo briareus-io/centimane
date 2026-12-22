@@ -61,7 +61,13 @@ prerequisite is unavailable, report what depends on it and continue eligible wor
 authorized route if it satisfies the same requirements. Scoped handoffs and actual reports make
 clear who did the work and who performed the checks that support the result.
 
-Each WorkItem fits one fresh executing session, and the plan details only the next few. When work
-turns out larger than planned or its direction changes, the Planner or owner splits, converts or
-supersedes it in place while its dependents keep waiting on the outcome they need.
+Each WorkItem fits one fresh executing session at the intended model and effort, including its
+local check. A small, fully known group of source areas or related changes can fit when its total
+scope and checks are bounded and applicable project sizing requirements allow it. The plan
+details upcoming work when contributors need it and enough is known to define the assignments. A
+coordinating session can oversee several WorkItems in sequence or across independently arranged
+sessions. Its rollover prompts a reassessment of remaining work and execution capacity. When an
+executing assignment turns out larger than its session can finish and check, or the direction
+changes, the Planner or owner splits, converts or supersedes it in place while its dependents
+keep waiting on the outcome they need.
 [Session-sized replanning acceptance](criteria/session-sized-replanning.md)

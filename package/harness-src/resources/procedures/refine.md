@@ -184,9 +184,11 @@ affects them and disclose missing verification.
 Before renaming or removing a heading, look for consumers of its exact heading path as well as its
 Markdown anchor. Include Planning WorkItem `reading` entries and applicable project guidance rule
 references. Follow the project guidance lookup route for enrolled bundles. For affected WorkItems,
-use `centimane plan context` in the owning Planning bundle to confirm the exact reads. Coordinate
-any reading update with its Planning writer. After the Product edit and the writer's updates, rerun
-`plan context` to confirm each affected WorkItem resolves the intended passage before handing it off.
-A deferred row in the text report still shows that its passage resolved. To check the passage text
-itself, use `--json`, `--full` or the row's `Read:` command.
+inspect the declared locators in the owning Planning bundle and use native exact reads of the
+affected headings. Coordinate any reading update with its Planning writer. After the Product edit
+and the writer's updates, confirm each affected reading resolves the intended passage before
+handing it off. When a full `centimane plan context` report is needed, follow “Check declared
+readings before retrieving them” in the shared project guidance procedure before running it.
+A deferred row in the report still shows that its passage resolved. To check the passage text
+itself, use `--json`, `--full` or the row's `Read:` command within the checked read scope.
 Report any unchecked consumer or unresolved passage and hold its dependent change or handoff.

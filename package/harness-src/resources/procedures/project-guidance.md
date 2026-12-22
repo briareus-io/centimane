@@ -272,14 +272,16 @@ export edit. A listing with no candidate that could govern the work needs no ann
 ### Act on a partial listing
 
 A `partial` listing grants no default and authorizes no decision. The same holds when the listing
-cannot run in an enrolled scope. You can read and investigate a candidate from a healthy bundle.
-You cannot choose, perform or conclude a decision on its basis while that decision's strict check
-is unresolved. This covers the workflow's own consultations, whose checks are unresolved for the
-same scope, and each project decision that a listed candidate could govern. A check prescribed
-only by a partial candidate can run as an investigation. Report it as such, because it does not
-settle the decision. An unavailable bundle could declare a project decision that the listing
-cannot show. Report the bundle named by the listing, the open decisions and the actions that
-wait. Work that no open decision governs continues within the assignment's authority.
+cannot run in an enrolled scope. Run the required strict check for the imminent decision keys.
+An unrelated rule's invalid governing reference can make the listing partial while a keyed check
+returns `ready`. Use the ready check for its validated keys and follow the applicable rule reads.
+The partial listing itself settles neither applicability nor the absence of a rule. You can
+investigate a candidate from a healthy bundle while its strict check remains unresolved. A check
+prescribed only by a partial candidate can run as an investigation; report it as such. An
+unavailable bundle could declare a project decision that the listing cannot show. Establish the
+scope of unresolved decisions from the coverage and findings. Report the affected bundles, open
+decisions and actions that wait. Work with settled governing decisions or outside those
+dependencies continues within the assignment's authority.
 
 ## Read only the applicable rules
 
@@ -363,9 +365,9 @@ repository will make, carry these facts in the brief, Planning record or report:
   decision, name the declaring project skill as the consulting skill and give its declaration's
   bundle and ID and each listed candidate;
 - the target repository and its checked catalog, with the `check` status and each examined
-  guidance bundle's effective root and version. A `ready` check examined every enrolled guidance
-  bundle completely. The result omits other bundles, such as a Product bundle that owns a
-  governing reference, so establish their root and version separately;
+  guidance bundle's effective root and version. A keyed `ready` check validated the requested
+  decision scope across the enrolled guidance bundles. The result omits other bundles, such as a
+  Product bundle that owns a governing reference, so establish their root and version separately;
 - each applicable rule and governing reference, with its owning bundle and concept ID as separate
   fields and the effective root and version observed for that bundle;
 - any required exact heading, as its full heading path;
@@ -377,7 +379,9 @@ repository will make, carry these facts in the brief, Planning record or report:
 Use the existing Planning relations and role authority. A WorkItem `reading` entry resolves its
 `okf://` locator through the Planning repository's catalog. Use one for a guidance source only when
 that registration resolves to the same effective root and version as in the target. Otherwise state
-the target, bundle, concept ID and heading in the brief. Name a repository outside the one that owns
+the target, bundle, concept ID and heading in the brief. Declare the rule passage only for an
+applicable checked decision, and carry the accompanying check and source facts as above. A reading
+row alone supplies no consultation result. Name a repository outside the one that owns
 the Planning bundle by an agreed identity rather than a local path. Carrying a rule adds no Planning
 field and grants no write. The Planning author records readings within its write scope, the
 dispatcher carries them into the brief, and the assignment and role authority govern the action.
@@ -396,6 +400,32 @@ invocation and a managed recipient use the same target, consultation and reads.
 A missing required heading or another unresolved fact holds only the action that depends on it.
 Report the locator, heading path and held action, and continue the independent work of the
 assignment.
+
+### Check declared readings before retrieving them
+
+Before running `centimane plan context` or `centimane plan prepare-dispatch`, check the
+`reading` declarations of every selected WorkItem. Both commands retrieve all declared
+passages, even when the text report displays only some of them. Locate each WorkItem in the
+owning Planning bundle with native OKF and inspect its frontmatter without following its
+locators. Reuse declarations already checked in this context while they remain current.
+
+Confirm that each declared passage is within the current assignment's read scope, that the Planning
+repository's catalog resolves the owning bundle in the required source state, and that the caller
+can access it. Establish the assignment's target and the enrolled roots through the guidance lookup
+procedure. A reading in an enrolled root, or a governing reference selected by a project rule,
+follows the applicable decision's consultation and exact-read procedure above. Before retrieving
+such a passage, obtain the scoped strict check and applicable selection, or establish that the same
+checked observation can be reused under “Carry guidance in a handoff”. Confirm the Planning catalog
+resolves the same effective root and version as that observation. If a consultation belongs to
+another skill or actor, use the declaring skill or obtain the checked handoff within existing role
+authority.
+
+When any declaration or required consultation remains unresolved, defer compilation of the
+affected WorkItem. Continue with permitted native reads of the specific independent passages or
+prepare other eligible WorkItems separately. Report the locator, missing check or access, and
+dependent action. Recheck the declarations and consultations if relevant inputs change before
+retrieval. If a command unexpectedly returns rule text outside the lookup route, follow
+[Recover from a rule read outside the lookup](#recover-from-a-rule-read-outside-the-lookup).
 
 ## Resolve model selection for a managed assignment
 

@@ -56,9 +56,9 @@ Repository count and file format change the work only through the following dime
 - **Ingestion direction.** The order of layers follows what the sources can establish, described
   below.
 - **Corpus size against one session.** The size gate trips when the selected material will not fit
-  in one session; Plan-work applies the target's unit of size when planning the work. Below the
-  gate, ingestion is ordinary work with no inventory, triage or ledger. Above it, the planning
-  behavior below applies.
+  in one session. Plan-work applies any governing target sizing requirements and assesses the
+  actual scope and checks when planning the work. Below the gate, ingestion is ordinary work with
+  no inventory, triage or ledger. Above it, the planning behavior below applies.
 
 ## Plan before depth
 

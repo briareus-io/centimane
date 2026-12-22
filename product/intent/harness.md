@@ -17,7 +17,8 @@ confuse concepts, drift from design, leak implementation details into higher-lev
 require micromanagement. Centimane addresses those problems with usable product knowledge and
 proportionate development work.
 
-The first intended product is an agentic platform. Centimane is also used in its own development.
+Centimane supports software development across different product domains, including its own
+development.
 
 ## Consumers
 

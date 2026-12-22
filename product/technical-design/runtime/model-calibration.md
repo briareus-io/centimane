@@ -8,11 +8,9 @@ refinement: Sketched
 realizes:
 - /architecture/coordination/model-calibration
 options:
-- /architecture/options/model-selection/configured-bindings
 - /architecture/options/model-selection/guidance-selected-bindings
 status: draft
 ---
-
 # Model calibration and task comparison workflow
 
 The [calibration agreement](../../architecture/coordination/model-calibration.md) uses the
@@ -31,13 +29,11 @@ a proposal from its report.
 Keep the Orchestrate route short and load Calibrate's body for a matching request or continuation.
 Ordinary managed dispatch continues through Orchestrate on its usual inputs. The
 [project guidance design](project-guidance.md#workflow-integration) defines discovery from the
-consumer catalog and the same guidance read for managed dispatch and requested routing calibration. The
-[observed guidance delivery](project-guidance.md#observed-delivery) records the repository-local Codex
-replay and its limits.
+consumer catalog and the same guidance read for managed dispatch and requested routing calibration.
 Compare bindings through the same installed package and apply a selected change in the project's
 model selection guidance. Fixture selection preserves the target's enrolled team and component policy,
 identifies the child binding separately from controller settings, and uses a target-rooted launch
-when required. The earlier repository render and pinned-role trials remain historical evidence.
+when required.
 [Guidance-selected calibration](guidance-selected-model-selection.md#calibration-and-application)
 
 Declare the existing [skill evaluation procedure](../../../package/harness-src/resources/procedures/skill-evaluation.md)
@@ -48,8 +44,7 @@ in the distributed skill so a consumer can use its own history, guidance and con
 Use the existing role, host mechanisms and project state. A conversation or retained report and its
 referenced evidence identify the selected comparison. Reuse an existing delivery record when needed
 for recovery or coordination. Scope a comparison and its evidence to the chosen host, deployment and
-role origins. Earlier repository-local and marketplace observations remain attributable to those
-original deployments.
+role origins.
 
 ### Integration points
 
@@ -75,7 +70,7 @@ The preview records package version and origin, the governing target model selec
 project-owned source. Treat distributed files and the shared installation as read-only inputs.
 To apply a selected model selection change, identify the authorized project-owned source that supplies
 the rule and check a fresh dispatch. Use Adopt to help the owner establish a missing policy.
-[Model selection and role migration](guidance-selected-model-selection.md#native-role-identity-and-migration)
+[Native role identity](guidance-selected-model-selection.md#native-role-identity)
 
 ## Prepare the comparison
 
@@ -242,7 +237,7 @@ Keep the record local and retain only the needed fields. Use a permitted transcr
 the selected actor. A completion hook can cover only the settings it observed. If changes or
 missing observations prevent establishing a consistent pair for the work, preserve the
 artifact and mark the binding finding inconclusive. Resolve expected aliases through an observed
-[alias-to-runtime mapping](renderer-configuration.md#inspect-effective-bindings). With no
+[alias-to-runtime mapping](../../architecture/assets/inspection.md#effective-host-bindings). With no
 applicable mapping, leave the correspondence unknown. A fallback, effort clamp or model swap
 that departs from the expected resolved pair is a mismatch. Apply the same attribution to
 the Verifier binding.
@@ -382,8 +377,8 @@ support claim. Compare the selected package, fixed role, conditional route and s
 observed in a fresh session. Check that ordinary delivery takes the usual Orchestrate path with
 no calibration launches. Package inspection can establish the skill, route and resource assembly.
 Use the current [model selection design](guidance-selected-model-selection.md#calibration-and-application)
-for project policy and fresh dispatch. Historical repository renders and installed marketplace
-trials establish only their original deployment scopes.
+for project policy and fresh dispatch. Attribute observations only to the deployment scopes they
+exercised.
 
 - **Selection and isolation.** Change a preview and verify that the accepted case, native role and
   authorized settings govern dispatch, with zero trial launches before selection. Exercise an
@@ -407,7 +402,7 @@ trials establish only their original deployment scopes.
   priorities. For selective application, choose one of two independent proposals. Compare the
   affected roles and inherited settings, including a role with an explicit exception. Exercise
   source drift or partial application with the
-  [host output checks](selected-host-output-updates.md#acceptance-scenarios). Attribute successful
+  [marketplace output checks](local-marketplace-build.md#composition-and-validation). Attribute successful
   activation to the fresh named child, and keep unrelated proposals and the shared installation
   intact. Candidate adoption is a separate delivery of the exact identified artifact.
 

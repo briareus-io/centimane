@@ -26,8 +26,12 @@ centimane guidance check --target "$target" --consumer "$consumer" --decision "$
 ```
 
 `unenrolled` means no enrolled guidance applies. `ready` supplies the structurally checked target,
-bundle IDs, effective roots, versions, native instructions and shortlist. Follow the native
-instructions for their source and operation. If the catalog is unreadable, the checker unavailable,
+bundle IDs, effective roots, versions, native instructions and shortlist for the requested decision
+scope. A partial early listing may still have a ready check for unrelated keys; use the strict check
+for the affected keys as in
+[Act on a partial listing](project-guidance.md#act-on-a-partial-listing).
+Follow the native instructions for their source and operation. If the catalog is unreadable,
+the checker unavailable,
 or the check unresolved, follow [enrollment recovery](project-guidance.md#recover-an-unresolved-enrollment-check)
 before acting on the affected decision.
 

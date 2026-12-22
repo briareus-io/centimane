@@ -46,10 +46,10 @@ removal or heading change, examine exact nested reading locators in each Plannin
 the assigned scope. Use the previous locator for a move or removal and the current locator when
 checking heading paths. Check whether the intended passage still exists and whether its purpose
 still applies. Route any locator or heading update, replacement or removal to the WorkItem's
-Planning owner. Identify readers that remain unresolved and which work depends on them. Product
-retains ownership of the passage. The consumer locator stays in Planning.
+Planning owner. Identify readers that remain unresolved and which work depends on them. The passage
+stays with its owning knowledge author. The consumer locator stays in Planning.
 [WorkItem context](../knowledge-model/work-item-context.md#reading-declaration) ·
-[Native reading impact lookup](../../technical-design/knowledge/work-item-context.md#reconcile-reading-locators)
+[Native reading impact lookup](../../technical-design/planning/work-item-context.md#reconcile-reading-locators)
 
 ## Reconcile contract drift during a suspension
 
@@ -82,7 +82,7 @@ affected Product guidance, and Planning assignments and checks that reflect them
 assignment's applicable blockers, current ownership, and the candidate and observations it will
 use before giving it a fresh handoff. Verify the combined outcome on the resulting candidate before
 completing the Increment.
-[WorkItem handoff and resume](../../technical-design/knowledge/planning-workflow.md#assign-hand-off-and-resume)
+[WorkItem handoff and resume](../../technical-design/planning/workflow.md#assign-hand-off-and-resume)
 
 ## Reconciling a WorkItem outcome
 
@@ -122,8 +122,9 @@ Planning bundle at a time, including during parallel work. The plan is consisten
 - each changed `depends_on` names the record that now holds the needed outcome, and no dependent
   relies on a `Cancelled` prerequisite without an explicit disposition;
 - the Increment's members and stated remainder still cover its checkpoint;
-- each changed or new WorkItem fits the target's size unit and keeps a local check with an
-  expected result, with its `wave`, `write_resources`, `reading` and `complexity` reassessed;
+- each changed or new WorkItem fits one fresh executing session, including its local check
+  with an expected result, and follows any applicable target size unit. Its `wave`,
+  `write_resources`, `reading` and `complexity` are reassessed;
 - no `Active` WorkItem changed without its owner;
 - each change cites the outcome or evidence that prompted it;
 - a method that sibling WorkItems need is in the Increment body, and any proposed project or

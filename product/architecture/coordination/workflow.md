@@ -60,12 +60,12 @@ to decide whether those checks include independent review. Other roles, includin
 committing its own scoped change, commit only when their assignment explicitly authorizes it.
 This commit rule is advisory and relies on agents following their assignments.
 
-Before an authorized squash landing of a reviewed and accepted delivery into `main`, the
-Orchestrator coordinates with the responsible writers to remove the delivery's review and
-acceptance evidence files from the landing and reconcile references. Preserve evidence that
-surviving work still needs under the [retention agreement](../knowledge-model/retention.md).
-Before committing, check that the staged diff contains the accepted candidate with only this
-scoped evidence cleanup.
+Follow the target project's authorized integration and publication policy. When that policy calls
+for retiring review or acceptance files during integration, the Orchestrator coordinates the cleanup
+and reference reconciliation with the responsible writers. Preserve recoverable evidence and any
+evidence surviving work still needs under the [retention agreement](../knowledge-model/retention.md).
+Before publication, check the resulting candidate against the accepted delivery and any authorized
+cleanup. Route other differences through the applicable production and assurance checks.
 
 ## Continue or offer the next stage
 

@@ -71,21 +71,25 @@ read “Parallel work and durable handoff.”
 In bundles that define WorkItem `reading`, select a short ordered list that serves the contribution.
 Each entry uses an extensionless `okf://<bundle>/<concept-id>` locator in `concept` and a `purpose`
 that names the decision or check the passage supports. Use `heading` for the full section path
-starting at the document title. Omit `heading` to select the body. The `plan context` text report
-shows passages in full while they fit its size target and defers the rest with an exact `Read`
-command; check the index for deferred readings, including governing rules. JSON carries every
-passage. Choose the smallest passage the recipient needs. Check a concept's size with
-`--outline` before choosing. Select a heading path for a long concept; reserve a whole-body
+starting at the document title. Omit `heading` to select the body. Follow “Check declared readings
+before retrieving them” in the shared project guidance procedure before running `plan context`.
+Its text report shows passages in full while they fit its size target and defers the rest with
+an exact `Read` command; check the index for deferred readings, including governing rules.
+JSON carries every passage. Choose the smallest passage the recipient needs. Check a concept's
+size with `--outline` before choosing. Select a heading path for a long concept; reserve a whole-body
 selection for a short concept or one whose entire text the contribution must account for. For a
 comparison or adjacency purpose, select the specific sections compared, not the whole owner. Order
 entries by what the recipient needs first, with governing method and rule passages before large
-Product passages. An absent list leaves required reading undeclared. Use `reading: []` when the
-assignment explicitly needs no selected passages.
+Product passages. Include the applicable Increment `Method` heading and follow “Carry guidance in
+a handoff” in the shared project guidance procedure for project rule passages. A declared reading
+does not replace a required project consultation. An absent list leaves required reading undeclared.
+Use `reading: []` when the assignment explicitly needs no selected passages.
 Keep governed Product scope in `specifications`.
 
-Check each locator with native OKF. Set `product_bundle` to the registered bundle named by the
-entry and `concept` to its concept path beginning with `/`. Use `--outline` to find the full
-heading path and set `heading_path` to that path as a JSON array.
+Check each locator with native OKF within the assignment's read scope. For a guidance locator,
+establish the strict check and applicable rule first. Set `product_bundle` to the registered bundle
+named by the entry and `concept` to its concept path beginning with `/`. Use `--outline` to find
+the full heading path and set `heading_path` to that path as a JSON array.
 
 ```sh
 okf --bundle-id "$product_bundle" show "$concept" --outline
@@ -123,11 +127,13 @@ moving. A reading link selects a passage within existing authority.
    matters. Use `specifications` on a WorkItem to identify the change it contributes to and on an
    Increment to select the change it delivers. Link narrower Product scope, such as an Edition or
    Option, in prose.
-   Size each WorkItem so one assignee starting from a fresh session can complete it and its check
-   in that session. Use the unit of size from the target's `work-planning` guidance; ask the owner
-   to set one before planning work from a corpus, ledger or queue. Without one, estimate the
-   reading, changes and check and confirm they fit one session at the intended binding. A scope
-   that is a whole group, corpus or open queue is oversized. Detail the next few WorkItems and
+   Size each WorkItem as a bounded contribution that one assignee starting from a fresh session can
+   complete and check in that session at the intended binding. Apply any governing size unit from
+   the target's `work-planning` guidance. Otherwise estimate the reading, changes and check from
+   the actual scope. A small, fully known group or corpus can fit if the estimate supports it.
+   Bound work drawn from an open queue by an explicit selection and completion check. Ask the owner
+   about sizing when a governing rule requires a choice or an unresolved scope decision prevents
+   sizing. Detail the work needed at the next handoff or planning checkpoint and
    state the remainder in the Increment checkpoint and body. For known future work you will detail
    later, add a placeholder: a `Planned` child Increment with its outcome and integration check and
    no members yet, and point dependents at it. Record what the placeholder itself waits on in its
@@ -274,11 +280,12 @@ detailed report's chains and reads. A detailed row shows each prerequisite it re
 each disposition, through the first path found, and another path to that record can exist.
 Omit both `--compact` and `--record` to explain every row. Read the identified outcomes with
 native OKF.
-When the report lists `needs_planning`, the Planner details each `due` placeholder before more
-work waits on it, as its own session-sized step: add its first few WorkItems under it and leave
-the rest in its checkpoint and body. A `later` placeholder can wait. A placeholder stays `later`
-while one of its own prerequisites has not started, and while one is still Active it becomes
-`due` only when nothing else under its parent is ready. Its `needed_by` lists dependent
+When the report lists `needs_planning`, use `due` and `later` as scheduling hints. The Planner
+assesses actual need, the outcome and prerequisite decisions, and capacity for detailing. Detail
+the placeholder when its next contributions are sufficiently defined and needed, including early
+enough for an upcoming handoff. Add ready-to-detail WorkItems in a bounded planning step and leave
+the unprepared remainder in its checkpoint and body. Members retain the placeholder's applicable
+prerequisites regardless of when they are detailed. Its `needed_by` lists dependent
 WorkItems, with `inherited_from` naming any Increment they inherit the edge through, and
 dependent Increments as `increment` rows. For a cancelled prerequisite, determine whether
 its required outcome was supplied or remains outstanding. If an attributable observation settles
@@ -452,12 +459,14 @@ work”.
 
 ## Replan or convert work
 
-Replan when finishing a WorkItem would need another executing session, when a coordinator reaches
-rollover with a WorkItem still open, when an executor returns a proposed split, or when the owner
-pauses work to change direction. Establish that no writer is still active on the affected records
-and that delivered work is committed. Hold dispatch of affected work until the replacement and all
-changed prerequisites are checked. Record an owner-directed pause in the affected Increment body and
-report those WorkItems with `hold` of `held` in dispatch observations until the owner resumes them.
+Replan when finishing a WorkItem would need another executing session because of its scope, when
+an executor returns a proposed split, or when the owner pauses work to change direction. At
+coordinator rollover, reassess open items using their execution evidence and remaining scope.
+Coordinator rollover alone does not require a split. Establish that no writer is still active on the
+affected records and that delivered work is committed. Hold dispatch of affected work until the
+replacement and all changed prerequisites are checked. Record an owner-directed pause in the
+affected Increment body and report those WorkItems with `hold` of `held` in dispatch observations
+until the owner resumes them.
 The Planner may split, convert or refine WorkItems within an unchanged Increment checkpoint. Ask the owner before narrowing or replacing an
 Increment's outcome, superseding an Increment or narrowing a WorkItem whose result an
 owner-accepted outcome relies on.
@@ -468,8 +477,9 @@ commands below, `$dependent`, `$replacement` and `$replaced` are Planning IDs or
 beginning with `/`.
 
 1. Create the replacement WorkItems, or a child Increment under the same parent whose checkpoint
-   covers the remainder, with Add. Detail only its first few WorkItems. Give a child Increment the
-   prerequisites the replaced WorkItem declared that the remainder still needs, so its members
+   covers the remainder, with Add. Detail the bounded contributions needed for the next handoff or
+   planning checkpoint. Give a child Increment the prerequisites the replaced WorkItem declared
+   that the remainder still needs, so its members
    inherit them.
 2. Close the replaced WorkItem. If it delivered checked work, narrow its assignment in the body to
    that work, name the replacement and complete it with `centimane plan complete`. If it delivered
@@ -529,8 +539,9 @@ Before the next dispatch, confirm:
 - each changed `depends_on` names the record that now holds the needed outcome, and no dependent
   keeps a `Cancelled` prerequisite without a disposition;
 - the members and stated remainder still cover the Increment checkpoint;
-- each changed or new WorkItem fits the size unit and keeps a local check with an expected result,
-  with `wave`, `write_resources`, `reading` and `complexity` reassessed;
+- each changed or new WorkItem fits one executor session and any applicable size unit, and keeps
+  a local check with an expected result, with `wave`, `write_resources`, `reading` and `complexity`
+  reassessed;
 - no `Active` item changed without its owner, and each change cites its evidence;
 - a method sibling items need is in the Increment body, any proposed project or harness rule went
   to the owner, and durable facts went to their Product owners.

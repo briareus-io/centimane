@@ -51,7 +51,7 @@ Increment with that exact ID survives or any surviving WorkItem in the bundle us
 prefix, including a WorkItem that changed owners. Keep unrelated entries and entries whose
 retirement or coverage remains unresolved. Use the released reservation state for new issuance.
 [Retirement evidence](retention.md#removal-and-recovery) ·
-[Reservation storage](../../technical-design/knowledge/planning-commands.md#preserve-issued-ids)
+[Reservation storage](../../technical-design/planning/authoring-commands.md#preserve-issued-ids)
 
 ### Selection by Planning ID
 

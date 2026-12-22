@@ -2,8 +2,8 @@
 type: TechnicalDesign
 title: Select model and effort from project guidance
 description: >-
-  Proposed adoption, dispatch and calibration of packaged roles using project-owned model
-  and effort choices.
+  Adoption, dispatch and calibration of packaged roles using project-owned model and
+  effort choices.
 refinement: Sketched
 realizes:
 - /architecture/coordination/role-authority
@@ -12,20 +12,18 @@ realizes:
 - /architecture/options/model-selection/guidance-selected-bindings
 status: draft
 ---
-
 # Select model and effort from project guidance
 
 An owner should be able to install one marketplace package and choose how its roles run in their
 project by editing project guidance. Centimane supplies role identities, instructions, authority and
-skill references. The proposed package omits model and effort from its role definitions and ships
-without a default model and effort pair. The target project supplies the pair, optionally through a
-team bundle it enrolls. A model selection change takes effect through the next applicable dispatch
+skill references. The package omits model and effort from its role definitions and ships without a
+default model and effort pair. The target project supplies the pair, optionally through a team
+bundle it enrolls. A model selection change takes effect through the next applicable dispatch
 decision with the same installed package.
 
-The previous renderer encoded model tiers in role identities. Marketplace dispatch resolves the
-assignment's target guidance and passes both settings through native dispatch.
-[Project guidance design](project-guidance.md#compose-and-report) ·
-[Historical renderer configuration](renderer-configuration.md)
+Marketplace dispatch resolves the assignment's target guidance and passes both settings through
+native dispatch.
+[Project guidance design](project-guidance.md#compose-and-report)
 
 [Team and component model selection criterion](../../capabilities/delivery/criteria/complexity-aware-model-selection.md#team-and-component-model-selection) ·
 [Guidance-selected binding option](../../architecture/options/model-selection/guidance-selected-bindings.md)
@@ -42,14 +40,15 @@ has no model selection policy, it explains the missing choice and offers the sam
 
 On a repeat run, show the existing enrollment and applicable choice, preserving them and any
 unrelated catalog entries unless the owner requests a change. For a new rule, show its target, host,
-scope and pair before saving it. Use `GuidanceRule` and the `model-selection` decision with a checker that supports the
-[guidance bundle's naming](project-guidance.md#guidance-naming-compatibility). The model selection policy owns model and effort mappings, selection and verification
-rules, and the scope of allowed overrides. When the policy uses a complexity assessment to
-select a model tier, its `rule_refs` names the separate owning guide. Use a qualified concept
-locator and an exact heading path if the reference selects a section. The guide states project-specific criteria, representative
-examples and when to reassess. Headings and bullets or tables let readers find and compare the
-criteria and examples. The shared guidance procedure evaluates the owning passages in context. The
-checker continues to validate enrollment and shortlist rule metadata.
+scope and pair before saving it. Use `GuidanceRule` and the `model-selection` decision with the
+[guidance ontology](project-guidance-ontology.md#rule-ontology). The model selection policy owns
+model and effort mappings, selection and verification rules, and the scope of allowed overrides.
+When the policy uses a complexity assessment to select a model tier, its `rule_refs` names the
+separate owning guide. Use a qualified concept locator and an exact heading path if the reference
+selects a section. The guide states project-specific criteria, representative examples and when to
+reassess. Headings and bullets or tables let readers find and compare the criteria and examples. The
+shared guidance procedure evaluates the owning passages in context. The checker continues to
+validate enrollment and shortlist rule metadata.
 
 An owner-selected host-specific pair can cover every assignment within its scope without a
 classification requirement. The project can limit a pair to a role or map assessed task complexity
@@ -66,7 +65,7 @@ team passage allowing the component to replace the selected pair or use a local 
 A classification override also needs permission in the owning task-complexity rule. Confirm
 the permissions and their scope before applying the change. Catalog order, the location
 of a rule and proximity to the launch directory give no rule precedence. [Rule effects and owning
-references](project-guidance.md#resolve-governing-references)
+references](project-guidance-ontology.md#resolve-governing-references)
 
 ## Managed dispatch
 
@@ -83,8 +82,9 @@ For ordinary dispatch to Export, the existing read path starts with:
 centimane guidance check --target /work/export --consumer orchestrate --decision model-selection --json
 ```
 
-Read the shortlisted bodies and owning passages from Export's catalog with native OKF, using
-Export as the working directory. Compare the effective registrations and roots with those checked
+Read the potentially applicable shortlisted bodies and owning passages from Export's catalog with
+native OKF, using Export as the working directory. Carry out the early lookup required by the
+workflow or handoff. Compare the effective registrations and roots with those checked
 in the shortlist. Use `orchestrate` as the consultation's consumer for ordinary managed launch,
 including an authorized nested launch. Existing rules scoped to that consumer still apply. The
 launcher acts under its own fixed role and assignment. In a calibration preview, use
@@ -121,15 +121,17 @@ target-rooted session and carry the same brief. If neither route can establish t
 leave the launch pending.
 
 Pass both binding settings on the native launch call. Check the host-resolved role origin and child
-working directory before consequential action. If a fact becomes observable only after the child
-starts, use its initial read-only context check and hold the consequential action until that fact is
-established. A matching role ID can name a stale definition. A role file or working directory copied
-into a brief records the expectation, while the check observes the loaded role and actual working
-directory. Record the package candidate, actual role origin, child working directory and observed
-model and effort where available. Attribute observations to the same launch. A provider request
-establishes the pair sent to the provider, while backend execution settings may remain unknown. When
-exact settings are required for the assignment, hold the dependent action or acceptance until the
-relevant evidence exists.
+working directory before consequential action. When checkout or loaded role becomes observable only
+after launch, establish it through the child’s initial read-only context check before consequential
+action. The child reports unobservable model or effort as unknown and can continue ordinary work
+after confirming the other required context. The dispatcher checks the effective binding through the
+host records; where the assignment requires exact settings, the dependent evidence or acceptance
+waits for them. A matching role ID can name a stale definition. A role file or working directory
+copied into a brief records the expectation, while the check observes the loaded role and actual
+working directory. Record the package candidate, actual role origin, child working directory and
+observed model and effort where available. Attribute observations to the same launch. A provider
+request establishes the pair sent to the provider, while backend execution settings may remain
+unknown.
 
 If an observation disagrees with the approved assignment, hold its consequential work and leave
 its acceptance pending. When the child already acted, establish its actual effects and reconcile
@@ -174,11 +176,10 @@ component checkout. A separate task to update team coordination guidance can use
 as its own target.
 
 Centimane-managed launch paths share this consultation. Direct native invocations start under the
-host's own selection rules and may inherit settings. The proposed design depends on the managed
-dispatcher supplying both fields. The live host remains responsible for model availability and
-precedence. Use the packaged native role ID for the selected fixed role across model tiers. A
-different assessment can change the tier and binding. The selected role keeps its instructions,
-skill dependencies and authority.
+host's own selection rules and may inherit settings. Managed dispatch supplies both fields. The live
+host remains responsible for model availability and precedence. Use the packaged native role ID for
+the selected fixed role across model tiers. A different assessment can change the tier and binding.
+The selected role keeps its instructions, skill dependencies and authority.
 
 Keep model selection and native launch mechanics in the shared dispatch procedure in the packaged
 sources. Orchestrate uses it for ordinary dispatch, and the shared role binding instructions lead
@@ -187,29 +188,19 @@ its preview and replay. The shared binding instructions attribute the requested 
 and tell the child how to report a mismatch.
 [Canonical skills and fragments](../../../package/harness-src/index.md)
 
-### Migrate the model selection decision
-
-Use `model-selection` in guidance rule and skill consultation decision lists and in
-`centimane guidance check --decision model-selection`. The checker recognizes this key for the built-in
-model selection decision and identifies it by the same key in results.
-
-To upgrade a project, update the decision in its enrolled rules, skill consultation declarations and
-active callers together. Keep existing rule locators and section headings when the migration changes
-only the decision key. If a rule moves, update the references that point to it. Run the checker from
-the assignment target and confirm it returns the expected rules before dispatch.
-
 ### Host dispatch
 
-| Host | Ordinary managed dispatch | Observed boundary |
-| --- | --- | --- |
-| Codex CLI 0.172.0 | Use a discovered native role and pass model and reasoning effort explicitly to a fresh child. Use the packaged role registration for discovery. | With both fields unset in a named role TOML, the child request used the supplied pair. A pinned role used its TOML pair even when dispatch supplied different values. Omitting both values used configured subagent defaults in the control. |
-| Claude Code 2.1.333 | Use the qualified packaged role and pass the available model alias and effort on the Agent call. | A qualified role retained its package instructions and used the supplied pair. The call rejected a literal model version. Omitting both settings from the call and role caused the control child to inherit the session's settings. |
+| Host | Ordinary managed dispatch |
+| --- | --- |
+| Codex | Use the discovered native role and pass model and reasoning effort explicitly to a fresh child. Use the packaged role registration for discovery. |
+| Claude Code | Use the qualified packaged role and pass the available model alias and effort on the Agent call. |
 
-Use host-supported formats and scope claims to the tested host configuration. Claude model aliases
-can resolve differently by session or provider. Environment settings can force the child model or
-override effort. A host-side override that changes the requested pair affects what Centimane can
-claim about the dispatch. A native role file with a fixed pair remains an observed comparison case,
-while the proposed Centimane package uses unpinned roles on both hosts.
+Leave both binding settings unset in native packaged role definitions to permit the selected pair. A
+pinned role can take precedence over the dispatch request in Codex, and a call that omits fields can
+inherit different settings from the controller or host configuration. Claude model aliases can
+resolve differently by session or provider, and ordinary Agent calls accept supported aliases.
+Environment overrides can change the effective model or effort. Use host-supported formats and
+establish the selected binding at the host boundary.
 
 ## Calibration and application
 
@@ -222,29 +213,17 @@ after selection, refresh the preview before launch. Applying a supported result 
 project-owned policy and verifies a fresh dispatch through it.
 
 For a literal Claude model comparison, an isolated single-child process can force the exact child
-model and pass effort on the Agent call. A loopback trial observed the requested literal child model
-and effort using the packaged role with the controller's original binding. The forced model
+model and pass effort on the Agent call while preserving the controller's binding. The forced model
 applies to every child of the trial process, so this route fits one isolated child per arm. An
 unavailable required override leaves the corresponding comparison unresolved.
 [Calibration workflow](model-calibration.md)
 
 ## Evidence and acceptance
 
-In disposable routing trials, a general request to use appropriate settings matched five of seven
-expected runnable decisions. Supplying the projects' binding maps matched seven of seven. In a
-separate set with different project classification boundaries, the labels and binding map matched
-three of five runnable decisions, and adding the class definitions matched five of five. Two fresh
-dispatchers per condition produced the same results. The trials measured selection against
-stipulated project policy.
-
-Earlier loopback trials used native target selection, native OKF reads and native dispatch to
-observe role identity and child request parameters. Codex switched the pair after a change to the
-target's guidance with identical role bytes. Claude replayed four independently selected decisions
-against two projects using the same packaged role and observed both the resolved pair and child
-working directory. Scripted controls withheld dispatch for an empty shortlist and conflicting rules,
-and showed inheritance when a direct call omitted the fields. These observations cover input
-retrieval, the selected decisions and transport to the provider request. Task quality, production
-workflow reliability and marketplace installation require separate observation.
+Assess actual selection and transport to the host separately from task quality, marketplace
+installation and unobservable backend settings. A tier label and a binding map alone are
+insufficient when different projects classify the same task differently. Include the owning
+classification criteria and actual assignment facts.
 
 An independent check of the implemented workflow should use the ordinary adoption and dispatch path
 on both supported hosts. Start in a fresh project, record one owner-selected pair through Adopt, and
@@ -254,34 +233,28 @@ common team policy and the explicitly permitted component exception. Launch from
 and check that each actual child working directory, role origin, candidate and pair match the
 independently chosen result. Exercise a target-rooted handoff where the host requires it. Test
 role-only and complexity-based model selection, and withhold dependent launch when a governing
-source is missing or applicable rules conflict. Edit only the owning classification guide and repeat
-in a fresh context with the same mappings. Check that dispatch and calibration use the revised
-classification where it applies. Compare package files and host settings throughout, and exercise a
-calibration-only pair change with the same package. Distinguish observed settings from those
-supplied in the request and record missing host evidence separately.
+source is missing or applicable rules conflict. Exercise an unavailable selected pair and a mismatch
+in the initial context check. Observe the launch hold or subsequent work and acceptance hold as
+applicable. Edit only the owning classification guide and repeat in a fresh context with the same
+mappings. Check that dispatch and calibration use the revised classification where it applies.
+Compare package files and host settings throughout, and exercise a calibration-only pair change with
+the same package. Distinguish observed settings from those supplied in the request and record
+missing host evidence separately.
 
-## Native role identity and migration
+## Native role identity
 
-| Fixed role | Codex role | Claude Code role | Former Codex role names |
-| --- | --- | --- | --- |
-| Builder | `builder` | `centimane:builder` | `builder-fast`, `builder-balanced`, `builder-deep` |
-| Surveyor | `surveyor` | `centimane:surveyor` | `surveyor-fast`, `surveyor-balanced` |
+| Fixed role | Codex role | Claude Code role |
+| --- | --- | --- |
+| Builder | `builder` | `centimane:builder` |
+| Surveyor | `surveyor` | `centimane:surveyor` |
 
-Earlier Claude Code packages qualified the former slugs with their package name. The Centimane
-package ships one definition per canonical role per host. Builder retains the Build skill and its
-scoped write authority. Surveyor retains the Survey skill and read-only authority. If an assignment
-requires an independent reviewer, choose that role under the usual authority rules.
-
-Migrate active native IDs in automation, local registration instructions, preloads, handoffs,
-calibration fixtures and saved dispatch instructions. Where a caller previously used a suffix to
-select a pair, move that choice into its governing model selection rule or an authorized assignment
-override. Keep the actual host, role and settings in historical evidence as observed. The new
-package has no aliases for the former IDs. External consumers update their own call sites and custom
-policy; the package build changes only its owned outputs.
+The package ships one definition per canonical role per host. Role identity, skill dependencies and
+authority remain fixed across model tiers. Select the required reviewer or producer using the role
+and independence agreements.
 
 Adopt refreshes the supported existing Codex discovery link in its owner-approved scope.
-Claude Code loads the upgraded package through the approved owner-selected installation.
-Check origin and the complete role inventory in fresh sessions after upgrade. An independently
-owned old role can remain visible in a host configuration. Report that origin and resolve the
-collision through the owner instead of selecting it as the packaged role or deleting it.
+Claude Code loads the package through the approved owner-selected installation.
+Check origin and the complete role inventory in fresh sessions after adoption or update.
+An independently owned role with a conflicting ID can remain visible in a host configuration.
+Report its origin and resolve the collision through the owner before relying on role discovery.
 [Marketplace installation](harness-distribution.md#marketplace-installation)

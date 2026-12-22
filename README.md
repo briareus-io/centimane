@@ -229,7 +229,7 @@ centimane plan context --bundle-id planning.main --record "$work_item"
 Check the reported scope and any unavailable readings. The `plan-work` skill prepares managed
 work, and the Planning walkthrough shows how to record, hand off and close it.
 [Plan work skill](package/harness-src/skills/plan-work.md) ·
-[Planning with native OKF and Git](product/technical-design/knowledge/planning-workflow.md).
+[Planning with native OKF and Git](product/technical-design/planning/workflow.md).
 
 The Planning guidance selects instructions for the operations you intend to perform. To discover
 the Increment checkpoint workflow and its saved query in this checkout, run:

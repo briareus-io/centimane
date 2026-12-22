@@ -14,8 +14,8 @@ status: draft
 
 A Centimane assessment takes a caller-selected scope and returns what can be determined from the
 examined inputs. Product delivery uses the consuming project's registered bundles and evidence.
-Separate optional inspection operations serve Centimane maintainers and troubleshoot installations.
-The caller selects the relevant source, baseline, configuration, or evidence
+Maintainer package inspection and installation troubleshooting use direct comparisons and native
+host observations. The caller selects the relevant source, baseline, or evidence
 and remains responsible for decisions that depend on context and authority.
 [Centimane functions and base tooling](workflow.md#centimane-functions-and-base-tooling) ·
 [Role and decision authority](role-authority.md#decisions)
@@ -46,9 +46,9 @@ OKF for knowledge resolution and coverage and Git for exact version retrieval wh
 [Scoped writes and observed host activation](../invariants/bounded-command-effects.md) ·
 [Git-backed knowledge recovery](../../technical-design/knowledge/git-history.md)
 
-### Prototype exchange
+### Planning request exchange
 
-The prototype and proposed commands use the same request and result.
+Planning assessments share request and result conventions.
 
 Use one JSON request object with `operation`, `scope`, and `input`. The request scope is
 an array of the sources selected for the operation. The response echoes `operation` and
@@ -75,8 +75,8 @@ documented identities and reasons. Result array positions do not carry business 
 when the field explicitly represents an ordered path.
 
 A successful assessment produces one response. Findings and known uncertainty are ordinary
-results. The exchange is shared by the implementations and comparison fixtures.
-[Prototype implementation](../../technical-design/runtime/cli.md#assessment-prototypes)
+results. The exchange is shared by the implementations and tests.
+[Request and report implementation](../../technical-design/runtime/cli.md#planning-request-and-report-implementation)
 
 ### Planning record selectors
 
@@ -112,12 +112,11 @@ A delivered report exits `0`. For an unresolved nested selector, put the same fi
 affected result and continue independent checks. Reject malformed selector input with exit `2`.
 Results and relationship edges name the current qualified concept identity.
 [Planning checks](../knowledge-model/planning-checks.md) ·
-[Planning command design](../../technical-design/knowledge/planning-commands.md)
+[Planning command design](../../technical-design/planning/commands.md)
 
-### Proposed command interface
+### Planning command interface
 
-Planning operations use `centimane plan <subcommand>`. Proposed optional Centimane diagnostics
-use `centimane inspect <diagnostic>`.
+Planning operations use `centimane plan <subcommand>`.
 The command inventory and owning designs specify each public subcommand and its wire
 `operation`. Common requests use named flags. Compound requests use
 `--request <file>`, with `--request -` reading one UTF-8 JSON request from standard input.
@@ -129,8 +128,7 @@ relative CLI and JSON input paths. A field whose contract supplies a repository 
 configuration context uses that context.
 
 Use the native OKF bundle selector according to the native operation. Its `--bundle-id` can
-name a registered Product, Planning, Centimane assets, or other bundle. Proposed Centimane
-`inspect` operations use their own input selectors.
+name a registered Product, Planning, Centimane assets, or other bundle.
 
 By default, print a readable report on standard output. Summarize the operation and coverage,
 then show each finding with its subject, disposition, and reason, including why any evidence is
@@ -143,7 +141,7 @@ error.
 For read-only commands, the exit status reports whether the command delivered a result.
 Planning commands that change records use the same invocation and serialization conventions,
 with write outcomes, refusal and recovery defined in their own contract.
-[Planning command design](../../technical-design/knowledge/planning-commands.md)
+[Planning command design](../../technical-design/planning/commands.md)
 
 | Exit | Read-only meaning |
 | --- | --- |
@@ -156,7 +154,7 @@ Help reports adopted operations or the selected syntax on standard output and pe
 input reads or operation. Exit `0` on successful help delivery and `1` on a delivery failure.
 Before release, the owning design or Specification identifies the supported inputs and acceptance
 evidence for the adopted operation.
-[Operation syntax and normalization](../../technical-design/runtime/cli.md#proposed-command-invocations)
+[Operation syntax and normalization](../../technical-design/runtime/cli.md#planning-command-invocations)
 
 ## Evidence comparison
 
@@ -196,22 +194,17 @@ for the operation it now owns. Direct OKF and Git steps remain part of the workf
 supply inputs, cover other work, or serve as an explicitly supported fallback. For a fallback,
 state when it applies and what evidence it can establish. Technical designs may retain labeled
 native examples as references that explain current behavior or evidence. Maintain those examples
-against the current design and specify the scope of what they demonstrate. Keep prototype
-comparisons separate from the primary walkthrough.
+against the current design and specify the scope of what they demonstrate. Keep experiments and
+current operating instructions distinct.
 [Centimane command-line interface](../../technical-design/runtime/cli.md)
 
-## Proposed Centimane diagnostics
+## Asset and host inspection
 
-Compare these operations against direct tooling for the maintenance or installation task at hand.
-Adoption depends on demonstrated benefit to people doing that task. Each diagnostic remains optional
-for repositories using an existing Centimane installation.
-
-A project can use the output comparison when updating its generated Centimane files and use binding
-inspection when investigating which agent definitions the host should discover. These tasks concern
-the Centimane installation. The Planning workflow uses the consuming project's plan and evidence
-independently of these diagnostics.
-[Asset and host inspection](../assets/inspection.md) ·
-[Command inventory](../../technical-design/runtime/cli.md#command-inventory)
+Maintainers compare controlled package candidates, selected destinations and trusted baselines
+directly. Adoption and dispatch use native host inventories and attributed session observations
+to establish discovered roles and effective bindings. These operations serve the installation
+independently of a consumer's Planning assessment.
+[Asset and host inspection](../assets/inspection.md)
 
 ## Direct tooling and judgment
 
@@ -222,12 +215,10 @@ The feedback workflow still requires draft privacy review and approval of the ex
 
 A semantic audit uses scoped retrieval and examines what the sources mean. An assessment can
 supply explicit relationship paths or contradictions among structured facts as inputs to that
-work. A future Product completion check could flag an explicitly required member with an observed
-implementation state short of `Implemented` or show that a state or combined observation is
-unavailable. A missing requiredness marker leaves that fact open. Evaluating configuration-dependent
-applicability, combined behavior, and completion belongs to the applicable scope and evidence
-decision. Evaluate further automation when a project has repeated assessments of such aggregate
-scope.
+work. Structured facts may expose an explicitly required member whose implementation state falls
+short of Implemented. A missing requiredness marker leaves that fact open. The applicable
+scope and evidence decision governs configuration-dependent applicability, combined behavior
+and completion.
 [Semantic audit](../../capabilities/knowledge/semantic-audit.md) ·
 [Product model](../knowledge-model/product-model.md#common-fields-and-statuses) ·
 [Implementation status](../knowledge-model/product-lifecycle.md#implementation-status)

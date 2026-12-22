@@ -11,11 +11,13 @@ status: draft
 ---
 # Claude Code host integration
 
-When a configuration selects Claude Code, Centimane generates role and skill files in the format
-Claude Code reads. It also generates a repository entry file in that format if the configuration
-selects one.
+The shared marketplace supplies Claude Code skills and qualified native roles. The native plugin
+loader discovers them, and the host preloads directly required skills by their qualified names.
+Conditional skills remain available on demand. The dispatcher supplies model and effort from the
+target's guidance. Read-only role tool allowlists and role instructions apply within inherited
+permissions.
+[Marketplace installation](../../../technical-design/runtime/harness-distribution.md#marketplace-installation) ·
+[Native host serialization](../../../technical-design/runtime/assets-and-hosts.md#serialize-native-outputs)
 
-A configuration can select Claude Code alone or with [Codex](codex.md).
-
-The shared rules for every host, including what Centimane generates for each, are in
-[host integration](../../dimensions/host-integration.md).
+The shared [host integration](../../dimensions/host-integration.md) obligations also apply to
+[Codex](codex.md).

@@ -21,18 +21,19 @@ evidence supports, and state that they are observed implementation proposed as t
 Architect and owner accept them. For the general rules see
 [knowledge meaning and status](meaning-and-status.md).
 
-Passing example: a specification proposes messaging between instances while the code implements only
-messaging between sibling agents in one session. Product records the second as implemented and the
-first as proposed. A source requires every agent to run as a supervised actor; Product states that
-as a requirement, and an unsupervised agent process would fail it.
+Passing example: a specification proposes scheduled exports of sets of reports while the code
+implements only on-demand export of a single report. Product records the observed implementation and
+the proposed capability at their supported standing. A source requires every export download link to
+expire within 24 hours. Product states that as a requirement, and a link still valid after 24 hours
+would fail it.
 
 Failing examples, each rejected:
 
-- A description says the earlier product shipped peer mail because a brief described it.
+- A description says the earlier product shipped scheduled exports because a brief described them.
 - Code is presented as tested or released without a test or release record.
 - Intent is written as agreed fact because the code behaves that way, without owner agreement.
 - Architecture inferred from code is presented as the accepted target before the Architect and owner
   accept it.
-- A commitment appears as a preference, or its constant is dropped, so a design with unsupervised
-  agents would still satisfy it.
+- A commitment appears as a preference, or its constant is dropped, so a design with download
+  links valid for more than 24 hours would still satisfy it.
 - The strength is raised above what the source or owner supports and presented as agreed.

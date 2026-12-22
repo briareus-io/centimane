@@ -59,12 +59,6 @@ Intent and Dimension scope references and check that the ontology write gate rej
 layer value and the manifest rejects the retired preset name. For a migration, verify that the
 updated principles still resolve at their original paths.
 
-In the original migration check, the four repository presets selected the expected concept types.
-Each preset in the isolated starter catalog returned a representative ordinary concept and a
-Principle for its layer. Typed scope references from Intent and Architecture principles resolved.
-The ontology write gate in OKF 0.6.9 rejected the former `Product` layer value, and the reader
-reported `review-realization` as unknown. The migrated Intent principles kept their existing paths.
-
 ## Expand declared Specification relationships
 
 For an Implementation review that needs linked designs, affected concepts and obligations, scope the
@@ -83,11 +77,6 @@ and the operation trailer for edge and target coverage. If expansion is partial,
 reported limit or unresolved target and either narrow the selection, adjust the relevant limit,
 or read the missing relationships directly. Expansion locates declared references. Review
 the applicable source claims in full before deciding what they require or whether they conflict.
-
-In a local OKF 0.6.11 inspection of the then-current bundle, the query returned seven
-Specifications and 36 expanded relationship occurrences. With `--expansion-edges 1` the
-same seven primary rows arrived with seven expanded edges, and the operation reported partial
-expansion. Report the counts from the actual review scope.
 
 A project adopting the starter receives the reusable Product ontology and review presets with its
 selected registration. It can extend the ontology and adapt presets for project-specific types.
