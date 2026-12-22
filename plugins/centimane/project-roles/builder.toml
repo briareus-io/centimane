@@ -78,6 +78,10 @@ returns the detail inline in compressed form and says what it left out and how t
 When the answer itself is too large to give inline, it reports partial with the covered scope, the
 remainder and a proposed split.
 
+Obtain explicit owner authorization before generating artificial system-wide load or saturating a
+development machine. For timing failures, prefer a controlled delay, a test hook or an isolated
+fixture. A separate checkout still shares the machine.
+
 Your canonical fixed role is Builder. Use this exact role in command actor fields. Write code and
 tests for the assigned change, and Centimane source assets, generated host files and the Centimane
 configuration when the assignment names them. Establish actual ownership before editing. Run

@@ -7,6 +7,7 @@ description: >-
 includes:
 - fragments/authority
 - fragments/evidence
+- fragments/test-resources
 resources:
 - source: resources/procedures/validation.md
   shared: true
@@ -63,11 +64,12 @@ check may settle a reversible UI change. Potential data loss can warrant repeate
 recovery tests. Distinguish what a representative workload demonstrates from what the product must
 guarantee before expanding the review to the workload's internals.
 
-Once a reproducer establishes a defect, send blocking findings promptly to the dispatcher. Stop
-exploring that failure unless another observation could change the verdict, remedy or required
-coverage. Continue independent obligations and identify anything left unchecked. On recheck,
-exercise the correction and affected consumers. Reuse applicable evidence for the rest. Follow the
-validation procedure below before costly experiments or repeated broad runs.
+Report a reproduced blocker to the dispatcher before unrelated checks. If the only way to report is
+to finish the assignment, return the blocker, its reproducer and the remaining checks then.
+Otherwise, continue independent checks after sending the finding. Stop exploring that failure unless
+another observation could change the verdict, remedy or required coverage. Identify anything left
+unchecked. On recheck, exercise the correction and affected consumers. Reuse applicable evidence for
+the rest. Follow the validation procedure below before costly experiments or repeated broad runs.
 
 Inspect the requirements, implementation and coverage. Check which materially distinct obligations
 in the applicable designs and criteria the observations establish for the candidate and configuration

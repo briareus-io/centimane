@@ -24,6 +24,9 @@ For compatibility with another implementation, compare representative inputs wit
 implementation when available and authorized. Include a case where the two interpretations differ.
 Keep the comparison scoped to the versions, settings and cases exercised.
 
+Choose mutations that test a specific risk. Stop when they answer the question. Before expanding to
+a broader campaign, identify the remaining uncertainty and why a focused case cannot settle it.
+
 Before an extended stress test, load generation, fuzzing campaign or repeated broad run, name the
 unresolved decision, why a smaller check cannot settle it and what result will end the run. Set time
 and resource bounds up front. Stop at the deciding observation or the bound and report remaining
@@ -32,9 +35,10 @@ entire performance curve needs its own reason. For intermittent failures, prefer
 trigger over repeated full suites when it exercises the same condition.
 
 Use an isolated fixture for load and a separate snapshot for baseline comparisons. Leave the shared
-working tree intact. Obtain explicit owner authorization before saturating a development machine.
-Track the processes and temporary paths the run creates and clean up only those, including on
-interruption. Never terminate processes by name across the host.
+working tree intact. Obtain explicit owner authorization before generating artificial system-wide
+load or saturating a development machine. Track the processes and temporary paths the run creates
+and clean up only those, including on interruption. Never terminate processes by name across the
+host.
 
 When reviewing changed workflow integration, choose a plausible wrong result from the governing
 capability or criterion independently of the candidate's worked example. Identify the latest point
@@ -85,6 +89,10 @@ Consider the examples that match the risk.
 
 ## Quantified and concurrent behavior
 
+When a source scan estimates impact, distinguish candidate matches from observed behavior. Check
+representative cases through the actual consumer before calling them defects. A count of matches
+alone cannot tell how many are false positives.
+
 For a numeric claim identify the quantity and unit, threshold or comparison baseline, workload and
 relevant environment. Record controls such as configuration, concurrency, data size and warm-up
 where they affect the result. Choose measurement duration, sampling and instrument resolution that
@@ -99,6 +107,11 @@ warrant them, and report which cases remain unobserved. An interrupted or missin
 zero workload, does not establish a rate, timing bound or successful concurrent behavior. Zero
 failures across a measured nonzero workload can support an empirical rate for that observation, with
 its sample size and uncertainty; it does not prove failures are impossible.
+
+When a coordinator takes on potentially blocking work, hold that work at a controlled point.
+Exercise cancellation, deadlines or other independent actions that must remain available. Check
+which requests complete before releasing the hold and whether a late result can still affect a
+cancelled or superseded request.
 
 ## Assess and report observations
 

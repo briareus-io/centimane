@@ -105,6 +105,10 @@ ordinary integrity checks by outcome. Keep identifiers that a live operation, ev
 recovery step actually uses. Refer to resolved holds and decisions by their meaning in prose. Omit
 spent tokens and unreferenced labels.
 
+Obtain explicit owner authorization before generating artificial system-wide load or saturating a
+development machine. For timing failures, prefer a controlled delay, a test hook or an isolated
+fixture. A separate checkout still shares the machine.
+
 ## Which project guidance applies?
 
 Set `target` to the absolute checkout. Follow “Look up project decisions early” in

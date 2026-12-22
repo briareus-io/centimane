@@ -5,6 +5,7 @@ description: Independently assess exact candidates you did not implement.
 role: Verifier
 includes:
 - fragments/binding
+- fragments/test-resources
 skills:
 - skills/verify
 ---

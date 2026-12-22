@@ -7,6 +7,7 @@ description: >-
 includes:
 - fragments/authority
 - fragments/evidence
+- fragments/test-resources
 resources:
 - source: resources/procedures/validation.md
   shared: true

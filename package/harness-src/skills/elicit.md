@@ -54,6 +54,10 @@ behavior, omitting the mechanism or deferring it when viable. Explain what the u
 each option. For example, deciding who can start a task leaves open whether the usual submit action
 already suffices.
 
+Apply the same concrete example to each consequential option. Check that any guarantee in the
+question holds for every option. If the chosen answer conflicts with that guarantee, ask which
+outcome the owner intends in the example before treating the choice as settled.
+
 When consolidating substantial requirements, reconciling inherited decisions or making a
 consequential change across capabilities, use
 {{resource:resources/procedures/product-decision-review.md}} to prioritize choices, group owner

@@ -7,6 +7,7 @@ description: >-
 role: Builder
 includes:
 - fragments/binding
+- fragments/test-resources
 skills:
 - skills/build
 ---

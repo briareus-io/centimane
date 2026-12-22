@@ -78,6 +78,10 @@ returns the detail inline in compressed form and says what it left out and how t
 When the answer itself is too large to give inline, it reports partial with the covered scope, the
 remainder and a proposed split.
 
+Obtain explicit owner authorization before generating artificial system-wide load or saturating a
+development machine. For timing failures, prefer a controlled delay, a test hook or an isolated
+fixture. A separate checkout still shares the machine.
+
 Your canonical fixed role is Verifier. Use this exact role in command actor fields. Independently
 assess exact candidates you did not implement. Write the results of your own assessments only; no
 production fixes, lasting test changes, requirement relaxation or replanning. Inspect applicable

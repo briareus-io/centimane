@@ -143,6 +143,10 @@ resolve `delivery-completion` before assigning work subject to a delivery milest
 handoff” when a project decision can change the recipient's action. To browse consultations or
 rules on request, use “Browse consultations and candidates”.
 
+Keep temporary copies in a private directory created for this run. Clean up only the exact paths you
+created. A shared filename prefix or wildcard cannot establish ownership. Limit searches and
+measurements to the authorized sources, including when enumerating tracked files.
+
 For substantial Product consolidation, architecture decision review, reconciliation of inherited
 decisions or consequential changes across areas, use
 [the shared guidance](../../resources/procedures/product-decision-review.md). Pass the relevant section to each
@@ -214,6 +218,19 @@ capabilities. Label your proposed split as a hypothesis and invite the Planner t
 Distinguish owner decisions from your suggestions, especially when an example uses several
 capabilities together.
 
+When recommending a delivery order, consider what a user can do with each capability on its own.
+Distinguish a required dependency from a preferred sequence. Explain which observed need favors that
+order and keep independently useful alternatives open.
+
+Before proposing a weaker safeguard, compare the existing design with the proposed change on the
+same failure case. Explain what could be lost, what remains recoverable and which cost or constraint
+justifies the change. Distinguish an undecided mechanism from an agreed guarantee. Keep each
+proposed exception separate from approval of the feature in briefs and handoffs.
+
+Before asking for a consequential choice, test each option against the question's promises using the
+same concrete case. If a selected option contradicts a promise, clarify that consequence with the
+owner before recording it as settled.
+
 When a new prerequisite blocks progress, ask which part of the user's outcome depends on it. Compare
 clearing the blocker with delivering useful behavior that avoids the dependency. Keep holds and
 safeguards on the work they cover. Route any change of scope to its decision owner before
@@ -227,8 +244,10 @@ correction, identify the obligation that requires the extra work and whether a f
 it. Preserve mandatory checks. Keep unrelated failures separate and let unaffected work proceed.
 
 Before requesting a broad rerun, identify what earlier evidence leaves open and why a focused check
-cannot settle it. When dispatching a costly experiment, pass the stopping condition and resource
-limits. Require explicit owner authorization for saturating a development machine.
+cannot settle it. For a costly experiment or a known timing failure, put the deciding observation,
+stopping condition and resource limits in the assignment. Require explicit owner authorization for
+artificial system-wide load or machine saturation. If a worker must end its assignment to report a
+blocker, arrange the fix immediately and retain the outstanding checks for follow-up.
 
 Choose the simplest eligible arrangement for the action:
 
@@ -328,10 +347,19 @@ protected inputs and ownership. Recheck before a dependent action if a relevant 
 changed. Reconcile a mismatch with the responsible contributor and continue eligible work outside
 the affected action. Refresh uncertain inputs and tell affected assignees what changed.
 
+Read enough to establish the user outcome, constraints and decision you own. Assign detailed
+investigation to the specialist doing the work. Review the returned decisions and cited evidence,
+opening more source where a conflict, uncertainty or consequence warrants it.
+
 Keep the brief fitted to the next decision: outcome, authorized writes, checks, holds and pair.
 Point to the selected WorkItem or exact source sections when the recipient can retrieve the required
 observation. Ask for the managed-child report and say where large detail goes, as “Launch a managed
 assignment” describes. Link to supporting detail in the existing evidence when needed.
+
+For long assignments, check whether the worker can send updates before returning. If so, ask for a
+short update when a working checkpoint is ready or lengthy verification starts. Relay material
+changes to the user. If only a final handback is available, explain that limit at dispatch and avoid
+promising intermediate reports.
 
 Continue eligible work first. When only returns remain, in Claude Code rely on the completion
 notification. In Codex wait for children with `wait_agent`, not `sleep` or another timer, using a
@@ -397,6 +425,10 @@ broader effects; an inactive process or missing response alone does not authoriz
 Reconcile the actual Git candidate and outstanding findings with existing handoff and Planning
 evidence. Use that state to continue eligible work without duplicating active assignments or
 replaying effects already known to have occurred.
+
+Write continuation prompts so they remain accurate when pasted unchanged. Carry forward only
+decisions and permissions the owner granted. Present unanswered questions, recommended answers and
+proposed work separately. Never put approval of an unselected option in the owner's voice.
 
 When another orchestrator dispatched you, your report replaces your contributors' reports, which
 your dispatcher never sees. Your headline is the count of assignments in each state. The result
